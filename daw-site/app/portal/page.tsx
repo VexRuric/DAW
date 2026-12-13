@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useAuth } from '@/lib/auth-context'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { uploadPortalImage } from '@/lib/upload'
 
 /* ── Types ────────────────────────────────────────── */
 
@@ -230,8 +231,8 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
     if (isEditing && editData) {
       // Upload image directly to original's path (image updates bypass text-field approval)
       if (imgFile) {
-        const fd = new FormData(); fd.append('file', imgFile); fd.append('targetType', 'wrestlers'); fd.append('targetId', editData.id)
-        await fetch('/api/portal/upload-image', { method: 'POST', body: fd })
+        const failed = await uploadPortalImage(imgFile, 'wrestlers', editData.id)
+        if (failed) alert(`Your details were sent, but the picture was not saved: ${failed}`)
       }
       const editRowName = `__edit_${editData.id.slice(0, 8)}_${Date.now()}`
       const { error } = await supabase.from('wrestlers').insert({
@@ -280,8 +281,8 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
     }
 
     if (imgFile) {
-      const fd = new FormData(); fd.append('file', imgFile); fd.append('targetType', 'wrestlers'); fd.append('targetId', newRow.id)
-      await fetch('/api/portal/upload-image', { method: 'POST', body: fd })
+      const failed = await uploadPortalImage(imgFile, 'wrestlers', newRow.id)
+      if (failed) alert(`Your details were sent, but the picture was not saved: ${failed}`)
     }
 
     setSubmitting(false)
@@ -536,8 +537,8 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
 
     if (isEditing && editData) {
       if (imgFile) {
-        const fd = new FormData(); fd.append('file', imgFile); fd.append('targetType', 'teams'); fd.append('targetId', editData.id)
-        await fetch('/api/portal/upload-image', { method: 'POST', body: fd })
+        const failed = await uploadPortalImage(imgFile, 'teams', editData.id)
+        if (failed) alert(`Your details were sent, but the picture was not saved: ${failed}`)
       }
       const editRowName = `__edit_${editData.id.slice(0, 8)}_${Date.now()}`
       const { error } = await supabase.from('teams').insert({
@@ -568,8 +569,8 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
     }
 
     if (imgFile) {
-      const fd = new FormData(); fd.append('file', imgFile); fd.append('targetType', 'teams'); fd.append('targetId', newRow.id)
-      await fetch('/api/portal/upload-image', { method: 'POST', body: fd })
+      const failed = await uploadPortalImage(imgFile, 'teams', newRow.id)
+      if (failed) alert(`Your details were sent, but the picture was not saved: ${failed}`)
     }
 
     setToast(true)
