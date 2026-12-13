@@ -114,7 +114,7 @@ function ShowRow({ show }: { show: ArchiveShow }) {
           }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', flexWrap: 'wrap', minWidth: 0 }}>
               {isPPV && (
-                <span className="pill pill-gold" style={{ fontSize: '0.55rem', flexShrink: 0 }}>★ PPV</span>
+                <span className="pill pill-gold" style={{ fontSize: '0.6875rem', flexShrink: 0 }}>★ PPV</span>
               )}
               <h2 style={{
                 fontFamily: 'var(--font-display)',
@@ -127,7 +127,7 @@ function ShowRow({ show }: { show: ArchiveShow }) {
               </h2>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
-              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.12em', whiteSpace: 'nowrap' }}>
+              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>
                 {formatDate(show.show_date)} · {sortedMatches.length} matches
               </span>
               <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--purple-hot)', flexShrink: 0 }}>
@@ -144,8 +144,8 @@ function ShowRow({ show }: { show: ArchiveShow }) {
             style={{
               display: 'flex', alignItems: 'center', padding: '0 1.1rem',
               background: 'rgba(255,0,0,0.08)', borderLeft: '1px solid rgba(255,0,0,0.25)',
-              fontFamily: 'var(--font-meta)', fontSize: '0.6rem', fontWeight: 700,
-              letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none',
+              fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none',
               color: '#ff4444', whiteSpace: 'nowrap', flexShrink: 0,
               transition: 'background 0.15s',
             }}
@@ -174,7 +174,7 @@ function ShowRow({ show }: { show: ArchiveShow }) {
                 padding: 'clamp(0.5rem,2vw,0.75rem) clamp(1rem,3vw,1.5rem)',
                 borderBottom: '1px solid rgba(42,42,51,0.5)',
               }}>
-                <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-dim)', letterSpacing: '0.1em', fontWeight: 700 }}>
+                <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em', fontWeight: 700 }}>
                   #{match.match_number}
                 </span>
                 <div style={{ minWidth: 0 }}>
@@ -187,7 +187,7 @@ function ShowRow({ show }: { show: ArchiveShow }) {
                           </span>
                         )}
                         {match.stipulation && (
-                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
+                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
                             — {match.stipulation}
                           </span>
                         )}
@@ -199,7 +199,7 @@ function ShowRow({ show }: { show: ArchiveShow }) {
                         </span>
                         {display.loserStr && (
                           <>
-                            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>def.</span>
+                            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>def.</span>
                             <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(0.75rem,2vw,0.9rem)', color: 'var(--text-muted)', textTransform: 'uppercase', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>
                               {display.loserStr}
                             </span>
@@ -208,7 +208,7 @@ function ShowRow({ show }: { show: ArchiveShow }) {
                       </>
                     )}
                   </div>
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.1rem' }}>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.1rem' }}>
                     {displayType}
                     {match.stipulation && !isPromo ? ` · ${match.stipulation}` : ''}
                     {match.is_title_match && match.titles ? ` · ${match.titles.name}` : ''}

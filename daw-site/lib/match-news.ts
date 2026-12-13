@@ -50,47 +50,55 @@ export function buildTemplateMap(rows: { category: string; template: string }[] 
   return map
 }
 
-// Used when the admin hasn't added news_templates for a category
+// Used when the admin hasn't added news_templates for a category.
+// Past tense so one winner and a tag team both read correctly.
 const FALLBACK_HEADLINES: TemplateMap = {
   andnew_headline: [
-    '{winner} Captures The {title}',
-    'New Champion: {winner} Dethrones {loser} For The {title}',
-    '{loser} Falls! {winner} Is The New {title} Champion',
-    '{winner} Strikes Gold — New {title} Champion',
+    '{winner} Captured The {title}',
+    'New Champion: {winner} Dethroned {loser} For The {title}',
+    '{loser} Fell! {winner} Won The {title}',
+    '{winner} Struck Gold — Won The {title}',
   ],
   andstill_headline: [
-    '{winner} Retains The {title}',
-    'And Still! {winner} Defends The {title} Over {loser}',
-    '{winner} Keeps The {title} — {loser} Falls Short',
-    '{loser} Cannot Dethrone {winner} — Still Your {title} Champion',
+    '{winner} Retained The {title}',
+    'And Still! {winner} Defended The {title} Over {loser}',
+    '{winner} Kept The {title} — {loser} Fell Short',
+    '{loser} Could Not Dethrone {winner} For The {title}',
   ],
   winner_headline: [
-    '{winner} Picks Up The Win Over {loser}',
-    '{loser} Meets Their End Against {winner}',
-    '{winner} Victorious — {loser} Dethroned',
-    '{winner} Remains Dominant — {loser} Left In The Dust',
+    '{winner} Picked Up The Win Over {loser}',
+    '{loser} Met Their End Against {winner}',
+    '{winner} Victorious Over {loser}',
+    '{winner} Dominated — {loser} Left In The Dust',
   ],
 }
 
 const FALLBACK_EXCERPTS: TemplateMap = {
   andnew_excerpt: [
-    '{winner} captures the {title} in a {match_type}, defeating {loser}.',
-    'In a stunning {match_type}, {winner} dethrones {loser} to claim the {title}.',
-    '{loser} could not hold on as {winner} emerges from a {match_type} as the new {title} champion.',
-    'History is made — {winner} pins {loser} in a {match_type} to win the {title}.',
+    '{winner} captured the {title} in a {match_type}, defeating {loser}.',
+    'In a stunning {match_type}, {winner} dethroned {loser} to claim the {title}.',
+    '{loser} could not hold on as {winner} emerged from a {match_type} with the {title}.',
+    'History is made — {winner} pinned {loser} in a {match_type} to win the {title}.',
   ],
   andstill_excerpt: [
-    '{winner} successfully defends the {title} against {loser} in a {match_type}.',
-    '{loser} came close, but {winner} proves why they are still {title} champion after a {match_type}.',
-    'No title change tonight — {winner} survives a {match_type} with {loser} to retain the {title}.',
-    '{winner} answers the challenge in a {match_type}, turning back {loser} to remain {title} champion.',
+    '{winner} successfully defended the {title} against {loser} in a {match_type}.',
+    '{loser} came close, but {winner} held on to the {title} after a {match_type}.',
+    'No title change — {winner} survived a {match_type} with {loser} to retain the {title}.',
+    '{winner} answered the challenge in a {match_type}, turning back {loser} to keep the {title}.',
   ],
   winner_excerpt: [
-    '{winner} picks up the win over {loser} in a {match_type}.',
-    '{loser} cannot handle the pressure as {winner} gets the victory in a {match_type}.',
-    'A hard-fought {match_type} ends with {winner} standing tall over {loser}.',
-    '{winner} gets it done in a {match_type}, leaving {loser} behind.',
+    '{winner} picked up the win over {loser} in a {match_type}.',
+    '{loser} could not handle the pressure as {winner} got the victory in a {match_type}.',
+    'A hard-fought {match_type} ended with {winner} standing tall over {loser}.',
+    '{winner} got it done in a {match_type}, leaving {loser} behind.',
   ],
+}
+
+/** Everyone on the winning side. A faction win is named after the faction, not its members. */
+export function winnerNames(participants: any[]): string {
+  const winners = (participants ?? []).filter((p: any) => p.result === 'winner')
+  const factions = winners.filter((p: any) => p.teams && !p.wrestlers)
+  return [...new Set((factions.length ? factions : winners).map(participantName))].join(' & ')
 }
 
 export function buildHeadline(match: any, andNewIds: Set<string>, tplMap: TemplateMap, reignStarts?: Set<string>, showDate?: string): string {
@@ -103,7 +111,7 @@ export function buildHeadline(match: any, andNewIds: Set<string>, tplMap: Templa
     if (promoSubject) return `${participantName(promoSubject)} — ${promoLabel}`
     return promoLabel
   }
-  const wName = participantName(winner)
+  const wName = winnerNames(match.match_participants)
   const losers = (match.match_participants ?? []).filter((p: any) => p.result === 'loser')
   const lName = losers.length === 0 ? ''
     : losers.length <= 3 ? losers.map((p: any) => participantName(p)).join(' & ')
@@ -118,9 +126,8 @@ export function buildHeadline(match: any, andNewIds: Set<string>, tplMap: Templa
 }
 
 export function buildExcerpt(match: any, andNewIds: Set<string>, tplMap: TemplateMap, reignStarts?: Set<string>, showDate?: string): string {
-  const winner = (match.match_participants ?? []).find((p: any) => p.result === 'winner')
   const losers = (match.match_participants ?? []).filter((p: any) => p.result === 'loser')
-  const wName = winner ? participantName(winner) : ''
+  const wName = winnerNames(match.match_participants)
   const lStr = losers.map((p: any) => participantName(p)).join(' and ')
   const hashtag = deriveHashtag(match, andNewIds, reignStarts, showDate)
   const titleName = match.titles?.name ?? 'title'

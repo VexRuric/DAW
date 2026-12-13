@@ -6,7 +6,9 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
   // if "next" is in param, use it as the redirect URL
-  const next = searchParams.get('next') ?? '/portal'
+  // Appended to origin, so it must be a path: "@evil.com" would otherwise change the host
+  const param = searchParams.get('next')
+  const next = param?.startsWith('/') ? param : '/portal'
 
   if (code) {
     const cookieStore = await cookies()

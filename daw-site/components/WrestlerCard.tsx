@@ -104,8 +104,8 @@ export default function WrestlerCard({
           background: 'var(--gold)', color: 'var(--bg-top)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           gap: '0.3rem',
-          fontFamily: 'var(--font-meta)', fontSize: '0.5rem', fontWeight: 700,
-          letterSpacing: '0.12em', padding: '0.28rem 0.5rem',
+          fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
+          letterSpacing: 0, padding: '0.28rem 0.35rem',
           textTransform: 'uppercase', lineHeight: 1.3,
         }}>
           {titleImageUrl && (
@@ -131,8 +131,8 @@ export default function WrestlerCard({
             : 'linear-gradient(90deg, rgba(18,18,22,0.92) 0%, rgba(30,30,36,0.92) 100%)',
           borderBottom: `1px solid rgba(192,192,210,${isChampion ? '0.3' : '0.5'})`,
           color: 'rgba(210,210,225,0.95)',
-          fontFamily: 'var(--font-meta)', fontSize: '0.48rem', fontWeight: 700,
-          letterSpacing: '0.22em', padding: '0.25rem 0.5rem',
+          fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
+          letterSpacing: '0.08em', padding: '0.25rem 0.5rem',
           textAlign: 'center', textTransform: 'uppercase',
         }}>
           ★ LEGEND
@@ -146,7 +146,7 @@ export default function WrestlerCard({
           top: isChampion && isLegend ? '3.1rem' : isChampion || isLegend ? '1.6rem' : '0.5rem',
           right: '0.5rem', zIndex: 3,
           background: 'var(--accent-red)', color: 'white',
-          fontFamily: 'var(--font-meta)', fontSize: '0.48rem', fontWeight: 700,
+          fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
           letterSpacing: '0.1em', padding: '2px 6px',
         }}>
           INJURED
@@ -159,7 +159,7 @@ export default function WrestlerCard({
           <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'white', textTransform: 'uppercase', lineHeight: 1, marginBottom: '0.35rem' }}>
             {name}
           </p>
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', letterSpacing: '0.06em' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
             <span style={{ color: '#00c864', fontWeight: 700 }}>{wins}W</span>
             <span style={{ color: 'rgba(255,255,255,0.25)', margin: '0 4px' }}>·</span>
             <span style={{ color: 'var(--accent-red)', fontWeight: 700 }}>{losses}L</span>

@@ -117,13 +117,13 @@ export default async function TitleHistoryPage({ params }: PageProps) {
           {/* Left: text content */}
           <div style={{ flex: 1 }}>
             {/* Breadcrumb */}
-            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.15em', marginBottom: '1rem' }}>
+            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginBottom: '1rem' }}>
               <Link href="/titles" style={{ color: 'var(--gold)', textDecoration: 'none' }}>Championships</Link>
               {' / '}
               {title.name}
             </div>
 
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--gold)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <span style={{ width: 30, height: 1, background: 'var(--gold)' }} />
               {title.category.toUpperCase()} TITLE
             </p>
@@ -145,18 +145,18 @@ export default async function TitleHistoryPage({ params }: PageProps) {
             <div style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap' }}>
               <div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'white', lineHeight: 1 }}>{totalReigns}</div>
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>Total Reigns</div>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Total Reigns</div>
               </div>
               {longestReign && (
                 <div>
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'var(--gold)', lineHeight: 1 }}>{longestReign.days}</div>
-                  <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>Longest Reign (days)</div>
+                  <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Longest Reign (days)</div>
                 </div>
               )}
               {currentReign && (
                 <div>
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'var(--purple-hot)', lineHeight: 1 }}>{daysBetween(currentReign.won_date, null)}</div>
-                  <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>Current Reign (days)</div>
+                  <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Current Reign (days)</div>
                 </div>
               )}
             </div>
@@ -184,7 +184,7 @@ export default async function TitleHistoryPage({ params }: PageProps) {
       {/* Current champion */}
       {currentReign && currentHolders.length > 0 && (
         <section style={{ padding: '2rem 3rem', borderBottom: '1px solid var(--border)', background: 'rgba(255,201,51,0.04)' }}>
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--gold)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '1rem' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '1rem' }}>
             ★ CURRENT CHAMPION{currentHolders.length > 1 ? 'S' : ''}
           </p>
           <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap' }}>
@@ -230,14 +230,14 @@ export default async function TitleHistoryPage({ params }: PageProps) {
               >
                 <HolderLinks holders={currentHolders} color="var(--gold)" />
               </h2>
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.12em' }}>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
                 Won {formatDate(currentReign.won_date)}
                 {(currentReign as any).won_match?.shows?.name
                   ? ` at ${(currentReign as any).won_match.shows.name}`
                   : ''}
               </p>
               {currentReign.reign_number && (
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--purple-hot)', letterSpacing: '0.15em', fontWeight: 700, marginTop: '0.4rem' }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, marginTop: '0.4rem' }}>
                   Reign #{currentReign.reign_number}
                 </p>
               )}
@@ -248,12 +248,12 @@ export default async function TitleHistoryPage({ params }: PageProps) {
 
       {/* Reign history table */}
       <section style={{ padding: '2rem 3rem' }}>
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--purple-hot)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '1.5rem' }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '1.5rem' }}>
           REIGN HISTORY
         </p>
 
         {visibleReigns.length === 0 ? (
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
             No recorded reigns.
           </p>
         ) : (
@@ -270,7 +270,7 @@ export default async function TitleHistoryPage({ params }: PageProps) {
               }}
             >
               {['#', 'Champion', 'Won', 'Lost', 'Days'].map((h) => (
-                <span key={h} style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.15em', color: 'var(--text-dim)' }}>
+                <span key={h} style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-dim)' }}>
                   {h}
                 </span>
               ))}
@@ -296,7 +296,7 @@ export default async function TitleHistoryPage({ params }: PageProps) {
                     borderLeft: isCurrent ? '3px solid var(--gold)' : '3px solid transparent',
                   }}
                 >
-                  <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
+                  <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
                     {reign.reign_number ?? (visibleReigns.length - idx)}
                   </span>
 
@@ -308,11 +308,11 @@ export default async function TitleHistoryPage({ params }: PageProps) {
                   </div>
 
                   <div>
-                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-muted)', letterSpacing: '0.06em' }}>
+                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', letterSpacing: '0.06em' }}>
                       {formatDate(reign.won_date)}
                     </p>
                     {reign.won_match?.shows?.name && (
-                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.06em', marginTop: '0.15rem' }}>
+                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.06em', marginTop: '0.15rem' }}>
                         {reign.won_match.shows.name}
                       </p>
                     )}
@@ -320,20 +320,20 @@ export default async function TitleHistoryPage({ params }: PageProps) {
 
                   <div>
                     {isCurrent ? (
-                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700 }}>
+                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700 }}>
                         Present
                       </span>
                     ) : isCashedIn ? (
-                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: '#f59e0b', letterSpacing: '0.12em', fontWeight: 700 }}>
+                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: '#f59e0b', letterSpacing: '0.08em', fontWeight: 700 }}>
                         CASHED IN
                       </span>
                     ) : (
                       <>
-                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-muted)', letterSpacing: '0.06em' }}>
+                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', letterSpacing: '0.06em' }}>
                           {formatDate(reign.lost_date)}
                         </p>
                         {reign.lost_match?.shows?.name && (
-                          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.06em', marginTop: '0.15rem' }}>
+                          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.06em', marginTop: '0.15rem' }}>
                             {reign.lost_match.shows.name}
                           </p>
                         )}
@@ -346,7 +346,7 @@ export default async function TitleHistoryPage({ params }: PageProps) {
                       {days}
                     </span>
                     {isLongest && (
-                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.48rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700 }}>
+                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700 }}>
                         RECORD
                       </span>
                     )}

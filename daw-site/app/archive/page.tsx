@@ -72,7 +72,7 @@ export default async function ArchivePage({ searchParams }: PageProps) {
           <div className="section-label">DAW Warehouse LIVE</div>
           <h1 className="section-title">Match Archive</h1>
         </div>
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: '0.12em' }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
           {total.toLocaleString()} shows · Every result on record
         </p>
       </div>
@@ -102,7 +102,7 @@ export default async function ArchivePage({ searchParams }: PageProps) {
 
       {/* Show list — collapsible rows */}
       {shows.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)', fontFamily: 'var(--font-meta)', letterSpacing: '0.15em' }}>
+        <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)', fontFamily: 'var(--font-meta)', letterSpacing: '0.08em' }}>
           No shows found for the selected filters.
         </div>
       ) : (

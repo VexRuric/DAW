@@ -1,5 +1,6 @@
 'use client'
 
+import { localToday } from '@/lib/today'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
@@ -31,7 +32,7 @@ export default function TopBar() {
         supabase
           .from('shows')
           .select('name, show_date, show_type, ppv_name')
-          .gte('show_date', new Date().toISOString().split('T')[0])
+          .gte('show_date', localToday())
           .order('show_date', { ascending: true })
           .limit(1)
           .single(),
@@ -58,7 +59,7 @@ export default function TopBar() {
         fontFamily: 'var(--font-meta)',
         fontSize: '0.7rem',
         textTransform: 'uppercase',
-        letterSpacing: '0.2em',
+        letterSpacing: '0.08em',
         color: 'var(--text-strong)',
         display: 'flex',
         justifyContent: 'space-between',

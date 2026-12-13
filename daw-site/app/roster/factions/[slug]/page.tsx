@@ -170,14 +170,14 @@ export default async function FactionStatPage({ params }: PageProps) {
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: accentColor, zIndex: 20 }} />
 
         {isDisbanded && (
-          <div style={{ position: 'absolute', top: '1rem', left: '1rem', zIndex: 20, background: 'rgba(60,60,60,0.9)', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-meta)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.2em', padding: '4px 10px', textTransform: 'uppercase' }}>
+          <div style={{ position: 'absolute', top: '1rem', left: '1rem', zIndex: 20, background: 'rgba(60,60,60,0.9)', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', padding: '4px 10px', textTransform: 'uppercase' }}>
             DISBANDED
           </div>
         )}
 
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: 'clamp(1.5rem,4vw,2.5rem) clamp(1.25rem,4vw,3rem)', zIndex: 11 }}>
           {/* Breadcrumb */}
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.15em', marginBottom: '0.65rem' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginBottom: '0.65rem' }}>
             <Link href="/roster" style={{ color: 'var(--text-dim)', textDecoration: 'none' }}>Roster</Link>
             {' · '}
             <Link href="/roster/factions" style={{ color: 'var(--text-dim)', textDecoration: 'none' }}>Factions</Link>
@@ -200,7 +200,7 @@ export default async function FactionStatPage({ params }: PageProps) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={currentReign.titles.image_url} alt="" style={{ height: 36, maxWidth: 80, objectFit: 'contain', filter: 'drop-shadow(0 2px 8px rgba(255,201,51,0.5))', flexShrink: 0 }} />
               )}
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--gold)', letterSpacing: '0.2em', fontWeight: 700, margin: 0 }}>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em', fontWeight: 700, margin: 0 }}>
                 ★ {currentReign.titles?.name}
               </p>
             </div>
@@ -214,30 +214,30 @@ export default async function FactionStatPage({ params }: PageProps) {
 
           {/* Record */}
           <div>
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: accentColor, letterSpacing: '0.25em', fontWeight: 700, marginBottom: '1rem', textTransform: 'uppercase' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: accentColor, letterSpacing: '0.08em', fontWeight: 700, marginBottom: '1rem', textTransform: 'uppercase' }}>
               Career Record
             </p>
             <div style={{ padding: '1.25rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `3px solid ${accentColor}`, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '1rem' }}>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: '#00c864', lineHeight: 1 }}>{record.w}</div>
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>Wins</div>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Wins</div>
               </div>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'var(--accent-red)', lineHeight: 1 }}>{record.l}</div>
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>Losses</div>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Losses</div>
               </div>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'rgba(255,255,255,0.4)', lineHeight: 1 }}>{record.d}</div>
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>Draws</div>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Draws</div>
               </div>
             </div>
             <div style={{ display: 'flex', gap: '2rem', padding: '1rem', background: 'var(--surface)', border: '1px solid var(--border)' }}>
               <div>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Win %</p>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Win %</p>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--purple-hot)', lineHeight: 1 }}>{winPct}%</p>
               </div>
               <div>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Total Matches</p>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Total Matches</p>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--text-muted)', lineHeight: 1 }}>{record.total}</p>
               </div>
             </div>
@@ -247,7 +247,7 @@ export default async function FactionStatPage({ params }: PageProps) {
           <div>
             {currentMembers.length > 0 && (
               <div style={{ marginBottom: '1.5rem' }}>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: accentColor, letterSpacing: '0.25em', fontWeight: 700, marginBottom: '0.75rem', textTransform: 'uppercase' }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: accentColor, letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.75rem', textTransform: 'uppercase' }}>
                   Current Members
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
@@ -264,7 +264,7 @@ export default async function FactionStatPage({ params }: PageProps) {
                       )}
                       <div style={{ minWidth: 0 }}>
                         <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', color: 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 1 }}>{m.name}</p>
-                        {m.role && <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: isHeel ? 'var(--accent-red)' : 'var(--text-dim)', letterSpacing: '0.12em', marginTop: '0.15rem' }}>{m.role}</p>}
+                        {m.role && <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: isHeel ? 'var(--accent-red)' : 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.15rem' }}>{m.role}</p>}
                       </div>
                     </Link>
                   ))}
@@ -274,13 +274,13 @@ export default async function FactionStatPage({ params }: PageProps) {
 
             {formerMembers.length > 0 && (
               <div>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '0.75rem', textTransform: 'uppercase' }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.75rem', textTransform: 'uppercase' }}>
                   Former Members
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                   {formerMembers.map((m: { id: string; name: string }) => (
                     <Link key={m.id} href={`/roster/${toSlug(m.name)}`}
-                      style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textDecoration: 'none', padding: '0.3rem 0.65rem', border: '1px solid var(--border)', background: 'var(--surface)' }}
+                      style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textDecoration: 'none', padding: '0.3rem 0.65rem', border: '1px solid var(--border)', background: 'var(--surface)' }}
                     >
                       {m.name}
                     </Link>
@@ -291,7 +291,7 @@ export default async function FactionStatPage({ params }: PageProps) {
 
             {team.backstory && (
               <details style={{ border: '1px solid var(--border)', marginTop: '1.25rem' }}>
-                <summary style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'var(--cursor-pointer)', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.65rem 1rem', userSelect: 'none' }}>
+                <summary style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'var(--cursor-pointer)', listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.65rem 1rem', userSelect: 'none' }}>
                   <span>Faction Background</span>
                   <span style={{ opacity: 0.5 }}>▾</span>
                 </summary>
@@ -307,11 +307,11 @@ export default async function FactionStatPage({ params }: PageProps) {
         <div style={{ maxWidth: 1200, margin: '0 auto', background: 'var(--surface)', border: '1px solid var(--border)', overflow: 'hidden' }}>
           <div style={{ padding: '0.85rem 1.25rem', background: 'var(--surface-2)', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--text-strong)', textTransform: 'uppercase', margin: 0 }}>Match History</h2>
-            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>{matchHistory.length} MATCHES</span>
+            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>{matchHistory.length} MATCHES</span>
           </div>
 
           {matchHistory.length === 0 ? (
-            <p style={{ padding: '2rem 1.25rem', color: 'var(--text-muted)', fontFamily: 'var(--font-meta)', fontSize: '0.72rem', letterSpacing: '0.15em' }}>No match history found.</p>
+            <p style={{ padding: '2rem 1.25rem', color: 'var(--text-muted)', fontFamily: 'var(--font-meta)', fontSize: '0.72rem', letterSpacing: '0.08em' }}>No match history found.</p>
           ) : (
             <div style={{ maxHeight: 580, overflowY: 'auto' }}>
               {matchHistory.map((mp: {
@@ -346,7 +346,7 @@ export default async function FactionStatPage({ params }: PageProps) {
                       <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.88rem', color: 'var(--text-strong)', lineHeight: 1.1, textTransform: 'uppercase' }}>
                         {opponents ? `vs. ${opponents}` : m.match_type}
                       </p>
-                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.56rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.15rem' }}>
+                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.15rem' }}>
                         {new Date(m.shows.show_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         {' · '}{m.shows.ppv_name ?? m.shows.name}
                         {' · '}<span style={{ color: 'var(--text-muted)' }}>{m.match_type}</span>
@@ -355,7 +355,7 @@ export default async function FactionStatPage({ params }: PageProps) {
                       </p>
                     </div>
                     {m.rating && (
-                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700, whiteSpace: 'nowrap' }}>
                         ★ {m.rating}
                       </span>
                     )}

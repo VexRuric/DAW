@@ -18,8 +18,10 @@ export async function POST(request: Request) {
   const admin = createAdminClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, serviceKey)
 
   // Unassign all wrestlers and factions owned by this user
-  await admin.from('wrestlers').update({ submitted_by: null }).eq('submitted_by', userId)
-  await admin.from('teams').update({ submitted_by: null }).eq('submitted_by', userId)
+  for (const table of ['wrestlers', 'teams']) {
+    const { error: unassignErr } = await admin.from(table).update({ submitted_by: null }).eq('submitted_by', userId)
+    if (unassignErr) return Response.json({ error: unassignErr.message }, { status: 500 })
+  }
 
   // Delete the auth account (profile row will be cleaned up by FK cascade if configured, or stays as orphan)
   const { error } = await admin.auth.admin.deleteUser(userId)

@@ -35,7 +35,7 @@ export default async function AlumniPage() {
     <>
       {/* Hero */}
       <section style={{ padding: '4rem 3rem 1.5rem' }}>
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--purple-hot)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <span style={{ width: 30, height: 1, background: 'var(--purple-hot)' }} />
           RETIRED SUPERSTARS
         </p>
@@ -45,7 +45,7 @@ export default async function AlumniPage() {
         <div style={{ display: 'flex', gap: '3rem' }}>
           <div>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'var(--text-dim)', lineHeight: 1 }}>{alumni.length}</div>
-            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>ALUMNI</div>
+            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>ALUMNI</div>
           </div>
         </div>
       </section>
@@ -53,24 +53,24 @@ export default async function AlumniPage() {
       <div style={{ padding: '0 3rem' }}>
         {/* Tab switcher */}
         <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '2rem', borderBottom: '1px solid var(--border)' }}>
-          <Link href="/roster" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--text-dim)', borderBottom: '2px solid transparent' }}>
+          <Link href="/roster" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--text-dim)', borderBottom: '2px solid transparent' }}>
             Wrestlers
           </Link>
-          <Link href="/roster/factions" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--text-dim)', borderBottom: '2px solid transparent' }}>
+          <Link href="/roster/factions" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--text-dim)', borderBottom: '2px solid transparent' }}>
             Factions
           </Link>
-          <Link href="/roster/alumni" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--purple-hot)', borderBottom: '2px solid var(--purple-hot)' }}>
+          <Link href="/roster/alumni" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--purple-hot)', borderBottom: '2px solid var(--purple-hot)' }}>
             Alumni
           </Link>
         </div>
 
         {alumni.length === 0 ? (
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-dim)', letterSpacing: '0.15em', padding: '4rem 0' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-dim)', letterSpacing: '0.08em', padding: '4rem 0' }}>
             No alumni on record.
           </p>
         ) : (
           <div style={{ marginBottom: '4rem' }}>
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1rem' }}>
               {alumni.length} FORMER SUPERSTAR{alumni.length !== 1 ? 'S' : ''}
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem' }}>
@@ -138,8 +138,8 @@ function AlumniCard({ wrestler, record }: { wrestler: Wrestler; record: Wrestler
         position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2,
         background: 'rgba(60,60,60,0.92)',
         color: 'rgba(255,255,255,0.55)',
-        fontFamily: 'var(--font-meta)', fontSize: '0.5rem', fontWeight: 700,
-        letterSpacing: '0.15em', padding: '0.3rem 0.5rem',
+        fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
+        letterSpacing: '0.08em', padding: '0.3rem 0.5rem',
         textAlign: 'center', textTransform: 'uppercase',
       }}>
         ALUMNI
@@ -150,7 +150,7 @@ function AlumniCard({ wrestler, record }: { wrestler: Wrestler; record: Wrestler
           <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase', lineHeight: 1, marginBottom: '0.4rem' }}>
             {wrestler.name}
           </p>
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', letterSpacing: '0.06em' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
             <span style={{ color: 'rgba(0,200,100,0.6)', fontWeight: 700 }}>{record?.wins ?? 0}W</span>
             <span style={{ color: 'rgba(255,255,255,0.2)', margin: '0 4px' }}>·</span>
             <span style={{ color: 'rgba(255,51,85,0.6)', fontWeight: 700 }}>{record?.losses ?? 0}L</span>

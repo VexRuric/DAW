@@ -1,5 +1,6 @@
 'use client'
 
+import { localToday } from '@/lib/today'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { getStreamStatus } from '@/lib/site-data'
@@ -36,12 +37,6 @@ function formatStreamDate(dateStr: string): string {
   const day = d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()
   const month = d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase()
   return `${day} · ${month} ${d.getDate()}, ${d.getFullYear()}`
-}
-
-const HASHTAG_COLOR: Record<string, string> = {
-  ANDNEW:   'var(--accent-red)',
-  ANDSTILL: 'var(--gold)',
-  WINNER:   'var(--purple-hot)',
 }
 
 const DEFAULT_YT_PLAYLIST = 'PLJmTlWB_rLnAUfvozUqtODPuxAE3nC004'
@@ -92,7 +87,7 @@ export default function HomeStreamSection({
   // While the show's results are still being entered (or it's show day), re-fetch the
   // server-rendered matchcard periodically so newly recorded winners appear without a
   // reload. router.refresh() keeps client state, so the Twitch/YouTube embeds don't restart.
-  const today = new Date().toISOString().slice(0, 10)
+  const today = localToday()
   const resultsPending = !!show && show.show_date <= today && (show.status !== 'completed' || show.show_date === today)
   useEffect(() => {
     if (!resultsPending) return
@@ -127,9 +122,9 @@ export default function HomeStreamSection({
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <span style={{ display: 'inline-block', width: 24, height: 1, background: labelColor }} />
               <span style={{
-                fontFamily: 'var(--font-meta)', fontSize: '0.65rem',
+                fontFamily: 'var(--font-meta)', fontSize: '0.6875rem',
                 color: labelColor, fontWeight: 700,
-                letterSpacing: '0.25em', textTransform: 'uppercase',
+                letterSpacing: '0.08em', textTransform: 'uppercase',
               }}>
                 {labelText}
               </span>
@@ -174,7 +169,7 @@ export default function HomeStreamSection({
                 background: 'radial-gradient(ellipse at 50% 50%, rgba(128,0,218,0.3) 0%, #0e0e10 100%)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                   Loading…
                 </span>
               </div>
@@ -198,7 +193,7 @@ export default function HomeStreamSection({
                 />
               ) : (
                 <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+                  <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                     Loading Chat…
                   </span>
                 </div>
@@ -213,14 +208,14 @@ export default function HomeStreamSection({
               borderTop: '1px solid var(--border)',
               display: 'flex', alignItems: 'center', gap: '1rem',
             }}>
-              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                 Watch previous shows
               </span>
               <a
                 href={ytLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--accent-red)', letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none', fontWeight: 700 }}
+                style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--accent-red)', letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', fontWeight: 700 }}
               >
                 Open Playlist →
               </a>
@@ -236,13 +231,13 @@ export default function HomeStreamSection({
               <div className="stream-show-header" style={{ marginBottom: '1.25rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
                   {show.show_type === 'ppv' && (
-                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', background: 'var(--gold)', color: 'var(--bg-top)', padding: '0.15rem 0.45rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', background: 'var(--gold)', color: 'var(--bg-top)', padding: '0.15rem 0.45rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                       PAY-PER-VIEW
                     </span>
                   )}
                   <span style={{
-                    fontFamily: 'var(--font-meta)', fontSize: '0.55rem', fontWeight: 700,
-                    letterSpacing: '0.2em', textTransform: 'uppercase',
+                    fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
+                    letterSpacing: '0.08em', textTransform: 'uppercase',
                     color: show.status === 'completed' ? 'var(--accent-red)' : 'var(--purple-hot)',
                   }}>
                     {show.status === 'completed' ? '✓ RESULTS' : 'UPCOMING'}
@@ -250,13 +245,13 @@ export default function HomeStreamSection({
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={show.ppv_logo_url || '/dawlogo.png'} alt={show.ppv_name ?? show.name} style={{ maxHeight: 56, maxWidth: 220, objectFit: 'contain', display: 'block', marginBottom: '0.6rem' }} />
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.5rem', color: 'var(--text-dim)', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.15rem' }}>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.15rem' }}>
                   DAW PRESENTS
                 </div>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', color: 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 1, marginBottom: '0.35rem' }}>
                   {show.ppv_name ?? show.name}
                 </h2>
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-muted)', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700 }}>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700 }}>
                   {formatStreamDate(show.show_date)}
                   {matches.length > 0 && ` // ${matches.length} MATCH${matches.length !== 1 ? 'ES' : ''}`}
                 </div>
@@ -273,7 +268,7 @@ export default function HomeStreamSection({
                     />
                   ))
                 ) : matches.length === 0 ? (
-                  <div style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', textAlign: 'center' }}>
+                  <div style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', textAlign: 'center' }}>
                     No matches on record.
                   </div>
                 ) : (
@@ -283,10 +278,10 @@ export default function HomeStreamSection({
             </>
           ) : (
             <div style={{ paddingTop: '2rem' }}>
-              <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--purple-hot)', letterSpacing: '0.25em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.75rem' }}>
+              <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.75rem' }}>
                 // UPCOMING
               </div>
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
                 No upcoming shows scheduled yet.
               </p>
             </div>
@@ -308,14 +303,14 @@ function MysteryRow({ matchNumber, isMainEvent }: { matchNumber: number; isMainE
         <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.85rem', color: 'var(--text-dim)', textTransform: 'uppercase', lineHeight: 1.1, flex: 1 }}>
           Mystery
         </span>
-        <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.65rem', color: 'var(--purple-hot)', flexShrink: 0 }}>VS</span>
+        <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.6875rem', color: 'var(--purple-hot)', flexShrink: 0 }}>VS</span>
         <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.85rem', color: 'var(--text-dim)', textTransform: 'uppercase', lineHeight: 1.1, flex: 1, textAlign: 'right' }}>
           Mystery
         </span>
       </div>
       {isMainEvent && (
         <div style={{ paddingLeft: 36, marginTop: '0.3rem' }}>
-          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.5rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700 }}>★ MAIN EVENT</span>
+          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700 }}>★ MAIN EVENT</span>
         </div>
       )}
     </div>
@@ -338,29 +333,26 @@ function MatchBadges({ match, stipParts, center }: { match: CompactMatch; stipPa
   const justify = center ? 'center' : undefined
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: center ? 'center' : 'flex-start', gap: '0.18rem' }}>
-      {/* Row 1: match type + stipulation tags + non-title result hashtag */}
+      {/* Row 1: match type + stipulation tags */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', flexWrap: 'wrap', justifyContent: justify }}>
         {match.scheme !== 'Promo' && (
-          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.54rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
             {match.matchType}
           </span>
         )}
         {stipParts.map(tag => (
-          <span key={tag} style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: STIP_COLORS[tag] ?? 'var(--text-dim)', border: `1px solid ${STIP_COLORS[tag] ? STIP_COLORS[tag] + '55' : 'var(--border)'}`, padding: '0.04rem 0.22rem', letterSpacing: '0.08em', fontWeight: 700 }}>{tag}</span>
+          <span key={tag} style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: STIP_COLORS[tag] ?? 'var(--text-dim)', border: `1px solid ${STIP_COLORS[tag] ? STIP_COLORS[tag] + '55' : 'var(--border)'}`, padding: '0.04rem 0.22rem', letterSpacing: '0.08em', fontWeight: 700 }}>{tag}</span>
         ))}
-        {match.hashtag && !match.isTitleMatch && (
-          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.54rem', color: HASHTAG_COLOR[match.hashtag], letterSpacing: '0.1em', fontWeight: 700 }}>#{match.hashtag}</span>
-        )}
       </div>
       {/* Row 2: title info on its own line */}
       {match.isTitleMatch && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', flexWrap: 'wrap', justifyContent: justify }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', fontFamily: 'var(--font-meta)', fontSize: '0.52rem', background: 'rgba(255,201,51,0.12)', border: '1px solid var(--gold)', color: 'var(--gold)', padding: '0.04rem 0.28rem', letterSpacing: '0.1em', fontWeight: 700 }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', background: 'rgba(255,201,51,0.12)', border: '1px solid var(--gold)', color: 'var(--gold)', padding: '0.04rem 0.28rem', letterSpacing: '0.1em', fontWeight: 700 }}>
             {match.titleImageUrl && <img src={match.titleImageUrl} alt="" style={{ height: 14, maxWidth: 36, objectFit: 'contain', display: 'block' }} />}
             {match.hashtag ? `#${match.hashtag}` : 'TITLE ON THE LINE'}
           </span>
           {match.titleName && (
-            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{match.titleName}</span>
+            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{match.titleName}</span>
           )}
         </div>
       )}
@@ -419,12 +411,12 @@ function MatchRow({ match, showImages = true, showFactionLogos = true }: { match
         {isPromo ? (
           <>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.46rem', fontWeight: 700, letterSpacing: '0.14em', color: 'var(--purple-hot)', background: 'rgba(128,0,218,0.12)', border: '1px solid rgba(128,0,218,0.3)', padding: '0.12rem 0.4rem', flexShrink: 0 }}>
+              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--purple-hot)', background: 'rgba(128,0,218,0.12)', border: '1px solid rgba(128,0,218,0.3)', padding: '0.12rem 0.4rem', flexShrink: 0 }}>
                 PROMO
               </span>
               {sides.length > 0 ? sides.map((s, i) => (
                 <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                  {i > 0 && <span style={{ fontFamily: 'var(--font-meta)', color: 'var(--text-dim)', fontSize: '0.5rem', opacity: 0.5 }}>&amp;</span>}
+                  {i > 0 && <span style={{ fontFamily: 'var(--font-meta)', color: 'var(--text-dim)', fontSize: '0.6875rem', opacity: 0.5 }}>&amp;</span>}
                   {showImages && <WrestlerAvatar src={s.image_url} name={s.name} size="clamp(28px, 7vw, 36px)" />}
                   <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 3.6vw, 1.2rem)', color: sideNameColor(i), textTransform: 'uppercase', lineHeight: 1, transition: 'color 0.2s' }}>
                     {s.name}
@@ -447,22 +439,22 @@ function MatchRow({ match, showImages = true, showFactionLogos = true }: { match
                 {sides.length > 0 ? `${sides.length}-Man ` : ''}{match.matchType}
               </span>
               {stipParts.map(tag => (
-                <span key={tag} style={{ fontFamily: 'var(--font-meta)', fontSize: '0.44rem', color: STIP_COLORS[tag] ?? 'var(--text-dim)', border: `1px solid ${STIP_COLORS[tag] ? STIP_COLORS[tag] + '55' : 'var(--border)'}`, padding: '0.05rem 0.25rem', letterSpacing: '0.08em', fontWeight: 700 }}>{tag}</span>
+                <span key={tag} style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: STIP_COLORS[tag] ?? 'var(--text-dim)', border: `1px solid ${STIP_COLORS[tag] ? STIP_COLORS[tag] + '55' : 'var(--border)'}`, padding: '0.05rem 0.25rem', letterSpacing: '0.08em', fontWeight: 700 }}>{tag}</span>
               ))}
             </div>
             {sides.length > 0 && (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem', flexWrap: 'wrap' }}>
                 {sides.map((s, i) => (
                   <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.15rem', flexShrink: 0 }}>
-                    {i > 0 && <span style={{ color: 'var(--text-dim)', opacity: 0.35, fontSize: '0.45rem', flexShrink: 0 }}>·</span>}
-                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.56rem', color: sideNameColor(i), fontWeight: match.winningSideIdx === i ? 700 : 400, letterSpacing: '0.05em', textTransform: 'uppercase', transition: 'color 0.2s' }}>{s.name}</span>
+                    {i > 0 && <span style={{ color: 'var(--text-dim)', opacity: 0.35, fontSize: '0.6875rem', flexShrink: 0 }}>·</span>}
+                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: sideNameColor(i), fontWeight: match.winningSideIdx === i ? 700 : 400, letterSpacing: '0.05em', textTransform: 'uppercase', transition: 'color 0.2s' }}>{s.name}</span>
                   </span>
                 ))}
               </div>
             )}
             {match.winningSideIdx !== null && sides[match.winningSideIdx] && (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem' }}>
-                <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.5rem', color: 'var(--text-dim)', letterSpacing: '0.14em', fontWeight: 700 }}>WINNER</span>
+                <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', fontWeight: 700 }}>WINNER</span>
                 <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: '#22cc66', textTransform: 'uppercase', lineHeight: 1 }}>{sides[match.winningSideIdx].name}</span>
               </div>
             )}
@@ -488,7 +480,7 @@ function MatchRow({ match, showImages = true, showFactionLogos = true }: { match
                   {sides[0]?.name ?? 'TBA'}
                 </span>
               </div>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.65rem', color: 'var(--purple-hot)', flexShrink: 0, opacity: 0.8 }}>VS</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.6875rem', color: 'var(--purple-hot)', flexShrink: 0, opacity: 0.8 }}>VS</span>
               {/* Side B: name left of images */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0, maxWidth: 'clamp(120px, 45%, 300px)' }}>
                 <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 4.2vw, 1.26rem)', color: sideNameColor(1), textTransform: 'uppercase', lineHeight: 1.1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', transition: 'color 0.2s' }}>
@@ -511,18 +503,18 @@ function MatchRow({ match, showImages = true, showFactionLogos = true }: { match
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', flexWrap: 'wrap', justifyContent: 'center' }}>
                   {(sides[0]?.members ?? []).map((m, i) => (
                     <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
-                      {i > 0 && <span style={{ color: 'var(--text-dim)', opacity: 0.3, fontSize: '0.4rem' }}>·</span>}
+                      {i > 0 && <span style={{ color: 'var(--text-dim)', opacity: 0.3, fontSize: '0.6875rem' }}>·</span>}
                       {/* Only show small avatar here when the VS row is using a logo (to avoid duplicate renders) */}
                       {showImages && sideUsesLogo(0) && <WrestlerAvatar src={m.image_url} name={m.name} size="clamp(18px, 5vw, 26px)" />}
                       <span style={{ fontFamily: 'var(--font-meta)', fontSize: 'clamp(0.44rem, 1.5vw, 0.54rem)', color: 'var(--text-muted)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>{m.name}</span>
                     </span>
                   ))}
                 </div>
-                <span style={{ color: 'var(--border)', fontSize: '0.5rem', opacity: 0.5, flexShrink: 0 }}>|</span>
+                <span style={{ color: 'var(--border)', fontSize: '0.6875rem', opacity: 0.5, flexShrink: 0 }}>|</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', flexWrap: 'wrap', justifyContent: 'center' }}>
                   {(sides[1]?.members ?? []).map((m, i) => (
                     <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
-                      {i > 0 && <span style={{ color: 'var(--text-dim)', opacity: 0.3, fontSize: '0.4rem' }}>·</span>}
+                      {i > 0 && <span style={{ color: 'var(--text-dim)', opacity: 0.3, fontSize: '0.6875rem' }}>·</span>}
                       {showImages && sideUsesLogo(1) && <WrestlerAvatar src={m.image_url} name={m.name} size="clamp(18px, 5vw, 26px)" />}
                       <span style={{ fontFamily: 'var(--font-meta)', fontSize: 'clamp(0.44rem, 1.5vw, 0.54rem)', color: 'var(--text-muted)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>{m.name}</span>
                     </span>
@@ -539,7 +531,7 @@ function MatchRow({ match, showImages = true, showFactionLogos = true }: { match
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
               {sides.map((s, i) => (
                 <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
-                  {i > 0 && <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.6rem', color: 'var(--purple-hot)', opacity: 0.6, flexShrink: 0 }}>vs</span>}
+                  {i > 0 && <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.6875rem', color: 'var(--purple-hot)', opacity: 0.6, flexShrink: 0 }}>vs</span>}
                   {showImages && <WrestlerAvatar src={s.image_url} name={s.name} size="clamp(28px, 7vw, 36px)" />}
                   <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(0.94rem, 3.6vw, 1.14rem)', color: sideNameColor(i), textTransform: 'uppercase', lineHeight: 1, transition: 'color 0.2s' }}>{s.name}</span>
                 </span>

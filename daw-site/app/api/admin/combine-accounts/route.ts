@@ -36,8 +36,10 @@ export async function POST(request: Request) {
   if (profileErr) return Response.json({ error: profileErr.message }, { status: 500 })
 
   // Transfer all wrestlers and factions to the kept account
-  await admin.from('wrestlers').update({ submitted_by: keepUserId }).eq('submitted_by', deleteUserId)
-  await admin.from('teams').update({ submitted_by: keepUserId }).eq('submitted_by', deleteUserId)
+  for (const table of ['wrestlers', 'teams']) {
+    const { error: moveErr } = await admin.from(table).update({ submitted_by: keepUserId }).eq('submitted_by', deleteUserId)
+    if (moveErr) return Response.json({ error: moveErr.message }, { status: 500 })
+  }
 
   // Delete the merged account
   const { error } = await admin.auth.admin.deleteUser(deleteUserId)

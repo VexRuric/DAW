@@ -118,7 +118,7 @@ function LoginPageInner() {
           <span style={{ fontFamily: 'var(--font-display)', fontSize: '3.5rem', color: 'var(--text-strong)', textTransform: 'uppercase', letterSpacing: '-0.01em', lineHeight: 1 }}>
             DAW{' '}
             <span style={{ color: 'var(--purple-hot)' }}>WAREHOUSE</span>
-            <sup style={{ fontSize: '0.75rem', fontFamily: 'var(--font-meta)', color: '#fff', background: 'var(--accent-red)', padding: '2px 6px', marginLeft: '0.4rem', verticalAlign: 'middle', letterSpacing: '0.15em' }}>
+            <sup style={{ fontSize: '0.75rem', fontFamily: 'var(--font-meta)', color: '#fff', background: 'var(--accent-red)', padding: '2px 6px', marginLeft: '0.4rem', verticalAlign: 'middle', letterSpacing: '0.08em' }}>
               LIVE
             </sup>
           </span>
@@ -150,7 +150,7 @@ function LoginPageInner() {
         <a
           href="https://twitch.tv/daware"
           target="_blank" rel="noopener noreferrer"
-          style={{ marginTop: '3rem', display: 'inline-flex', alignItems: 'center', gap: '0.6rem', fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: '#a970ff', letterSpacing: '0.15em', textDecoration: 'none', position: 'relative' }}
+          style={{ marginTop: '3rem', display: 'inline-flex', alignItems: 'center', gap: '0.6rem', fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: '#a970ff', letterSpacing: '0.08em', textDecoration: 'none', position: 'relative' }}
         >
           <span style={{ fontSize: '1rem' }}>📺</span>
           TWITCH.TV/DAWARE — LIVE THURSDAYS
@@ -162,7 +162,7 @@ function LoginPageInner() {
         <div style={{ width: '100%', maxWidth: 400 }}>
 
           <div style={{ marginBottom: '2.5rem' }}>
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--purple-hot)', letterSpacing: '0.3em', marginBottom: '0.75rem' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>
               JOIN THE FEDERATION
             </p>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '3rem', color: 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 1 }}>
@@ -175,10 +175,10 @@ function LoginPageInner() {
             <div style={{ marginBottom: '1.25rem', padding: '0.75rem 1rem', background: 'rgba(255,159,0,0.08)', border: '1px solid rgba(255,159,0,0.35)', display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
               <span style={{ fontSize: '1rem', flexShrink: 0, marginTop: '0.05rem' }}>⚠</span>
               <div>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--gold)', fontWeight: 700, letterSpacing: '0.08em', marginBottom: '0.25rem' }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', fontWeight: 700, letterSpacing: '0.08em', marginBottom: '0.25rem' }}>
                   {browserWarning} detected
                 </p>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-muted)', letterSpacing: '0.04em', lineHeight: 1.6 }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', letterSpacing: '0.04em', lineHeight: 1.6 }}>
                   Twitch and Discord OAuth may not work in {browserWarning}. Use <strong style={{ color: 'var(--text-strong)' }}>email sign-in below</strong>, or switch to Chrome or Firefox.
                 </p>
               </div>
@@ -206,7 +206,7 @@ function LoginPageInner() {
             {/* Divider */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', margin: '0.25rem 0' }}>
               <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>OR</span>
+              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>OR</span>
               <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
             </div>
 
@@ -238,9 +238,9 @@ function LoginPageInner() {
                         background: emailMode === m ? 'var(--purple)' : 'transparent',
                         border: 'none',
                         color: emailMode === m ? 'var(--text-strong)' : 'var(--text-dim)',
-                        fontFamily: 'var(--font-meta)', fontSize: '0.62rem',
-                        fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase',
-                        cursor: 'var(--cursor-pointer)', transition: 'all .15s',
+                        fontFamily: 'var(--font-meta)', fontSize: '0.6875rem',
+                        fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
+                        cursor: 'var(--cursor-pointer)', transition: 'color .15s, background-color .15s, border-color .15s, opacity .15s, transform .15s, box-shadow .15s',
                       }}
                     >
                       {m === 'signin' ? 'Sign In' : 'Sign Up'}
@@ -289,13 +289,13 @@ function LoginPageInner() {
                 </div>
 
                 {error && (
-                  <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--accent-red)', letterSpacing: '0.08em', padding: '0.5rem 0.75rem', background: 'rgba(255,51,85,0.08)', border: '1px solid rgba(255,51,85,0.25)' }}>
+                  <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--accent-red)', letterSpacing: '0.08em', padding: '0.5rem 0.75rem', background: 'rgba(255,51,85,0.08)', border: '1px solid rgba(255,51,85,0.25)' }}>
                     {error}
                   </div>
                 )}
 
                 {successMsg && (
-                  <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: '#34d399', letterSpacing: '0.08em', padding: '0.5rem 0.75rem', background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)' }}>
+                  <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: '#34d399', letterSpacing: '0.08em', padding: '0.5rem 0.75rem', background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)' }}>
                     {successMsg}
                   </div>
                 )}
@@ -312,7 +312,7 @@ function LoginPageInner() {
             )}
           </div>
 
-          <p style={{ marginTop: '2rem', fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-dim)', letterSpacing: '0.1em', textAlign: 'center', lineHeight: 1.8 }}>
+          <p style={{ marginTop: '2rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em', textAlign: 'center', lineHeight: 1.8 }}>
             By continuing, you agree to the DAW rules and community standards.
             <br />
             Wrestler submissions are subject to Daware approval.

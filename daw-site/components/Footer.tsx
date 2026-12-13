@@ -36,8 +36,8 @@ export default function Footer() {
           <span style={{ color: 'var(--purple-hot)' }}>DAW</span> WAREHOUSE
           <span style={{
             background: 'var(--accent-red)', color: 'white',
-            fontFamily: 'var(--font-meta)', fontSize: '0.5rem',
-            padding: '0.15rem 0.35rem', letterSpacing: '0.15em',
+            fontFamily: 'var(--font-meta)', fontSize: '0.6875rem',
+            padding: '0.15rem 0.35rem', letterSpacing: '0.08em',
             marginLeft: '0.5rem', verticalAlign: 'middle',
           }}>
             LIVE
@@ -45,7 +45,7 @@ export default function Footer() {
         </div>
         <p style={{
           fontFamily: 'var(--font-meta)', fontSize: '0.72rem',
-          color: 'var(--text-muted)', letterSpacing: '0.12em', lineHeight: 1.7,
+          color: 'var(--text-muted)', letterSpacing: '0.08em', lineHeight: 1.7,
         }}>
           A community-built wrestling federation. Real matches, real stats, real champions.
           All results recorded live on Twitch.
@@ -58,9 +58,9 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                fontFamily: 'var(--font-meta)', fontSize: '0.65rem',
+                fontFamily: 'var(--font-meta)', fontSize: '0.6875rem',
                 color: 'var(--text-dim)', textDecoration: 'none',
-                letterSpacing: '0.15em', textTransform: 'uppercase',
+                letterSpacing: '0.08em', textTransform: 'uppercase',
                 fontWeight: 700, transition: 'color 0.2s',
                 padding: '0.3rem 0.6rem', border: '1px solid var(--border)',
               }}
@@ -77,8 +77,8 @@ export default function Footer() {
         borderTop: '1px solid var(--border)',
         display: 'flex', justifyContent: 'space-between',
         flexWrap: 'wrap', gap: '0.5rem',
-        fontFamily: 'var(--font-meta)', fontSize: '0.65rem',
-        color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase',
+        fontFamily: 'var(--font-meta)', fontSize: '0.6875rem',
+        color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase',
       }}>
         <span>© {year} DAW Warehouse LIVE. All rights reserved.</span>
         <span>Built by Ruric · Powered by Supabase + Next.js</span>

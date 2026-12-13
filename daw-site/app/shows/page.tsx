@@ -86,13 +86,13 @@ export default async function ShowsPage({ searchParams }: PageProps) {
           <div className="section-label">DAW Warehouse LIVE</div>
           <h1 className="section-title">Match Reports</h1>
         </div>
-        <Link href="/" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.68rem', color: 'var(--text-dim)', textDecoration: 'none', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700 }}>
+        <Link href="/" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', textDecoration: 'none', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700 }}>
           ← Home
         </Link>
       </div>
 
       {shows.length === 0 ? (
-        <div style={{ padding: '4rem', textAlign: 'center', fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-dim)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+        <div style={{ padding: '4rem', textAlign: 'center', fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
           No results on record yet.
         </div>
       ) : (
@@ -110,14 +110,14 @@ export default async function ShowsPage({ searchParams }: PageProps) {
                 {/* Show header */}
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', marginBottom: '1.75rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border)', flexWrap: 'wrap' }}>
                   {isPPV && (
-                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', background: 'var(--accent-red)', color: '#fff', padding: '0.2rem 0.45rem' }}>
+                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', background: 'var(--accent-red)', color: '#fff', padding: '0.2rem 0.45rem' }}>
                       PPV
                     </span>
                   )}
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 3vw, 2.25rem)', color: 'var(--text-strong)', textTransform: 'uppercase', letterSpacing: '0.01em', lineHeight: 1, margin: 0 }}>
                     {showLabel}
                   </h2>
-                  <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700 }}>
+                  <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700 }}>
                     {formatDateShortAbbr(show.show_date)}
                   </span>
                 </div>
@@ -145,17 +145,17 @@ export default async function ShowsPage({ searchParams }: PageProps) {
                             <div style={{ width: '100%', height: '100%', background: `radial-gradient(ellipse at 50% 40%, ${HASHTAG_BG[hashtag]}28 0%, var(--surface-2) 100%)` }} />
                           )}
                           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%)', pointerEvents: 'none' }} />
-                          <span style={{ position: 'absolute', top: '0.6rem', left: '0.6rem', fontFamily: 'var(--font-meta)', fontSize: '0.52rem', padding: '0.15rem 0.4rem', background: HASHTAG_BG[hashtag], color: HASHTAG_FG[hashtag], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                          <span style={{ position: 'absolute', top: '0.6rem', left: '0.6rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', padding: '0.15rem 0.4rem', background: HASHTAG_BG[hashtag], color: HASHTAG_FG[hashtag], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                             #{hashtag}
                           </span>
-                          <span style={{ position: 'absolute', bottom: '0.6rem', right: '0.6rem', fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'rgba(255,255,255,0.55)', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 700 }}>
+                          <span style={{ position: 'absolute', bottom: '0.6rem', right: '0.6rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.55)', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700 }}>
                             Match {match.match_number}
                           </span>
                         </div>
 
                         {/* Text body */}
                         <div style={{ padding: '0.9rem 1rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', flex: 1 }}>
-                          <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700 }}>
+                          <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700 }}>
                             {match.is_title_match && match.titles?.name
                               ? `${match.titles.name} · ${match.match_type}`
                               : match.scheme === 'Promo' ? 'Promo' : match.match_type}
@@ -181,17 +181,17 @@ export default async function ShowsPage({ searchParams }: PageProps) {
       {totalPages > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginTop: '3.5rem', flexWrap: 'wrap' }}>
           {page > 1 && (
-            <Link href={buildUrl(page - 1)} style={{ padding: '0.5rem 1rem', fontFamily: 'var(--font-meta)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textDecoration: 'none', border: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+            <Link href={buildUrl(page - 1)} style={{ padding: '0.5rem 1rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.1em', textDecoration: 'none', border: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
               ← Prev
             </Link>
           )}
           {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => (
-            <Link key={p} href={buildUrl(p)} style={{ padding: '0.5rem 0.9rem', fontFamily: 'var(--font-meta)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textDecoration: 'none', border: `1px solid ${p === page ? 'var(--purple-hot)' : 'var(--border)'}`, background: p === page ? 'rgba(168,77,255,0.15)' : 'transparent', color: p === page ? 'var(--purple-hot)' : 'var(--text-muted)', textTransform: 'uppercase' }}>
+            <Link key={p} href={buildUrl(p)} style={{ padding: '0.5rem 0.9rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.1em', textDecoration: 'none', border: `1px solid ${p === page ? 'var(--purple-hot)' : 'var(--border)'}`, background: p === page ? 'rgba(168,77,255,0.15)' : 'transparent', color: p === page ? 'var(--purple-hot)' : 'var(--text-muted)', textTransform: 'uppercase' }}>
               {p}
             </Link>
           ))}
           {page < totalPages && (
-            <Link href={buildUrl(page + 1)} style={{ padding: '0.5rem 1rem', fontFamily: 'var(--font-meta)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textDecoration: 'none', border: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+            <Link href={buildUrl(page + 1)} style={{ padding: '0.5rem 1rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.1em', textDecoration: 'none', border: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
               Next →
             </Link>
           )}

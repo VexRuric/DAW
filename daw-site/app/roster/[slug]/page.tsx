@@ -240,10 +240,10 @@ export default async function WrestlerStatPage({ params }: PageProps) {
         <div style={{ position: 'absolute', bottom: '1.5rem', left: 0, right: 0, padding: '0 clamp(1.5rem,4vw,3rem)', zIndex: 3 }}>
           <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '0.6rem' }}>
             {wrestler.injured && (
-              <span className="pill pill-red" style={{ fontSize: '0.6rem' }}>Injured</span>
+              <span className="pill pill-red" style={{ fontSize: '0.6875rem' }}>Injured</span>
             )}
             {isLegend && (
-              <div style={{ background: 'rgba(20,14,0,0.85)', border: '1px solid rgba(255,201,51,0.5)', color: 'rgba(255,201,51,0.9)', fontFamily: 'var(--font-meta)', fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.22em', padding: '3px 8px', textTransform: 'uppercase' }}>
+              <div style={{ background: 'rgba(20,14,0,0.85)', border: '1px solid rgba(255,201,51,0.5)', color: 'rgba(255,201,51,0.9)', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', padding: '3px 8px', textTransform: 'uppercase' }}>
                 ★ LEGEND
               </div>
             )}
@@ -284,7 +284,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
                   style={{ height: 38, maxWidth: 90, objectFit: 'contain', filter: 'drop-shadow(0 2px 8px rgba(255,201,51,0.5))', flexShrink: 0 }}
                 />
               )}
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--gold)', letterSpacing: '0.2em', fontWeight: 700, margin: 0 }}>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em', fontWeight: 700, margin: 0 }}>
                 ★ {currentReign.titles?.name}
               </p>
             </div>
@@ -298,7 +298,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
 
           {/* Left: career stat breakdown */}
           <div>
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: accentColor, letterSpacing: '0.25em', fontWeight: 700, marginBottom: '1rem', textTransform: 'uppercase' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: accentColor, letterSpacing: '0.08em', fontWeight: 700, marginBottom: '1rem', textTransform: 'uppercase' }}>
               Career Record
             </p>
 
@@ -314,12 +314,12 @@ export default async function WrestlerStatPage({ params }: PageProps) {
             {/* Win % and rating */}
             <div style={{ display: 'flex', gap: '2rem', marginTop: '1.5rem', padding: '1rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `3px solid ${accentColor}`, flexWrap: 'wrap' }}>
               <div>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Win %</p>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Win %</p>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--purple-hot)', lineHeight: 1 }}>{winPct}%</p>
               </div>
               {avgRating && (
                 <div>
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Avg Match ★</p>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Avg Match ★</p>
                   <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--gold)', lineHeight: 1 }}>{avgRating}/5</p>
                 </div>
               )}
@@ -327,7 +327,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
                 const unpaid = fines.filter((f: any) => !f.paid).reduce((s: number, f: any) => s + f.amount, 0)
                 return (
                   <div style={{ marginLeft: 'auto' }}>
-                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Fines</p>
+                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>Fines</p>
                     <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--accent-red)', lineHeight: 1 }}>${unpaid.toLocaleString()}</p>
                   </div>
                 )
@@ -337,17 +337,17 @@ export default async function WrestlerStatPage({ params }: PageProps) {
             {/* Fines list — only shown if wrestler has fines */}
             {fines.length > 0 && (
               <div style={{ marginTop: '1.25rem' }}>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Fine History</p>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Fine History</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                   {fines.map((f: any) => (
                     <div key={f.id} style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', padding: '0.5rem 0.75rem', background: 'var(--surface)', border: `1px solid ${f.paid ? 'var(--border)' : 'rgba(255,51,85,0.25)'}`, flexWrap: 'wrap', opacity: f.paid ? 0.55 : 1 }}>
                       <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', color: f.paid ? 'var(--text-dim)' : 'var(--accent-red)', flexShrink: 0 }}>${f.amount.toLocaleString()}</span>
-                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-muted)', flex: 1, minWidth: 0 }}>{f.reason || '—'}</span>
+                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', flex: 1, minWidth: 0 }}>{f.reason || '—'}</span>
                       {f.paid
-                        ? <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.5rem', color: '#00c864', letterSpacing: '0.12em', fontWeight: 700, flexShrink: 0 }}>PAID</span>
-                        : <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.5rem', color: 'var(--accent-red)', letterSpacing: '0.12em', fontWeight: 700, flexShrink: 0 }}>UNPAID</span>
+                        ? <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: '#00c864', letterSpacing: '0.08em', fontWeight: 700, flexShrink: 0 }}>PAID</span>
+                        : <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--accent-red)', letterSpacing: '0.08em', fontWeight: 700, flexShrink: 0 }}>UNPAID</span>
                       }
-                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', flexShrink: 0 }}>
+                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', flexShrink: 0 }}>
                         {new Date(f.issued_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         {(f.shows?.ppv_name ?? f.shows?.name) ? ` · ${f.shows.ppv_name ?? f.shows.name}` : ''}
                       </span>
@@ -360,7 +360,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
             {/* Faction / Team links */}
             {currentTeams.length > 0 && (
               <div style={{ marginTop: '1.25rem' }}>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Current Faction / Team</p>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Current Faction / Team</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                   {currentTeams.map((team: { id: string; name: string }) => (
                     <Link
@@ -372,7 +372,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
                         background: 'rgba(128,0,218,0.08)',
                         border: '1px solid var(--purple)',
                         color: 'var(--purple-hot)',
-                        fontFamily: 'var(--font-meta)', fontSize: '0.68rem', fontWeight: 700,
+                        fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
                         letterSpacing: '0.1em', textDecoration: 'none', textTransform: 'uppercase',
                       }}
                     >
@@ -387,7 +387,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
           {/* Right: bio details + backstory */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div>
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: accentColor, letterSpacing: '0.25em', fontWeight: 700, marginBottom: '1rem', textTransform: 'uppercase' }}>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: accentColor, letterSpacing: '0.08em', fontWeight: 700, marginBottom: '1rem', textTransform: 'uppercase' }}>
                 Superstar Info
               </p>
 
@@ -401,7 +401,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
               </div>
               {finisherMoves.length > 0 && (
                 <div style={{ marginTop: '1rem', padding: '0.85rem 1rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `3px solid ${accentColor}` }}>
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
                     Finishing Move{finisherMoves.length > 1 ? 's' : ''}
                   </p>
                   {finisherMoves.map((m, i) => (
@@ -416,7 +416,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
 
             {wrestler.gimmick && (
               <div style={{ padding: '0.85rem 1rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `3px solid ${accentColor}` }}>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>Gimmick / Style</p>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>Gimmick / Style</p>
                 <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.5, fontStyle: 'italic' }}>
                   &ldquo;{wrestler.gimmick}&rdquo;
                 </p>
@@ -427,8 +427,8 @@ export default async function WrestlerStatPage({ params }: PageProps) {
             {wrestler.backstory && (
               <details style={{ border: '1px solid var(--border)' }}>
                 <summary style={{
-                  fontFamily: 'var(--font-meta)', fontSize: '0.62rem', fontWeight: 700,
-                  color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase',
+                  fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
+                  color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase',
                   cursor: 'var(--cursor-pointer)', listStyle: 'none',
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                   padding: '0.65rem 1rem', userSelect: 'none',
@@ -455,13 +455,13 @@ export default async function WrestlerStatPage({ params }: PageProps) {
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--text-strong)', textTransform: 'uppercase', margin: 0 }}>
               Match History
             </h2>
-            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>
+            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
               {matchHistory.length} MATCHES
             </span>
           </div>
 
           {matchHistory.length === 0 ? (
-            <p style={{ padding: '2rem 1.25rem', color: 'var(--text-muted)', fontFamily: 'var(--font-meta)', fontSize: '0.72rem', letterSpacing: '0.15em' }}>
+            <p style={{ padding: '2rem 1.25rem', color: 'var(--text-muted)', fontFamily: 'var(--font-meta)', fontSize: '0.72rem', letterSpacing: '0.08em' }}>
               No match history found.
             </p>
           ) : (
@@ -509,7 +509,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
                           ? (m.stipulation ?? 'Promo')
                           : opponents ? `vs. ${opponents}` : m.match_type}
                       </p>
-                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.56rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.15rem' }}>
+                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.15rem' }}>
                         {new Date(m.shows.show_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         {' · '}{m.shows.ppv_name ?? m.shows.name}
                         {' · '}<span style={{ color: 'var(--text-muted)' }}>{m.scheme === 'Promo' ? 'Promo' : m.match_type}</span>
@@ -518,7 +518,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
                       </p>
                     </div>
                     {m.rating && (
-                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700, whiteSpace: 'nowrap' }}>
                         ★ {m.rating}
                       </span>
                     )}
@@ -547,7 +547,7 @@ function StatRow({ label, stat, accent, bold }: { label: string; stat: StatLine;
       background: bold ? 'rgba(255,255,255,0.04)' : 'transparent',
       borderBottom: bold ? 'none' : '1px solid rgba(42,42,51,0.4)',
     }}>
-      <span style={{ fontFamily: 'var(--font-meta)', fontSize: bold ? '0.65rem' : '0.6rem', color: bold ? 'var(--text-strong)' : 'var(--text-dim)', letterSpacing: '0.12em', fontWeight: bold ? 700 : 400, textTransform: 'uppercase' }}>
+      <span style={{ fontFamily: 'var(--font-meta)', fontSize: bold ? '0.65rem' : '0.6rem', color: bold ? 'var(--text-strong)' : 'var(--text-dim)', letterSpacing: '0.08em', fontWeight: bold ? 700 : 400, textTransform: 'uppercase' }}>
         {label}
       </span>
       <span style={{ fontFamily: 'var(--font-meta)', fontSize: bold ? '0.72rem' : '0.65rem', letterSpacing: '0.06em', fontWeight: bold ? 700 : 400 }}>
@@ -556,7 +556,7 @@ function StatRow({ label, stat, accent, bold }: { label: string; stat: StatLine;
         <span style={{ color: 'var(--accent-red)' }}>{stat.l}L</span>
         <span style={{ color: 'rgba(255,255,255,0.2)', margin: '0 6px' }}>·</span>
         <span style={{ color: 'rgba(255,255,255,0.4)' }}>{stat.d}D</span>
-        <span style={{ color: 'var(--text-dim)', marginLeft: 10, fontSize: '0.55rem' }}>({stat.total})</span>
+        <span style={{ color: 'var(--text-dim)', marginLeft: 10, fontSize: '0.6875rem' }}>({stat.total})</span>
       </span>
     </div>
   )
@@ -565,7 +565,7 @@ function StatRow({ label, stat, accent, bold }: { label: string; stat: StatLine;
 function BioStat({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ padding: '0.65rem 0.85rem', background: 'var(--surface)', border: '1px solid var(--border)' }}>
-      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.5rem', color: 'var(--text-dim)', letterSpacing: '0.15em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.25rem' }}>{label}</p>
+      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.25rem' }}>{label}</p>
       <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 1.1 }}>{value}</p>
     </div>
   )

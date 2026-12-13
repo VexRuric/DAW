@@ -103,7 +103,7 @@ function ColorPicker({ label, value, onChange }: { label: string; value: string;
           onChange={(e) => onChange(e.target.value)}
           maxLength={7}
           placeholder="#8000da"
-          style={{ fontFamily: 'var(--font-meta)', letterSpacing: '0.15em' }}
+          style={{ fontFamily: 'var(--font-meta)', letterSpacing: '0.08em' }}
         />
       </div>
     </div>
@@ -135,7 +135,7 @@ function DropZone({ preview, onFile }: { preview: string | null; onFile: (f: Fil
         <>
           <span style={{ fontSize: '2rem' }}>🖼️</span>
           <span>Drop image here or <span style={{ color: 'var(--purple-hot)' }}>browse</span></span>
-          <span style={{ fontSize: '0.55rem', opacity: 0.6 }}>PNG / JPG — Max 5MB</span>
+          <span style={{ fontSize: '0.6875rem', opacity: 0.6 }}>PNG / JPG — Max 5MB</span>
         </>
       )}
       <input ref={ref} type="file" accept="image/*" style={{ display: 'none' }}
@@ -316,7 +316,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
             {/* Community disclaimer */}
             {creationType === 'community' && (
               <div style={{ margin: '0 0 1.25rem', padding: '0.85rem 1rem', background: 'rgba(255,159,0,0.08)', border: '1px solid rgba(255,159,0,0.4)', borderLeft: '3px solid var(--gold)' }}>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.68rem', color: 'var(--gold)', letterSpacing: '0.05em', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.05em', lineHeight: 1.7, margin: 0 }}>
                   <strong>WWE 2K Community Creation:</strong> Make sure your creation has the keyword <strong>DAWARE</strong> added in the WWE 2K creation tool so it can be found and downloaded for the show.
                 </p>
               </div>
@@ -348,7 +348,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
               <>
                 {/* Disclaimer */}
                 <div style={{ margin: '0 0 1.25rem', padding: '0.75rem 1rem', background: 'rgba(128,0,218,0.07)', border: '1px solid rgba(128,0,218,0.25)', borderLeft: '3px solid var(--purple-hot)' }}>
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.04em', lineHeight: 1.75, margin: 0 }}>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.04em', lineHeight: 1.75, margin: 0 }}>
                     <strong style={{ color: 'var(--purple-hot)' }}>Heads up:</strong> Every field below is optional — feel free to leave anything blank and the creative team will fill in the gaps. Or type <strong style={{ color: 'var(--text-strong)' }}>random</strong> in any text field if you want to be surprised!
                   </p>
                 </div>
@@ -372,7 +372,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
                         onChange={(e) => setHeightInches(Number(e.target.value))}
                         style={{ width: '100%', accentColor: 'var(--purple)', cursor: 'var(--cursor-pointer)', margin: '0.35rem 0 0.15rem' }}
                       />
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-meta)', fontSize: '0.53rem', color: 'var(--text-dim)', letterSpacing: '0.06em' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.06em' }}>
                         <span>4ft 0in</span>
                         <span>7ft 11in</span>
                       </div>
@@ -450,7 +450,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
           </div>
 
           {submitError && (
-            <div style={{ padding: '0.75rem 1.5rem', background: 'rgba(255,51,85,0.1)', borderTop: '1px solid var(--accent-red)', color: 'var(--accent-red)', fontFamily: 'var(--font-meta)', fontSize: '0.68rem', letterSpacing: '0.08em' }}>
+            <div style={{ padding: '0.75rem 1.5rem', background: 'rgba(255,51,85,0.1)', borderTop: '1px solid var(--accent-red)', color: 'var(--accent-red)', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.08em' }}>
               ✕ {submitError}
             </div>
           )}
@@ -657,7 +657,7 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
           </div>
 
           {submitError && (
-            <div style={{ padding: '0.75rem 1.5rem', background: 'rgba(255,51,85,0.1)', borderTop: '1px solid var(--accent-red)', color: 'var(--accent-red)', fontFamily: 'var(--font-meta)', fontSize: '0.68rem', letterSpacing: '0.08em' }}>
+            <div style={{ padding: '0.75rem 1.5rem', background: 'rgba(255,51,85,0.1)', borderTop: '1px solid var(--accent-red)', color: 'var(--accent-red)', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.08em' }}>
               ✕ {submitError}
             </div>
           )}
@@ -751,13 +751,13 @@ const CreationCard = memo(function CreationCard({ c, deleting, onEdit, onDelete 
                       {c.name}
                     </p>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                         {c.type}
                       </span>
                       <span
                         style={{
                           fontFamily: 'var(--font-meta)',
-                          fontSize: '0.6rem',
+                          fontSize: '0.6875rem',
                           fontWeight: 700,
                           letterSpacing: '0.1em',
                           padding: '0.2rem 0.5rem',
@@ -770,25 +770,25 @@ const CreationCard = memo(function CreationCard({ c, deleting, onEdit, onDelete 
                       </span>
                     </div>
                     {c.twitchLinked ? (
-                      <div style={{ marginTop: '0.4rem', fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--purple-hot)', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <div style={{ marginTop: '0.4rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                         🔗 Twitch Linked
                       </div>
                     ) : c.editPending ? (
-                      <div style={{ marginTop: '0.4rem', fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em' }}>
+                      <div style={{ marginTop: '0.4rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.1em' }}>
                         ✎ EDIT PENDING
                       </div>
                     ) : c.status === 'rejected' ? (
                       <button
                         onClick={() => onDelete(c.id, c.type)}
                         disabled={deleting}
-                        style={{ marginTop: '0.4rem', background: 'none', border: '1px solid rgba(255,60,60,0.4)', color: '#ff4444', fontFamily: 'var(--font-meta)', fontSize: '0.55rem', letterSpacing: '0.1em', padding: '0.2rem 0.5rem', cursor: 'var(--cursor-pointer)', textTransform: 'uppercase', opacity: deleting ? 0.5 : 1 }}
+                        style={{ marginTop: '0.4rem', background: 'none', border: '1px solid rgba(255,60,60,0.4)', color: '#ff4444', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.1em', padding: '0.2rem 0.5rem', cursor: 'var(--cursor-pointer)', textTransform: 'uppercase', opacity: deleting ? 0.5 : 1 }}
                       >
                         {deleting ? '…' : '✕ Delete'}
                       </button>
                     ) : (
                       <button
                         onClick={() => onEdit(c)}
-                        style={{ marginTop: '0.4rem', background: 'none', border: '1px solid var(--border)', color: 'var(--text-dim)', fontFamily: 'var(--font-meta)', fontSize: '0.55rem', letterSpacing: '0.1em', padding: '0.2rem 0.5rem', cursor: 'var(--cursor-pointer)', textTransform: 'uppercase' }}
+                        style={{ marginTop: '0.4rem', background: 'none', border: '1px solid var(--border)', color: 'var(--text-dim)', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.1em', padding: '0.2rem 0.5rem', cursor: 'var(--cursor-pointer)', textTransform: 'uppercase' }}
                       >
                         ✎ Edit
                       </button>
@@ -1037,7 +1037,7 @@ export default function PortalPage() {
         <p className="section-label">Fan Portal</p>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
           <h1 className="section-title">My Creations</h1>
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.1em', maxWidth: 400, textAlign: 'right', lineHeight: 1.8 }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em', maxWidth: 400, textAlign: 'right', lineHeight: 1.8 }}>
             Submit wrestlers and factions for Daware to review.<br />
             Approved characters may appear on upcoming shows.
           </p>
@@ -1056,7 +1056,7 @@ export default function PortalPage() {
         >
           {/* Existing creations */}
           {loadingCreations ? (
-            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.68rem', color: 'var(--text-dim)', letterSpacing: '0.12em', gridColumn: '1/-1', padding: '1rem 0' }}>
+            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', gridColumn: '1/-1', padding: '1rem 0' }}>
               Loading…
             </div>
           ) : (
@@ -1101,15 +1101,15 @@ export default function PortalPage() {
             flexWrap: 'wrap',
           }}
         >
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.15em', marginRight: '0.5rem', flexShrink: 0 }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginRight: '0.5rem', flexShrink: 0 }}>
             STATUS KEY:
           </p>
           {Object.entries(STATUS_CONFIG).map(([key, cfg]) => (
             <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: cfg.color, fontWeight: 700, letterSpacing: '0.1em' }}>
+              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: cfg.color, fontWeight: 700, letterSpacing: '0.1em' }}>
                 {cfg.icon} {cfg.label.toUpperCase()}
               </span>
-              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
+              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
                 {key === 'hired'    && '— Character approved and active on the roster'}
                 {key === 'pending'  && '— Awaiting Daware review (usually within 48h)'}
                 {key === 'rejected' && "— Didn't meet guidelines, see notes"}
@@ -1124,13 +1124,13 @@ export default function PortalPage() {
         <div style={{ maxWidth: 640, marginLeft: 'auto', marginRight: 'auto' }}>
           <p className="section-label" style={{ marginBottom: '0.25rem', textAlign: 'center' }}>Fan Portal</p>
           <h2 className="section-title" style={{ fontSize: '1.8rem', marginBottom: '0.5rem', textAlign: 'center' }}>Story Suggestions</h2>
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.1em', lineHeight: 1.8, marginBottom: '0.75rem', textAlign: 'center' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em', lineHeight: 1.8, marginBottom: '0.75rem', textAlign: 'center' }}>
             Have an idea for a story you want to see your wrestler or faction pursue? Submit it here.<br />
             The creative team reviews all suggestions — if yours gets used, you&apos;ll be surprised on-screen!
           </p>
 
           {subscriptionTier === 'subscriber' && (
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: '#00c864', letterSpacing: '0.12em', fontWeight: 700, textAlign: 'center', marginBottom: '1.25rem' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: '#00c864', letterSpacing: '0.08em', fontWeight: 700, textAlign: 'center', marginBottom: '1.25rem' }}>
               ★ SUBSCRIBER — Enhanced creation limits active
             </p>
           )}
@@ -1184,34 +1184,34 @@ export default function PortalPage() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <img src={suggPreviewUrl ?? ''} alt="Preview" style={{ maxHeight: 72, maxWidth: 100, objectFit: 'cover', border: '1px solid var(--border)', display: 'block' }} />
                     <div>
-                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: '#00c864', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>✓ {suggImageFile.name}</p>
+                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: '#00c864', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>✓ {suggImageFile.name}</p>
                       <button
                         type="button"
                         onClick={(e) => { e.preventDefault(); setSuggImageFile(null) }}
-                        style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', background: 'none', border: 'none', color: 'var(--text-dim)', cursor: 'var(--cursor-pointer)', letterSpacing: '0.08em', padding: 0 }}
+                        style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', background: 'none', border: 'none', color: 'var(--text-dim)', cursor: 'var(--cursor-pointer)', letterSpacing: '0.08em', padding: 0 }}
                       >✕ remove</button>
                     </div>
                   </div>
                 ) : (
                   <>
                     <span style={{ fontSize: '1.4rem', opacity: 0.5 }}>🖼</span>
-                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-dim)', letterSpacing: '0.1em', textAlign: 'center' }}>
+                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em', textAlign: 'center' }}>
                       Drag & drop an image here, or click to browse
                     </span>
-                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.08em', opacity: 0.6 }}>PNG, JPG, GIF up to 5 MB</span>
+                    <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', opacity: 0.6 }}>PNG, JPG, GIF up to 5 MB</span>
                   </>
                 )}
               </label>
             </div>
-            {suggError && <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--accent-red)', letterSpacing: '0.1em', marginBottom: '0.75rem' }}>{suggError}</p>}
-            {suggToast && <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: '#00c864', letterSpacing: '0.1em', marginBottom: '0.75rem' }}>✓ Suggestion submitted!</p>}
+            {suggError && <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--accent-red)', letterSpacing: '0.1em', marginBottom: '0.75rem' }}>{suggError}</p>}
+            {suggToast && <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: '#00c864', letterSpacing: '0.1em', marginBottom: '0.75rem' }}>✓ Suggestion submitted!</p>}
             <button className="btn btn-primary" onClick={submitSuggestion} disabled={suggSubmitting}>{suggSubmitting ? 'Submitting…' : 'Submit Idea'}</button>
           </div>
 
           {/* Past submissions */}
           {suggestions.length > 0 && (
             <div>
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--purple-hot)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '0.75rem' }}>PAST SUBMISSIONS</p>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.75rem' }}>PAST SUBMISSIONS</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {suggestions.map((s) => {
                   const isAcknowledged = s.status === 'acknowledged'
@@ -1221,11 +1221,11 @@ export default function PortalPage() {
                     <div key={s.id} style={{ padding: '0.85rem 1rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `3px solid ${leftBorder}` }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.3rem', flexWrap: 'wrap', gap: '0.4rem' }}>
                         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: isAcknowledged ? '#3b82f6' : 'var(--purple-hot)', fontWeight: 700, letterSpacing: '0.14em' }}>
+                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: isAcknowledged ? '#3b82f6' : 'var(--purple-hot)', fontWeight: 700, letterSpacing: '0.08em' }}>
                             {isAcknowledged ? '💬 IN DISCUSSION' : 'SUBMITTED'}
                           </span>
                         </div>
-                        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>{new Date(s.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>{new Date(s.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                       </div>
                       <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: s.image_url ? '0.5rem' : 0 }}>{s.body}</p>
                       {s.image_url && (
@@ -1236,14 +1236,14 @@ export default function PortalPage() {
                         <div style={{ marginTop: '0.65rem' }}>
                           <button
                             onClick={() => setOpenChatId(chatOpen ? null : s.id)}
-                            style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', padding: '0.3rem 0.7rem', background: chatOpen ? 'rgba(59,130,246,0.15)' : 'rgba(59,130,246,0.07)', border: '1px solid #3b82f6', color: '#3b82f6', cursor: 'var(--cursor-pointer)' }}
+                            style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.1em', padding: '0.3rem 0.7rem', background: chatOpen ? 'rgba(59,130,246,0.15)' : 'rgba(59,130,246,0.07)', border: '1px solid #3b82f6', color: '#3b82f6', cursor: 'var(--cursor-pointer)' }}
                           >
                             💬 {chatOpen ? 'Hide' : `View Discussion${(s.messages?.length ?? 0) > 0 ? ` (${s.messages!.length})` : ''}`}
                           </button>
                           {chatOpen && (
                             <div style={{ marginTop: '0.65rem', borderTop: '1px solid rgba(59,130,246,0.2)', paddingTop: '0.65rem' }}>
                               {(s.messages ?? []).length === 0 ? (
-                                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>The creative team will reply here. Check back soon!</p>
+                                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>The creative team will reply here. Check back soon!</p>
                               ) : (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '0.6rem' }}>
                                   {(s.messages ?? []).map(m => {
@@ -1251,10 +1251,10 @@ export default function PortalPage() {
                                     return (
                                       <div key={m.id} style={{ padding: '0.45rem 0.7rem', background: isAdminMsg ? 'rgba(128,0,218,0.07)' : 'rgba(59,130,246,0.06)', border: `1px solid ${isAdminMsg ? 'rgba(128,0,218,0.2)' : 'rgba(59,130,246,0.18)'}`, borderLeft: `3px solid ${isAdminMsg ? 'var(--purple)' : '#3b82f6'}` }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.15rem' }}>
-                                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.56rem', fontWeight: 700, color: isAdminMsg ? 'var(--purple-hot)' : '#3b82f6', letterSpacing: '0.1em' }}>
+                                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, color: isAdminMsg ? 'var(--purple-hot)' : '#3b82f6', letterSpacing: '0.1em' }}>
                                             {isAdminMsg ? '★ Creative Team' : 'You'}
                                           </span>
-                                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.54rem', color: 'var(--text-dim)', letterSpacing: '0.06em' }}>
+                                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.06em' }}>
                                             {new Date(m.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                                           </span>
                                         </div>
@@ -1276,7 +1276,7 @@ export default function PortalPage() {
                                 <button
                                   onClick={() => sendFanMessage(s.id)}
                                   disabled={!chatMsg.trim() || sendingChatMsg}
-                                  style={{ padding: '0.4rem 0.85rem', background: 'rgba(59,130,246,0.15)', border: '1px solid #3b82f6', color: '#3b82f6', fontFamily: 'var(--font-meta)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', cursor: 'var(--cursor-pointer)', opacity: (!chatMsg.trim() || sendingChatMsg) ? 0.5 : 1, flexShrink: 0 }}
+                                  style={{ padding: '0.4rem 0.85rem', background: 'rgba(59,130,246,0.15)', border: '1px solid #3b82f6', color: '#3b82f6', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.1em', cursor: 'var(--cursor-pointer)', opacity: (!chatMsg.trim() || sendingChatMsg) ? 0.5 : 1, flexShrink: 0 }}
                                 >{sendingChatMsg ? '…' : 'Send'}</button>
                               </div>
                             </div>
@@ -1343,7 +1343,7 @@ function NewCard({ icon, label, sub, onClick, disabled }: { icon: string; label:
         alignItems: 'center',
         justifyContent: 'center',
         gap: '0.75rem',
-        transition: 'all 0.2s',
+        transition: 'color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s, box-shadow 0.2s',
         opacity: disabled ? 0.4 : 1,
       }}
     >
@@ -1351,7 +1351,7 @@ function NewCard({ icon, label, sub, onClick, disabled }: { icon: string; label:
       <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: disabled ? 'var(--text-dim)' : hover ? 'var(--purple-hot)' : 'var(--text-dim)', textTransform: 'uppercase', lineHeight: 1 }}>
         {disabled ? label : `+ ${label}`}
       </p>
-      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: disabled ? 'var(--accent-red)' : 'var(--text-dim)', letterSpacing: '0.15em' }}>
+      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: disabled ? 'var(--accent-red)' : 'var(--text-dim)', letterSpacing: '0.08em' }}>
         {sub}
       </p>
     </button>

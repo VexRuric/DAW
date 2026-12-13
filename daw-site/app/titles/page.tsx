@@ -72,7 +72,7 @@ export default async function TitlesPage() {
           <div className="section-label">DAW Warehouse LIVE</div>
           <h1 className="section-title">Championships</h1>
         </div>
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: '0.12em', maxWidth: 300, lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-muted)', letterSpacing: '0.08em', maxWidth: 300, lineHeight: 1.6 }}>
           {titles.length} active title{titles.length !== 1 ? 's' : ''}. Reign histories updated live after every match.
         </p>
       </div>
@@ -95,16 +95,13 @@ export default async function TitlesPage() {
               key={title.id}
               style={{
                 background: 'var(--surface)',
-                border: '2px solid var(--gold)',
+                border: '1px solid rgba(255,201,51,0.35)',
                 position: 'relative',
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
               }}
             >
-              {/* Glow */}
-              <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 0%, rgba(255,201,51,0.1) 0%, transparent 60%)', pointerEvents: 'none' }} />
-
               {/* Holder images */}
               <div style={{ position: 'relative', display: 'flex', height: 190, borderBottom: '1px solid rgba(255,201,51,0.25)', background: 'rgba(0,0,0,0.3)' }}>
                 {images.map(img => (
@@ -127,7 +124,7 @@ export default async function TitlesPage() {
 
               <div style={{ position: 'relative', zIndex: 1, padding: '1.25rem 1.5rem 0', flex: 1 }}>
                 <Link href={titleHref} style={{ textDecoration: 'none' }} data-hover>
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.2em', fontWeight: 700, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     ★ {title.name}
                   </p>
                 </Link>
@@ -146,12 +143,12 @@ export default async function TitlesPage() {
                     <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', color: 'var(--purple-hot)', lineHeight: 1 }}>
                       {daysSince(reign.won_date)}
                     </p>
-                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.12em' }}>
+                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
                       Days Held
                     </p>
                   </div>
                   <div>
-                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-muted)', letterSpacing: '0.1em', marginTop: '0.3rem' }}>
+                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', letterSpacing: '0.1em', marginTop: '0.3rem' }}>
                       Won {formatDate(reign.won_date)}
                     </p>
                   </div>
@@ -165,10 +162,10 @@ export default async function TitlesPage() {
                   <img
                     src={title.image_url}
                     alt={title.name}
-                    style={{ width: '100%', height: 110, objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 4px 18px rgba(255,201,51,0.35))' }}
+                    style={{ width: '100%', height: 110, objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.6))' }}
                   />
                 ) : (
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.15em', textAlign: 'center' }}>VIEW TITLE HISTORY →</p>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em', textAlign: 'center' }}>VIEW TITLE HISTORY →</p>
                 )}
               </Link>
             </div>
@@ -215,9 +212,9 @@ export default async function TitlesPage() {
                 <span
                   style={{
                     fontFamily: 'var(--font-meta)',
-                    fontSize: '0.6rem',
+                    fontSize: '0.6875rem',
                     color: 'var(--text-dim)',
-                    letterSpacing: '0.15em',
+                    letterSpacing: '0.08em',
                     fontWeight: 700,
                   }}
                 >
@@ -226,7 +223,7 @@ export default async function TitlesPage() {
               </h3>
 
               {sortedReigns.length === 0 ? (
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
                   No recorded reigns.
                 </p>
               ) : (
@@ -288,7 +285,7 @@ export default async function TitlesPage() {
                           {isCurrent && <span style={{ color: 'var(--gold)', fontSize: '0.85rem' }}>★</span>}
                         </div>
 
-                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
+                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
                           {formatDate(reign.won_date)} → {reign.lost_date ? formatDate(reign.lost_date) : 'Present'}
                         </p>
                       </div>

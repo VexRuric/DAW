@@ -1,5 +1,6 @@
 'use client'
 
+import { localToday } from '@/lib/today'
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
 
@@ -22,7 +23,7 @@ interface Profile {
 interface MatchView { id: string; number: number; type: string; stip: string | null; isTitle: boolean; titleName: string | null; ids: string[]; names: string[] }
 
 const META = { fontFamily: 'var(--font-meta)' } as const
-const label = { ...META, fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' as const }
+const label = { ...META, fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }
 
 function parseMoves(bio: string | null): Move[] {
   if (!bio) return []
@@ -50,11 +51,12 @@ export default function AnnouncerDesk() {
   useEffect(() => {
     supabase.from('shows').select('id, name, show_date, status, ppv_name')
       .neq('status', 'cancelled').order('show_date', { ascending: false }).limit(40)
-      .then(({ data }) => {
+      .then(({ data, error: showsErr }) => {
+        if (showsErr) setError(showsErr.message)
         const list = (data ?? []) as ShowStub[]
         setShows(list)
         // Default to the nearest upcoming show, else the most recent one
-        const today = new Date().toISOString().slice(0, 10)
+        const today = localToday()
         const upcoming = [...list].filter(s => s.show_date >= today).sort((a, b) => a.show_date.localeCompare(b.show_date))[0]
         const pick = upcoming ?? list[0]
         if (pick) setShowId(pick.id)
@@ -96,7 +98,8 @@ export default function AnnouncerDesk() {
                 .or(`holder_wrestler_id.in.(${allIds.join(',')}),holder_wrestler_id_2.in.(${allIds.join(',')})`)
             : Promise.resolve({ data: [] as unknown[], error: null }),
         ])
-        if (reignRes.error) throw reignRes.error
+        const failed = partRes.find(r => r.error)?.error ?? reignRes.error
+        if (failed) throw failed
 
         const out: Record<string, Profile> = {}
         allIds.forEach((id, i) => {
@@ -139,7 +142,7 @@ export default function AnnouncerDesk() {
         })
         if (!cancelled) { setMatches(views); setProfiles(out) }
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : 'Could not load the rundown.')
+        if (!cancelled) setError((e as { message?: string })?.message ?? 'Could not load the rundown.')
       }
       if (!cancelled) setLoading(false)
     }
@@ -164,7 +167,7 @@ export default function AnnouncerDesk() {
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        {!loading && matches.map(m => <MatchRundown key={m.id} match={m} profiles={profiles} />)}
+        {!loading && !error && matches.map(m => <MatchRundown key={m.id} match={m} profiles={profiles} />)}
       </div>
     </div>
   )
@@ -201,8 +204,8 @@ function MatchRundown({ match, profiles }: { match: MatchView; profiles: Record<
         <span style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--text-strong)', textTransform: 'uppercase', flex: 1 }}>
           {match.names.join(' vs ') || 'TBA'}
         </span>
-        <span style={{ ...META, fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
-          {match.type}{match.stip ? ` · ${match.stip}` : ''}{match.titleName ? ` · 🏆 ${match.titleName}` : ''}
+        <span style={{ ...META, fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
+          {match.type}{match.stip ? ` · ${match.stip}` : ''}{match.titleName ? <span style={{ color: 'var(--gold)' }}> · {match.titleName}</span> : ''}
         </span>
         <span style={{ color: 'var(--text-dim)' }}>{open ? '▾' : '▸'}</span>
       </button>
@@ -247,23 +250,23 @@ function CompetitorCard({ p }: { p: Profile }) {
     <div style={{ background: 'var(--surface-2, rgba(255,255,255,0.03))', border: '1px solid var(--border)', padding: '0.75rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem' }}>
         <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'var(--text-strong)', textTransform: 'uppercase' }}>{p.w.name}</span>
-        <span style={{ ...META, fontSize: '0.62rem', color: 'var(--text-dim)' }}>{p.record.w}W · {p.record.l}L{p.record.d ? ` · ${p.record.d}D` : ''}</span>
+        <span style={{ ...META, fontSize: '0.6875rem', color: 'var(--text-dim)' }}>{p.record.w}W · {p.record.l}L{p.record.d ? ` · ${p.record.d}D` : ''}</span>
       </div>
 
       {current.length > 0 && current.map((r, i) => (
         <div key={i} style={{ padding: '0.4rem 0.6rem', background: 'rgba(255,201,51,0.08)', border: '1px solid rgba(255,201,51,0.35)', borderLeft: '3px solid var(--gold)' }}>
           <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', color: 'var(--gold)', textTransform: 'uppercase' }}>★ {r.titleName}</span>
-          <span style={{ ...META, fontSize: '0.6rem', color: 'var(--text-dim)' }}> · champion since {fmtDate(r.wonDate)}</span>
+          <span style={{ ...META, fontSize: '0.6875rem', color: 'var(--text-dim)' }}> · champion since {fmtDate(r.wonDate)}</span>
         </div>
       ))}
-      <p style={{ ...META, fontSize: '0.66rem', color: 'var(--text-dim)', margin: 0 }}>
+      <p style={{ ...META, fontSize: '0.6875rem', color: 'var(--text-dim)', margin: 0 }}>
         {p.reigns.length === 0 ? 'Never held a title' : `${p.reigns.length} title reign${p.reigns.length > 1 ? 's' : ''} total`}
       </p>
 
       <div>
         <p style={label}>Finishers</p>
         {p.moves.length === 0
-          ? <p style={{ ...META, fontSize: '0.68rem', color: 'var(--text-dim)', margin: '0.2rem 0 0' }}>None listed</p>
+          ? <p style={{ ...META, fontSize: '0.6875rem', color: 'var(--text-dim)', margin: '0.2rem 0 0' }}>None listed</p>
           : p.moves.map((m, i) => (
               <p key={i} style={{ ...META, fontSize: '0.72rem', color: 'var(--text-strong)', margin: '0.2rem 0 0' }}>
                 <strong>{m.name}</strong>{m.description && <span style={{ color: 'var(--text-dim)' }}> — {m.description}</span>}
@@ -274,16 +277,16 @@ function CompetitorCard({ p }: { p: Profile }) {
       <div>
         <p style={label}>Last {p.form.length || ''} results</p>
         {p.form.length === 0
-          ? <p style={{ ...META, fontSize: '0.68rem', color: 'var(--text-dim)', margin: '0.2rem 0 0' }}>No completed matches</p>
+          ? <p style={{ ...META, fontSize: '0.6875rem', color: 'var(--text-dim)', margin: '0.2rem 0 0' }}>No completed matches</p>
           : <>
               <div style={{ display: 'flex', gap: '0.25rem', margin: '0.25rem 0' }}>
                 {p.form.map((f, i) => (
-                  <span key={i} title={`${fmtDate(f.date)} — ${f.showName}`} style={{ ...META, fontSize: '0.6rem', fontWeight: 700, padding: '0.1rem 0.35rem', color: f.result === 'winner' ? '#22cc66' : f.result === 'loser' ? '#ff3355' : 'var(--text-dim)', border: '1px solid var(--border)' }}>
+                  <span key={i} title={`${fmtDate(f.date)} — ${f.showName}`} style={{ ...META, fontSize: '0.6875rem', fontWeight: 700, padding: '0.1rem 0.35rem', color: f.result === 'winner' ? '#22cc66' : f.result === 'loser' ? '#ff3355' : 'var(--text-dim)', border: '1px solid var(--border)' }}>
                     {f.result === 'winner' ? 'W' : f.result === 'loser' ? 'L' : 'D'}
                   </span>
                 ))}
               </div>
-              <p style={{ ...META, fontSize: '0.66rem', color: 'var(--text-dim)', margin: 0 }}>
+              <p style={{ ...META, fontSize: '0.6875rem', color: 'var(--text-dim)', margin: 0 }}>
                 Last match: {p.form[0].result === 'winner' ? 'won' : p.form[0].result === 'loser' ? 'lost' : 'drew'}
                 {p.form[0].opponents.length > 0 && <> vs {p.form[0].opponents.join(', ')}</>} · {fmtDate(p.form[0].date)}
               </p>

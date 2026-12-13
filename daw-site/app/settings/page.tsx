@@ -305,7 +305,7 @@ export default function SettingsPage() {
             <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 1.1 }}>
               {displayName}
             </p>
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.1em', marginTop: '0.2rem' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em', marginTop: '0.2rem' }}>
               {user.role?.toUpperCase() ?? 'FAN'}
             </p>
           </div>
@@ -326,7 +326,7 @@ export default function SettingsPage() {
           <div style={{ marginTop: 'auto', padding: '1rem 1.5rem', borderTop: '1px solid var(--border)' }}>
             <button
               onClick={handleLogout}
-              style={{ width: '100%', padding: '0.7rem', background: 'rgba(255,51,85,0.1)', border: '1px solid var(--accent-red)', color: 'var(--accent-red)', fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'var(--cursor-pointer)', transition: 'background 0.15s' }}
+              style={{ width: '100%', padding: '0.7rem', background: 'rgba(255,51,85,0.1)', border: '1px solid var(--accent-red)', color: 'var(--accent-red)', fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'var(--cursor-pointer)', transition: 'background 0.15s' }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,51,85,0.2)' }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,51,85,0.1)' }}
             >
@@ -367,7 +367,7 @@ export default function SettingsPage() {
                   <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-strong)', textTransform: 'uppercase' }}>
                     {nickname.trim() || user.name}
                   </p>
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
                     {user.role?.toUpperCase() ?? 'FAN'}
                   </p>
                 </div>
@@ -382,7 +382,7 @@ export default function SettingsPage() {
                   placeholder={user.name}
                   maxLength={32}
                 />
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.35rem' }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.35rem' }}>
                   Displayed instead of your sign-in name.
                 </p>
               </div>
@@ -395,7 +395,7 @@ export default function SettingsPage() {
                   onChange={(e) => setAvatarUrl(e.target.value)}
                   placeholder="https://example.com/avatar.png"
                 />
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.35rem' }}>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.35rem' }}>
                   Link to a publicly hosted image (.png, .jpg, .gif).
                 </p>
               </div>
@@ -422,13 +422,13 @@ export default function SettingsPage() {
               </p>
 
               {connError && (
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--accent-red)', letterSpacing: '0.08em', padding: '0.65rem 1rem', background: 'rgba(255,51,85,0.08)', border: '1px solid rgba(255,51,85,0.25)', marginBottom: '1.25rem' }}>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--accent-red)', letterSpacing: '0.08em', padding: '0.65rem 1rem', background: 'rgba(255,51,85,0.08)', border: '1px solid rgba(255,51,85,0.25)', marginBottom: '1.25rem' }}>
                   {connError}
                 </div>
               )}
 
               {identitiesLoading ? (
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--text-dim)', letterSpacing: '0.15em', padding: '2rem 0' }}>Loading…</div>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--text-dim)', letterSpacing: '0.08em', padding: '2rem 0' }}>Loading…</div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   {PROVIDERS.map((prov) => {
@@ -442,13 +442,13 @@ export default function SettingsPage() {
                           <span style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>{PROVIDER_ICONS[prov.id]}</span>
                           <div>
                             <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 1.1 }}>{prov.label}</p>
-                            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', letterSpacing: '0.1em', marginTop: '0.2rem', color: connected ? prov.color : 'var(--text-dim)' }}>
+                            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.1em', marginTop: '0.2rem', color: connected ? prov.color : 'var(--text-dim)' }}>
                               {connected ? `✓ Connected${handle ? ` as ${handle}` : ''}` : 'Not connected'}
                             </p>
                           </div>
                         </div>
                         {connected ? (
-                          <button className="btn btn-ghost" style={{ fontSize: '0.65rem', padding: '0.45rem 0.9rem', opacity: isWorking ? 0.5 : 1 }} disabled={isWorking} onClick={() => disconnectProvider(prov.id)}>
+                          <button className="btn btn-ghost" style={{ fontSize: '0.6875rem', padding: '0.45rem 0.9rem', opacity: isWorking ? 0.5 : 1 }} disabled={isWorking} onClick={() => disconnectProvider(prov.id)}>
                             {disconnectingId === prov.id ? 'Disconnecting…' : 'Disconnect'}
                           </button>
                         ) : (
@@ -465,14 +465,14 @@ export default function SettingsPage() {
                       <span style={{ display: 'flex', alignItems: 'center' }}>{PROVIDER_ICONS['email']}</span>
                       <div>
                         <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 1.1 }}>Email / Password</p>
-                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-muted)', letterSpacing: '0.1em', marginTop: '0.2rem' }}>
+                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', letterSpacing: '0.1em', marginTop: '0.2rem' }}>
                           ✓ {getIdentity('email')?.identity_data?.email ?? user.email}
                         </p>
                       </div>
                     </div>
                   )}
 
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.1em', lineHeight: 1.8, marginTop: '0.5rem' }}>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em', lineHeight: 1.8, marginTop: '0.5rem' }}>
                     All connected accounts log in to the same DAW profile. You must keep at least one connection active.
                   </p>
                 </div>
@@ -491,13 +491,13 @@ export default function SettingsPage() {
               </p>
 
               {alertsLoading ? (
-                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>Loading…</div>
+                <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>Loading…</div>
               ) : (
                 <>
                   {/* Site Notifications */}
                   <div style={{ marginBottom: '2.5rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.2em', color: 'var(--purple-hot)' }}>
+                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--purple-hot)' }}>
                         🔔 SITE NOTIFICATIONS
                       </p>
                     </div>
@@ -533,7 +533,7 @@ export default function SettingsPage() {
                   {/* Discord Alerts */}
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.2em', color: '#7289da' }}>
+                      <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', color: '#7289da' }}>
                         <DiscordIconSmall /> DISCORD ALERTS
                       </p>
                     </div>
@@ -543,9 +543,9 @@ export default function SettingsPage() {
                         <DiscordIcon />
                         <div>
                           <p style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--text-strong)', textTransform: 'uppercase' }}>Discord not connected</p>
-                          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.2rem' }}>
+                          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.2rem' }}>
                             Connect your Discord account to enable DM alerts.{' '}
-                            <button onClick={() => setSection('connections')} style={{ background: 'none', border: 'none', color: '#7289da', cursor: 'var(--cursor-pointer)', fontFamily: 'var(--font-meta)', fontSize: '0.62rem', fontWeight: 700, padding: 0, letterSpacing: '0.08em' }}>
+                            <button onClick={() => setSection('connections')} style={{ background: 'none', border: 'none', color: '#7289da', cursor: 'var(--cursor-pointer)', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, padding: 0, letterSpacing: '0.08em' }}>
                               Go to Connections →
                             </button>
                           </p>
@@ -583,7 +583,7 @@ export default function SettingsPage() {
                 Permanently remove your account from DAW Warehouse LIVE.
               </p>
               <div style={{ padding: '2rem', background: 'rgba(255,51,85,0.06)', border: '1px solid var(--accent-red)' }}>
-                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--accent-red)', letterSpacing: '0.2em', fontWeight: 700, marginBottom: '1rem' }}>⚠️ DANGER ZONE</p>
+                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--accent-red)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '1rem' }}>⚠️ DANGER ZONE</p>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--text-strong)', textTransform: 'uppercase', marginBottom: '1rem' }}>Begin Account Retirement</h3>
                 <ul style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-muted)', letterSpacing: '0.08em', lineHeight: 2, marginBottom: '1.5rem', paddingLeft: '1.25rem' }}>
                   <li>A confirmation email will be sent to your address</li>
@@ -623,14 +623,14 @@ export default function SettingsPage() {
                   <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--text-muted)', letterSpacing: '0.1em', marginTop: '0.5rem' }}>
                     Your ticket has been received. No reply is guaranteed.
                   </p>
-                  <button className="btn btn-ghost" style={{ marginTop: '1.25rem', fontSize: '0.65rem' }} onClick={() => { setSupportSent(false); setSupportMsg('') }}>
+                  <button className="btn btn-ghost" style={{ marginTop: '1.25rem', fontSize: '0.6875rem' }} onClick={() => { setSupportSent(false); setSupportMsg('') }}>
                     Submit Another
                   </button>
                 </div>
               ) : (
                 <div style={{ maxWidth: 540 }}>
                   {supportError && (
-                    <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--accent-red)', padding: '0.65rem 1rem', background: 'rgba(255,51,85,0.08)', border: '1px solid rgba(255,51,85,0.25)', marginBottom: '1rem' }}>
+                    <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--accent-red)', padding: '0.65rem 1rem', background: 'rgba(255,51,85,0.08)', border: '1px solid rgba(255,51,85,0.25)', marginBottom: '1rem' }}>
                       {supportError}
                     </div>
                   )}

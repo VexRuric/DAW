@@ -81,7 +81,7 @@ export default function NotificationBell() {
           <span style={{
             position: 'absolute', top: -5, right: -5,
             background: 'var(--gold)', color: '#0a0a0c',
-            fontFamily: 'var(--font-meta)', fontSize: '0.42rem', fontWeight: 700,
+            fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
             minWidth: 15, height: 15, borderRadius: 8,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             padding: '0 3px', lineHeight: 1,
@@ -100,11 +100,11 @@ export default function NotificationBell() {
           boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
         }}>
           <div style={{ padding: '0.65rem 1rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.2em', color: 'var(--text-dim)' }}>
+            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--text-dim)' }}>
               NOTIFICATIONS {muted ? '· MUTED' : ''}
             </span>
             {unread > 0 && !muted && (
-              <button onClick={markAllRead} style={{ background: 'none', border: 'none', fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--purple-hot)', cursor: 'var(--cursor-pointer)', letterSpacing: '0.08em', padding: 0 }}>
+              <button onClick={markAllRead} style={{ background: 'none', border: 'none', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', cursor: 'var(--cursor-pointer)', letterSpacing: '0.08em', padding: 0 }}>
                 Mark all read
               </button>
             )}
@@ -112,7 +112,7 @@ export default function NotificationBell() {
 
           <div style={{ maxHeight: 380, overflowY: 'auto' }}>
             {notifications.length === 0 ? (
-              <p style={{ padding: '1.5rem 1rem', fontFamily: 'var(--font-meta)', fontSize: '0.68rem', color: 'var(--text-dim)', textAlign: 'center', letterSpacing: '0.12em' }}>
+              <p style={{ padding: '1.5rem 1rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', textAlign: 'center', letterSpacing: '0.08em' }}>
                 No notifications
               </p>
             ) : (
@@ -127,11 +127,11 @@ export default function NotificationBell() {
                     {n.title}
                   </p>
                   {n.body && (
-                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-muted)', letterSpacing: '0.05em', lineHeight: 1.5 }}>
+                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-muted)', letterSpacing: '0.05em', lineHeight: 1.5 }}>
                       {n.body}
                     </p>
                   )}
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.5rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.25rem' }}>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.25rem' }}>
                     {new Date(n.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                   </p>
                 </div>

@@ -104,7 +104,7 @@ export default function RosterClient({ wrestlers, records, champions, titleImage
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center', width: '100%' }}>
           <FilterGroup label="Division" options={DIVISIONS} value={division} onChange={setDivision} />
           <FilterGroup label="Role"     options={ROLES}     value={role}     onChange={setRole}     />
-          <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>
+          <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
             {sorted.length} wrestlers
           </span>
         </div>
@@ -112,12 +112,12 @@ export default function RosterClient({ wrestlers, records, champions, titleImage
 
       {/* Active roster grid */}
       <div style={{ marginTop: '2rem' }}>
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1rem' }}>
           SHOWING {sorted.length} OF {wrestlers.length} ACTIVE WRESTLERS
         </p>
 
         {sorted.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '4rem 2rem', color: 'var(--text-muted)', fontFamily: 'var(--font-meta)', letterSpacing: '0.15em', fontSize: '0.8rem' }}>
+          <div style={{ textAlign: 'center', padding: '4rem 2rem', color: 'var(--text-muted)', fontFamily: 'var(--font-meta)', letterSpacing: '0.08em', fontSize: '0.8rem' }}>
             No wrestlers match the selected filters.
           </div>
         ) : (
@@ -157,7 +157,7 @@ export default function RosterClient({ wrestlers, records, champions, titleImage
 function FilterGroup({ label, options, value, onChange }: { label: string; options: string[]; value: string; onChange: (v: string) => void }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}>
-      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-dim)', letterSpacing: '0.15em', fontWeight: 700, flexShrink: 0 }}>
+      <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', fontWeight: 700, flexShrink: 0 }}>
         {label}:
       </span>
       <div style={{ overflowX: 'auto', scrollbarWidth: 'none' }}>
@@ -167,7 +167,7 @@ function FilterGroup({ label, options, value, onChange }: { label: string; optio
               key={opt}
               className={`tab${opt === value ? ' active' : ''}`}
               onClick={() => onChange(opt)}
-              style={{ padding: '0.3rem 0.6rem', fontSize: '0.65rem' }}
+              style={{ padding: '0.3rem 0.6rem', fontSize: '0.6875rem' }}
             >
               {opt}
             </button>

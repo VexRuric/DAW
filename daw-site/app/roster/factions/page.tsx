@@ -79,7 +79,7 @@ export default async function FactionsPage() {
     <>
       {/* Hero */}
       <section style={{ padding: '4rem 3rem 1.5rem' }}>
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--purple-hot)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <span style={{ width: 30, height: 1, background: 'var(--purple-hot)' }} />
           FACTIONS &amp; TAG TEAMS
         </p>
@@ -89,11 +89,11 @@ export default async function FactionsPage() {
         <div style={{ display: 'flex', gap: '3rem' }}>
           <div>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'white', lineHeight: 1 }}>{teams.length}</div>
-            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>ACTIVE</div>
+            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>ACTIVE</div>
           </div>
           <div>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'var(--text-dim)', lineHeight: 1 }}>{disbanded.length}</div>
-            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>DISBANDED</div>
+            <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>DISBANDED</div>
           </div>
         </div>
       </section>
@@ -103,19 +103,19 @@ export default async function FactionsPage() {
         <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '2rem', borderBottom: '1px solid var(--border)', paddingBottom: '0' }}>
           <Link
             href="/roster"
-            style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--text-dim)', borderBottom: '2px solid transparent', transition: 'color 0.15s' }}
+            style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--text-dim)', borderBottom: '2px solid transparent', transition: 'color 0.15s' }}
           >
             Wrestlers
           </Link>
           <Link
             href="/roster/factions"
-            style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--purple-hot)', borderBottom: '2px solid var(--purple-hot)', transition: 'color 0.15s' }}
+            style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--purple-hot)', borderBottom: '2px solid var(--purple-hot)', transition: 'color 0.15s' }}
           >
             Factions
           </Link>
           <Link
             href="/roster/alumni"
-            style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--text-dim)', borderBottom: '2px solid transparent', transition: 'color 0.15s' }}
+            style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', padding: '0.65rem 1.25rem', color: 'var(--text-dim)', borderBottom: '2px solid transparent', transition: 'color 0.15s' }}
           >
             Alumni
           </Link>
@@ -123,10 +123,10 @@ export default async function FactionsPage() {
 
         {/* Active factions grid */}
         {teams.length === 0 ? (
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>No active factions.</p>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>No active factions.</p>
         ) : (
           <>
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1rem' }}>
               {teams.length} ACTIVE FACTION{teams.length !== 1 ? 'S' : ''}
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1rem', marginBottom: '4rem' }}>
@@ -151,8 +151,8 @@ export default async function FactionsPage() {
                         background: 'var(--gold)', color: 'var(--bg-top)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         gap: '0.3rem', padding: '0.28rem 0.5rem',
-                        fontFamily: 'var(--font-meta)', fontSize: '0.5rem', fontWeight: 700,
-                        letterSpacing: '0.12em', textTransform: 'uppercase', lineHeight: 1.3,
+                        fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700,
+                        letterSpacing: '0.08em', textTransform: 'uppercase', lineHeight: 1.3,
                       }}>
                         {champ!.title_image_url && (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -216,11 +216,11 @@ export default async function FactionsPage() {
                           {team.name}
                         </p>
                         {team.division && (
-                          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                             {team.division}
                           </p>
                         )}
-                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', letterSpacing: '0.06em' }}>
+                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
                           <span style={{ color: '#00c864', fontWeight: 700 }}>{record?.wins ?? 0}W</span>
                           <span style={{ color: 'rgba(255,255,255,0.25)', margin: '0 4px' }}>·</span>
                           <span style={{ color: 'var(--accent-red)', fontWeight: 700 }}>{record?.losses ?? 0}L</span>
@@ -241,7 +241,7 @@ export default async function FactionsPage() {
           <div style={{ marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid var(--border)', marginBottom: '4rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
               <span style={{ width: 30, height: 1, background: 'var(--text-dim)', flexShrink: 0 }} />
-              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.25em', fontWeight: 700, textTransform: 'uppercase' }}>
+              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', fontWeight: 700, textTransform: 'uppercase' }}>
                 Disbanded — {disbanded.length} Former Faction{disbanded.length !== 1 ? 's' : ''}
               </span>
               <span style={{ flex: 1, height: 1, background: 'var(--border)' }} />
@@ -264,7 +264,7 @@ export default async function FactionsPage() {
                       )}
                     </div>
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.35) 45%, transparent 70%)' }} />
-                    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2, background: 'rgba(80,80,80,0.9)', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-meta)', fontSize: '0.5rem', fontWeight: 700, letterSpacing: '0.15em', padding: '0.3rem 0.5rem', textAlign: 'center', textTransform: 'uppercase' }}>
+                    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2, background: 'rgba(80,80,80,0.9)', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', padding: '0.3rem 0.5rem', textAlign: 'center', textTransform: 'uppercase' }}>
                       DISBANDED
                     </div>
                     <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2.5rem 0.85rem 0.9rem', zIndex: 2 }}>
@@ -272,7 +272,7 @@ export default async function FactionsPage() {
                         <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase', lineHeight: 1, marginBottom: '0.4rem' }}>
                           {team.name}
                         </p>
-                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', letterSpacing: '0.06em' }}>
+                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', letterSpacing: '0.06em' }}>
                           <span style={{ color: 'rgba(0,200,100,0.6)', fontWeight: 700 }}>{record?.wins ?? 0}W</span>
                           <span style={{ color: 'rgba(255,255,255,0.2)', margin: '0 4px' }}>·</span>
                           <span style={{ color: 'rgba(255,51,85,0.6)', fontWeight: 700 }}>{record?.losses ?? 0}L</span>

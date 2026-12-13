@@ -29,9 +29,9 @@ export default function HomeCommunityStrip() {
           href={twitchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'all .2s' }}
+          style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s, box-shadow .2s' }}
         >
-          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.2em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Twitch</span>
+          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.08em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Twitch</span>
           <span className="community-card-heading" style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', lineHeight: 1, color: 'var(--text-strong)', textTransform: 'uppercase', letterSpacing: '0.01em' }}>Watch Live</span>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
             Live every Thursday at 9PM ET. Subscribe on Twitch for exclusive content and alerts.
@@ -45,9 +45,9 @@ export default function HomeCommunityStrip() {
           href={discordUrl || undefined}
           target={discordUrl ? '_blank' : undefined}
           rel={discordUrl ? 'noopener noreferrer' : undefined}
-          style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'all .2s', opacity: discordUrl ? 1 : 0.5, cursor: discordUrl ? 'pointer' : 'default' }}
+          style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s, box-shadow .2s', opacity: discordUrl ? 1 : 0.5, cursor: discordUrl ? 'pointer' : 'default' }}
         >
-          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.2em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Discord</span>
+          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.08em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Discord</span>
           <span className="community-card-heading" style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', lineHeight: 1, color: 'var(--text-strong)', textTransform: 'uppercase', letterSpacing: '0.01em' }}>The Locker Room</span>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
             Discuss shows, vote on match outcomes, and connect with the DAW universe.
@@ -61,9 +61,9 @@ export default function HomeCommunityStrip() {
           href={twitterUrl || undefined}
           target={twitterUrl ? '_blank' : undefined}
           rel={twitterUrl ? 'noopener noreferrer' : undefined}
-          style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'all .2s', opacity: twitterUrl ? 1 : 0.5, cursor: twitterUrl ? 'pointer' : 'default' }}
+          style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s, box-shadow .2s', opacity: twitterUrl ? 1 : 0.5, cursor: twitterUrl ? 'pointer' : 'default' }}
         >
-          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.2em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Twitter / X</span>
+          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.08em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Twitter / X</span>
           <span className="community-card-heading" style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', lineHeight: 1, color: 'var(--text-strong)', textTransform: 'uppercase', letterSpacing: '0.01em' }}>Follow The Story</span>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
             Real-time results, announcements, and behind-the-scenes from DAW Warehouse LIVE.

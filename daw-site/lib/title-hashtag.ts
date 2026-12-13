@@ -3,7 +3,7 @@
 export type ResultHashtag = 'ANDNEW' | 'ANDSTILL' | 'WINNER'
 
 // Badge colours for result hashtags
-export const HASHTAG_BG: Record<ResultHashtag, string> = { ANDNEW: 'var(--accent-red)', ANDSTILL: 'var(--gold)', WINNER: 'var(--purple)' }
+export const HASHTAG_BG: Record<ResultHashtag, string> = { ANDNEW: 'var(--accent-red)', ANDSTILL: 'var(--gold)', WINNER: 'var(--surface-3)' }
 export const HASHTAG_FG: Record<ResultHashtag, string> = { ANDNEW: 'var(--text-strong)', ANDSTILL: 'var(--bg-top)', WINNER: 'var(--text-strong)' }
 
 /**

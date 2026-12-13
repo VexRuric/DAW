@@ -26,7 +26,7 @@ export default function HomeUpcomingEvents({ events }: { events: EventItem[] }) 
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.6rem, 5vw, 2.75rem)', color: 'var(--text-strong)', letterSpacing: '0.01em', textTransform: 'uppercase', lineHeight: 1 }}>
           Upcoming Events
         </h2>
-        <Link href="/schedule" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-muted)', textDecoration: 'none', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 700 }}>
+        <Link href="/schedule" style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: 'var(--text-muted)', textDecoration: 'none', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700 }}>
           Full Schedule →
         </Link>
       </div>
@@ -71,8 +71,8 @@ export default function HomeUpcomingEvents({ events }: { events: EventItem[] }) 
 
                 <span style={{
                   position: 'absolute', top: '0.75rem', left: '0.75rem',
-                  fontFamily: 'var(--font-meta)', fontSize: '0.65rem',
-                  letterSpacing: '0.2em', padding: '0.3rem 0.6rem',
+                  fontFamily: 'var(--font-meta)', fontSize: '0.6875rem',
+                  letterSpacing: '0.08em', padding: '0.3rem 0.6rem',
                   background: isPPV ? 'var(--gold)' : 'var(--purple)',
                   color: isPPV ? 'var(--bg-top)' : 'var(--text-strong)',
                   fontWeight: 700, zIndex: 2, textTransform: 'uppercase',
@@ -84,7 +84,7 @@ export default function HomeUpcomingEvents({ events }: { events: EventItem[] }) 
                   <div style={{
                     fontFamily: 'var(--font-meta)', fontSize: '0.72rem',
                     color: isPPV ? 'var(--gold)' : 'var(--purple-hot)',
-                    letterSpacing: '0.2em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.4rem',
+                    letterSpacing: '0.08em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.4rem',
                   }}>
                     {formatEventDate(event.show_date)}
                   </div>

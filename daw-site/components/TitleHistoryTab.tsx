@@ -46,7 +46,7 @@ export default function TitleHistoryTab({ reigns }: Props) {
         }}
       >
         <div style={{ width: 340, padding: '1.25rem' }}>
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.25em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '1rem' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '1rem' }}>
             ★ Title History
           </p>
 
@@ -78,11 +78,11 @@ export default function TitleHistoryTab({ reigns }: Props) {
                     {!reign.lost_date && <span style={{ color: 'var(--gold)', fontSize: '0.8rem' }}>★</span>}
                   </div>
                   {reign.reign_number && (
-                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--purple-hot)', letterSpacing: '0.12em', fontWeight: 700, marginTop: '0.2rem' }}>
+                    <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, marginTop: '0.2rem' }}>
                       Reign #{reign.reign_number}
                     </p>
                   )}
-                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.15rem' }}>
+                  <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.15rem' }}>
                     {new Date(reign.won_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                     {' → '}
                     {reign.lost_date
@@ -107,9 +107,9 @@ export default function TitleHistoryTab({ reigns }: Props) {
           border: 'none',
           padding: '1.4rem 0.7rem',
           fontFamily: 'var(--font-meta)',
-          fontSize: '0.68rem',
+          fontSize: '0.6875rem',
           fontWeight: 700,
-          letterSpacing: '0.2em',
+          letterSpacing: '0.08em',
           textTransform: 'uppercase',
           cursor: 'var(--cursor-pointer)',
           flexShrink: 0,

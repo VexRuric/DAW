@@ -1,5 +1,6 @@
 'use client'
 
+import { localToday } from '@/lib/today'
 import { useState, useEffect, useRef, useCallback, Fragment } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
@@ -485,7 +486,7 @@ function ResultsEntry() {
   const [teamMemberships, setTeamMemberships] = useState<{ teamId: string; wrestlerId: string }[]>([])
   const [mitbTitles, setMitbTitles]         = useState<MitBHolder[]>([])
   const [quickMatchOpen, setQuickMatchOpen] = useState(false)
-  const [qmDate, setQmDate]               = useState(new Date().toISOString().slice(0, 10))
+  const [qmDate, setQmDate]               = useState(localToday())
   const [qmType, setQmType]               = useState('Singles')
   const [qmSide1, setQmSide1]             = useState<RosterAddEntry[]>([])
   const [qmSide2, setQmSide2]             = useState<RosterAddEntry[]>([])
@@ -727,7 +728,7 @@ function ResultsEntry() {
   }
 
   function openQuickMatch() {
-    setQmDate(new Date().toISOString().slice(0, 10))
+    setQmDate(localToday())
     setQmType('Singles'); setQmSide1([]); setQmSide2([])
     setQmWinner(null); setQmSearch1(''); setQmSearch2('')
     setQmDone(false); setQmError(null)
@@ -1411,7 +1412,7 @@ function ChampionsSection() {
   const [rebuildError, setRebuildError]   = useState<string | null>(null)
   const [holderId, setHolderId]   = useState('')
   const [holderId2, setHolderId2] = useState('')
-  const [wonDate, setWonDate]     = useState(new Date().toISOString().slice(0, 10))
+  const [wonDate, setWonDate]     = useState(localToday())
   const [saving, setSaving]       = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [renamingId, setRenamingId]   = useState<string | null>(null)
@@ -1467,7 +1468,7 @@ function ChampionsSection() {
     setHolderId2('')
     setTeamMembers([])
     setSelectedMemberIds([])
-    setWonDate(new Date().toISOString().slice(0, 10))
+    setWonDate(localToday())
     setSaveError(null)
   }
 
@@ -1515,13 +1516,13 @@ function ChampionsSection() {
   }
 
   async function vacate(titleId: string) {
-    await supabase.from('title_reigns').update({ lost_date: new Date().toISOString().slice(0, 10) }).eq('title_id', titleId).is('lost_date', null)
+    await supabase.from('title_reigns').update({ lost_date: localToday() }).eq('title_id', titleId).is('lost_date', null)
     await loadAll()
   }
 
   async function retire(titleId: string, titleName: string) {
     if (!confirm(`Retire "${titleName}"? This will close the current reign and mark the title inactive. It will no longer appear on the site but its history is preserved.`)) return
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localToday()
     await supabase.from('title_reigns').update({ lost_date: today }).eq('title_id', titleId).is('lost_date', null)
     await supabase.from('titles').update({ active: false }).eq('id', titleId)
     await loadAll()
@@ -2213,7 +2214,7 @@ function RosterEdits() {
       wrestler_id: finesPanel.id,
       amount: parseInt(newBill.amount) || 0,
       reason: newBill.reason.trim() || null,
-      issued_date: new Date().toISOString().slice(0, 10),
+      issued_date: localToday(),
     }).select('id, amount, reason, issued_date, paid').single()
     if (!error && data) setFinesList((prev: any[]) => [data, ...prev])
     setNewBill({ amount: '', reason: '' })
@@ -2646,7 +2647,7 @@ function FactionEdits() {
   async function addMember(wrestlerId: string, wrestlerName: string) {
     if (!membersPopup || memberOp) return
     setMemberOp(true)
-    const today = new Date().toISOString().split('T')[0]
+    const today = localToday()
     const { data } = await supabase.from('team_memberships').insert({ team_id: membersPopup.teamId, wrestler_id: wrestlerId, start_date: today }).select('id').single()
     if (data) setMembersList((prev) => [...prev, { wrestlerId, membershipId: data.id, name: wrestlerName }])
     setMemberOp(false)
@@ -2655,7 +2656,7 @@ function FactionEdits() {
   async function removeMember(membershipId: string) {
     if (!membersPopup || memberOp) return
     setMemberOp(true)
-    const today = new Date().toISOString().split('T')[0]
+    const today = localToday()
     await supabase.from('team_memberships').update({ end_date: today }).eq('id', membershipId)
     setMembersList((prev) => prev.filter((m) => m.membershipId !== membershipId))
     setMemberOp(false)
@@ -4971,7 +4972,7 @@ function FinesSection() {
   const [saving, setSaving]         = useState(false)
   const [wrestlers, setWrestlers]   = useState<{ id: string; name: string }[]>([])
   const [teams, setTeams]           = useState<{ id: string; name: string }[]>([])
-  const [form, setForm]             = useState({ entity_key: '', amount: '', reason: '', issued_date: new Date().toISOString().slice(0, 10) })
+  const [form, setForm]             = useState({ entity_key: '', amount: '', reason: '', issued_date: localToday() })
   const [addOpen, setAddOpen]       = useState(false)
 
   useEffect(() => {
@@ -4991,7 +4992,7 @@ function FinesSection() {
     setSaving(true)
     const [kind, id] = form.entity_key.split(':')
     await supabase.from('fines').insert({ wrestler_id: kind === 'w' ? id : null, team_id: kind === 't' ? id : null, amount: parseInt(form.amount) || 0, reason: form.reason, issued_date: form.issued_date })
-    setForm({ entity_key: '', amount: '', reason: '', issued_date: new Date().toISOString().slice(0, 10) })
+    setForm({ entity_key: '', amount: '', reason: '', issued_date: localToday() })
     setAddOpen(false); setSaving(false); load()
   }
 

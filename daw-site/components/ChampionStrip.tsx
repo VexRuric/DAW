@@ -49,7 +49,7 @@ function ChampionCard({ champion, renderUrl, titleImageUrl }: ChampionCardProps)
           <img
             src={titleImageUrl}
             alt={champion.title_name}
-            style={{ position: 'absolute', top: '50%', left: '50%', width: '150%', height: '150%', objectFit: 'cover', objectPosition: 'center', transform: 'translate(-50%, -50%)', filter: 'drop-shadow(0 4px 20px rgba(255,201,51,0.45))' }}
+            style={{ position: 'absolute', top: '50%', left: '50%', width: '150%', height: '150%', objectFit: 'cover', objectPosition: 'center', transform: 'translate(-50%, -50%)', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.6))' }}
           />
         ) : (
           <span style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', color: 'rgba(255,201,51,0.35)', lineHeight: 1 }}>★</span>
@@ -61,7 +61,7 @@ function ChampionCard({ champion, renderUrl, titleImageUrl }: ChampionCardProps)
 
       {/* Bottom info */}
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.1rem 0.75rem 0.85rem', zIndex: 3 }}>
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.44rem', color: 'var(--gold)', letterSpacing: '0.22em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.3rem', opacity: 0.85 }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.3rem', opacity: 0.85 }}>
           ★ Current Champion
         </p>
         {wrestlerSlug ? (
@@ -75,13 +75,13 @@ function ChampionCard({ champion, renderUrl, titleImageUrl }: ChampionCardProps)
             {champion.holder_name}
           </p>
         )}
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.48rem', color: 'rgba(255,201,51,0.75)', letterSpacing: '0.1em', lineHeight: 1.3, textTransform: 'uppercase' }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'rgba(255,201,51,0.75)', letterSpacing: '0.1em', lineHeight: 1.3, textTransform: 'uppercase' }}>
           {champion.title_name}
         </p>
       </div>
 
       {/* Days held badge */}
-      <div style={{ position: 'absolute', top: '0.5rem', right: '0.5rem', zIndex: 4, background: 'rgba(0,0,0,0.82)', border: '1px solid rgba(255,201,51,0.35)', padding: '2px 6px', fontFamily: 'var(--font-meta)', fontSize: '0.46rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700 }}>
+      <div style={{ position: 'absolute', top: '0.5rem', right: '0.5rem', zIndex: 4, background: 'rgba(0,0,0,0.82)', border: '1px solid rgba(255,201,51,0.35)', padding: '2px 6px', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.1em', fontWeight: 700 }}>
         {champion.days_held}d
       </div>
 
@@ -109,7 +109,7 @@ export default function ChampionStrip({
   return (
     <div className="champion-strip">
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-        <span style={{ display: 'inline-block', background: 'var(--gold)', color: 'var(--bg-top)', fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 400, letterSpacing: '0.12em', padding: '0.25rem 0.85rem', textTransform: 'uppercase', lineHeight: 1.4 }}>
+        <span style={{ display: 'inline-block', background: 'var(--gold)', color: 'var(--bg-top)', fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 400, letterSpacing: '0.08em', padding: '0.25rem 0.85rem', textTransform: 'uppercase', lineHeight: 1.4 }}>
           Champions
         </span>
         <div style={{ flex: 1, height: 1, background: 'rgba(255,201,51,0.25)' }} />

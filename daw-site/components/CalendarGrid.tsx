@@ -137,13 +137,13 @@ function ShowModal({ show, onClose }: { show: ShowStub; onClose: () => void }) {
         <div style={{ padding: '1.5rem 1.5rem 1rem', borderBottom: '1px solid var(--border)', position: 'sticky', top: 0, background: 'var(--surface)', zIndex: 1 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: show.show_type === 'ppv' ? 'var(--gold)' : isTwitch ? 'var(--accent-red)' : 'var(--purple-hot)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '0.3rem' }}>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: show.show_type === 'ppv' ? 'var(--gold)' : isTwitch ? 'var(--accent-red)' : 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.3rem' }}>
                 {show.show_type === 'ppv' ? '★ PPV EVENT' : isTwitch ? '📺 TWITCH SHOWCASE' : 'WEEKLY SHOW'}
               </p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 4vw, 2.25rem)', color: 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 0.95, marginBottom: '0.4rem' }}>
                 {show.ppv_name ?? show.name}
               </h2>
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--text-dim)', letterSpacing: '0.12em' }}>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
                 {showDateFormatted}
               </p>
             </div>
@@ -160,7 +160,7 @@ function ShowModal({ show, onClose }: { show: ShowStub; onClose: () => void }) {
           {/* Status badge */}
           <div style={{ marginTop: '0.75rem' }}>
             <span style={{
-              fontFamily: 'var(--font-meta)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.15em',
+              fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em',
               padding: '0.2rem 0.6rem',
               background: isCompleted ? 'rgba(0,200,100,0.12)' : 'rgba(128,0,218,0.12)',
               color: isCompleted ? '#00c864' : 'var(--purple-hot)',
@@ -174,7 +174,7 @@ function ShowModal({ show, onClose }: { show: ShowStub; onClose: () => void }) {
         {/* YouTube embed */}
         {embedUrl && (
           <div style={{ padding: '1.25rem 1.5rem 0' }}>
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.2em', fontWeight: 700, marginBottom: '0.6rem' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '0.6rem' }}>
               ▶ WATCH
             </p>
             <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', background: '#000' }}>
@@ -191,14 +191,14 @@ function ShowModal({ show, onClose }: { show: ShowStub; onClose: () => void }) {
 
         {/* Matchcard */}
         <div style={{ padding: '1.25rem 1.5rem 1.5rem' }}>
-          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--purple-hot)', letterSpacing: '0.25em', fontWeight: 700, marginBottom: '1rem' }}>
+          <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, marginBottom: '1rem' }}>
             MATCH CARD
           </p>
 
           {loading ? (
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-dim)', letterSpacing: '0.12em' }}>Loading matchcard…</p>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>Loading matchcard…</p>
           ) : matches.length === 0 ? (
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-dim)', letterSpacing: '0.12em' }}>No matches recorded yet.</p>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>No matches recorded yet.</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               {matches.map((match, idx) => {
@@ -216,21 +216,21 @@ function ShowModal({ show, onClose }: { show: ShowStub; onClose: () => void }) {
                     {/* Match header */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.4rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: isMain ? 'var(--gold)' : 'var(--text-dim)', letterSpacing: '0.15em', fontWeight: 700 }}>
+                        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: isMain ? 'var(--gold)' : 'var(--text-dim)', letterSpacing: '0.08em', fontWeight: 700 }}>
                           {isMain ? '★ MAIN EVENT' : `MATCH ${match.match_number}`}
                         </span>
                         {match.is_title_match && match.title_name && (
-                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.5rem', color: 'var(--gold)', border: '1px solid var(--gold)', padding: '1px 5px', letterSpacing: '0.1em', fontWeight: 700 }}>
+                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', border: '1px solid var(--gold)', padding: '1px 5px', letterSpacing: '0.1em', fontWeight: 700 }}>
                             🏆 {match.title_name}
                           </span>
                         )}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--purple-hot)', letterSpacing: '0.1em' }}>
+                        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--purple-hot)', letterSpacing: '0.1em' }}>
                           {match.match_type}{match.stipulation ? ` · ${match.stipulation}` : ''}
                         </span>
                         {match.rating != null && (
-                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: 'var(--gold)', fontWeight: 700, letterSpacing: '0.08em' }}>
+                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', fontWeight: 700, letterSpacing: '0.08em' }}>
                             ★ {match.rating.toFixed(1)}
                           </span>
                         )}
@@ -245,7 +245,7 @@ function ShowModal({ show, onClose }: { show: ShowStub; onClose: () => void }) {
                         return (
                           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             {i > 0 && (
-                              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)' }}>vs</span>
+                              <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)' }}>vs</span>
                             )}
                             <span style={{
                               fontFamily: 'var(--font-display)',
@@ -260,7 +260,7 @@ function ShowModal({ show, onClose }: { show: ShowStub; onClose: () => void }) {
                         )
                       })}
                       {match.is_draw && isCompleted && (
-                        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', color: '#f59e0b', border: '1px solid #f59e0b', padding: '1px 6px', letterSpacing: '0.1em', fontWeight: 700 }}>
+                        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: '#f59e0b', border: '1px solid #f59e0b', padding: '1px 6px', letterSpacing: '0.1em', fontWeight: 700 }}>
                           DRAW
                         </span>
                       )}
@@ -330,7 +330,7 @@ function CalendarCell({
     >
       <span style={{
         fontFamily: 'var(--font-meta)',
-        fontSize: '0.62rem',
+        fontSize: '0.6875rem',
         fontWeight: isToday ? 700 : 400,
         color: hasPPV ? '#fff' : (isFri || isTwitch) ? (isCompleted ? '#00c864' : isTwitch ? 'var(--accent-red)' : 'var(--purple-hot)') : 'var(--text-dim)',
         letterSpacing: '0.05em',
@@ -342,9 +342,9 @@ function CalendarCell({
       {(isFri || isTwitch) && !hasPPV && (
         <span style={{
           fontFamily: 'var(--font-meta)',
-          fontSize: '0.42rem',
+          fontSize: '0.6875rem',
           fontWeight: 700,
-          letterSpacing: '0.15em',
+          letterSpacing: '0.08em',
           color: isSkip ? 'rgba(255,255,255,0.2)' : isCompleted ? '#00c864' : dbShow ? (isTwitch ? 'var(--accent-red)' : 'var(--purple-hot)') : 'var(--text-dim)',
           marginTop: '1px',
         }}>
@@ -352,7 +352,7 @@ function CalendarCell({
         </span>
       )}
       {hasPPV && (
-        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.4rem', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', marginTop: '1px', textAlign: 'center' }}>
+        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', marginTop: '1px', textAlign: 'center' }}>
           {ppv.abbr}
         </span>
       )}
@@ -392,7 +392,7 @@ function MonthGrid({ year, month, ppvMap, today, showMap, altShowMap, onShowClic
           {MONTHS[month]}
         </span>
         {monthPpv && (
-          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em', padding: '0.25rem 0.6rem', background: monthPpv.color, color: '#fff' }}>
+          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', padding: '0.25rem 0.6rem', background: monthPpv.color, color: '#fff' }}>
             {monthPpv.name}
           </span>
         )}
@@ -401,7 +401,7 @@ function MonthGrid({ year, month, ppvMap, today, showMap, altShowMap, onShowClic
       {/* Day headers */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', borderBottom: '1px solid var(--border)' }}>
         {DAYS.map((d) => (
-          <div key={d} style={{ textAlign: 'center', padding: '0.3rem 0', fontFamily: 'var(--font-meta)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.1em', color: d === 'Fr' ? 'var(--purple-hot)' : 'var(--text-dim)' }}>
+          <div key={d} style={{ textAlign: 'center', padding: '0.3rem 0', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.1em', color: d === 'Fr' ? 'var(--purple-hot)' : 'var(--text-dim)' }}>
             {d}
           </div>
         ))}
@@ -447,17 +447,17 @@ function SidebarShowRow({
       onMouseLeave={(e) => { if (clickable) (e.currentTarget as HTMLElement).style.borderLeftColor = ppv ? ppv.color : isTwitch ? 'rgba(255,51,85,0.5)' : 'var(--border)' }}
     >
       {isSkip && (
-        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.12em', padding: '0.18rem 0.5rem', background: 'rgba(255,255,255,0.05)', color: 'var(--text-dim)', border: '1px solid rgba(255,255,255,0.1)', flexShrink: 0 }}>
+        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', padding: '0.18rem 0.5rem', background: 'rgba(255,255,255,0.05)', color: 'var(--text-dim)', border: '1px solid rgba(255,255,255,0.1)', flexShrink: 0 }}>
           BREAK
         </span>
       )}
       {ppv && !isSkip && (
-        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.12em', padding: '0.2rem 0.5rem', background: ppv.color, color: '#fff', flexShrink: 0 }}>
+        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', padding: '0.2rem 0.5rem', background: ppv.color, color: '#fff', flexShrink: 0 }}>
           PPV
         </span>
       )}
       {isTwitch && !ppv && !isSkip && (
-        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.12em', padding: '0.18rem 0.5rem', background: 'rgba(255,51,85,0.12)', color: 'var(--accent-red)', border: '1px solid rgba(255,51,85,0.3)', flexShrink: 0 }}>
+        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', padding: '0.18rem 0.5rem', background: 'rgba(255,51,85,0.12)', color: 'var(--accent-red)', border: '1px solid rgba(255,51,85,0.3)', flexShrink: 0 }}>
           TWITCH
         </span>
       )}
@@ -465,12 +465,12 @@ function SidebarShowRow({
         <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: isSkip ? 'var(--text-dim)' : 'var(--text-strong)', textTransform: 'uppercase', lineHeight: 1.1 }}>
           {isSkip ? 'DAW on Break' : (show?.ppv_name ?? show?.name ?? (ppv ? ppv.name : 'DAW Weekly'))}
         </p>
-        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.1em', marginTop: '0.15rem' }}>
+        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em', marginTop: '0.15rem' }}>
           {dateLabel}
         </p>
       </div>
       {show && !isSkip && (
-        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.48rem', color: isCompleted ? '#00c864' : 'var(--purple-hot)', letterSpacing: '0.1em', flexShrink: 0 }}>
+        <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: isCompleted ? '#00c864' : 'var(--purple-hot)', letterSpacing: '0.1em', flexShrink: 0 }}>
           {isCompleted ? '✓ RESULTS' : 'VIEW ›'}
         </span>
       )}
@@ -589,11 +589,11 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
     <button
       onClick={() => setSidebarTab(id)}
       style={{
-        fontFamily: 'var(--font-meta)', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.12em',
+        fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em',
         textTransform: 'uppercase', background: 'transparent', border: 'none',
         borderBottom: sidebarTab === id ? '2px solid var(--purple-hot)' : '2px solid transparent',
         color: sidebarTab === id ? 'var(--purple-hot)' : 'var(--text-dim)',
-        paddingBottom: '0.4rem', cursor: 'var(--cursor-pointer)', transition: 'all 0.15s',
+        paddingBottom: '0.4rem', cursor: 'var(--cursor-pointer)', transition: 'color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s, box-shadow 0.15s',
       }}
     >
       {label}
@@ -619,12 +619,12 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
       <button
         onClick={() => setShowTwitch(false)}
         style={{
-          fontFamily: 'var(--font-meta)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.12em',
+          fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em',
           textTransform: 'uppercase', padding: '0.4rem 0.85rem',
           background: !showTwitch ? 'var(--purple)' : 'transparent',
           color: !showTwitch ? 'var(--text-strong)' : 'var(--text-muted)',
           border: 'none', borderRight: '1px solid var(--border)',
-          cursor: 'var(--cursor-pointer)', transition: 'all 0.15s',
+          cursor: 'var(--cursor-pointer)', transition: 'color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s, box-shadow 0.15s',
         }}
       >
         Live Shows
@@ -632,12 +632,12 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
       <button
         onClick={() => setShowTwitch(true)}
         style={{
-          fontFamily: 'var(--font-meta)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.12em',
+          fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em',
           textTransform: 'uppercase', padding: '0.4rem 0.85rem',
           background: showTwitch ? 'rgba(255,51,85,0.25)' : 'transparent',
           color: showTwitch ? 'var(--accent-red)' : 'var(--text-muted)',
           border: 'none',
-          cursor: 'var(--cursor-pointer)', transition: 'all 0.15s',
+          cursor: 'var(--cursor-pointer)', transition: 'color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s, box-shadow 0.15s',
         }}
       >
         📺 Twitch
@@ -655,7 +655,7 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
         <>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {filteredUpcoming.length === 0 ? (
-              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
+              <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
                 {showTwitch ? 'No upcoming Twitch showcases.' : 'No upcoming shows scheduled.'}
               </p>
             ) : filteredUpcoming.map((show) => {
@@ -684,9 +684,9 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
                     <div key={ppv.date} onClick={() => { if (ppvShow) setActiveModal(ppvShow) }} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0.75rem', borderLeft: `3px solid ${ppv.color}`, cursor: ppvShow ? 'none' : 'default', transition: 'filter 0.15s' }} onMouseEnter={(e) => { if (ppvShow) (e.currentTarget as HTMLElement).style.filter = 'brightness(1.25)' }} onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.filter = '' }}>
                       <div style={{ flex: 1 }}>
                         <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', color: 'var(--text-strong)', fontWeight: 700, letterSpacing: '0.08em' }}>{ppv.name}</p>
-                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.58rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.1rem' }}>{new Date(ppv.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}</p>
+                        <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', marginTop: '0.1rem' }}>{new Date(ppv.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}</p>
                       </div>
-                      {ppvShow?.status === 'completed' ? <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.48rem', color: '#00c864', letterSpacing: '0.1em', flexShrink: 0 }}>✓ RESULTS</span> : <span style={{ width: 10, height: 10, borderRadius: '50%', background: ppv.color, flexShrink: 0 }} />}
+                      {ppvShow?.status === 'completed' ? <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: '#00c864', letterSpacing: '0.1em', flexShrink: 0 }}>✓ RESULTS</span> : <span style={{ width: 10, height: 10, borderRadius: '50%', background: ppv.color, flexShrink: 0 }} />}
                     </div>
                   )
                 })}
@@ -697,7 +697,7 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {filteredRecent.length === 0 ? (
-            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
+            <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
               {showTwitch ? 'No completed Twitch showcases.' : 'No completed shows yet.'}
             </p>
           ) : (
@@ -722,11 +722,11 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
           <div style={{ display: 'flex', gap: '2rem', alignItems: 'flex-end', textAlign: 'right' }}>
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'var(--purple-hot)', lineHeight: 1 }}>52</div>
-              <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>Weekly Shows</div>
+              <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>Weekly Shows</div>
             </div>
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', color: 'var(--gold)', lineHeight: 1 }}>{ppvCount}</div>
-              <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6rem', color: 'var(--text-dim)', letterSpacing: '0.15em' }}>PPV Events</div>
+              <div style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>PPV Events</div>
             </div>
           </div>
         </div>
@@ -737,7 +737,7 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
         <div style={{ padding: '0 3rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--surface-3)', paddingBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           <div style={{ display: 'flex', gap: '2.5rem', flexWrap: 'wrap' }}>
             {[...YEARS].reverse().map((y) => (
-              <button key={y} onClick={() => setYear(y)} style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: year === y ? 'white' : 'var(--text-dim)', background: 'transparent', border: 'none', borderBottom: year === y ? '2px solid var(--purple-hot)' : '2px solid transparent', paddingBottom: '0.4rem', cursor: 'var(--cursor-pointer)', transition: 'all 0.15s' }}>
+              <button key={y} onClick={() => setYear(y)} style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: year === y ? 'white' : 'var(--text-dim)', background: 'transparent', border: 'none', borderBottom: year === y ? '2px solid var(--purple-hot)' : '2px solid transparent', paddingBottom: '0.4rem', cursor: 'var(--cursor-pointer)', transition: 'color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s, box-shadow 0.15s' }}>
                 {y}
               </button>
             ))}
@@ -746,9 +746,9 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
         </div>
         {!showTwitch && ppvList.length > 0 && (
           <div style={{ padding: '0 3rem', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.65rem', color: 'var(--text-dim)', letterSpacing: '0.2rem', textTransform: 'uppercase', marginRight: '1rem' }}>PPV EVENTS</span>
+            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.2rem', textTransform: 'uppercase', marginRight: '1rem' }}>PPV EVENTS</span>
             {ppvList.map((ppv) => (
-              <span key={ppv.date} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontFamily: 'var(--font-display)', fontSize: '0.65rem', letterSpacing: '0.05em', padding: '0.25rem 0.6rem', border: `1px solid ${ppv.color}`, color: ppv.color, textTransform: 'uppercase' }}>
+              <span key={ppv.date} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontFamily: 'var(--font-display)', fontSize: '0.6875rem', letterSpacing: '0.05em', padding: '0.25rem 0.6rem', border: `1px solid ${ppv.color}`, color: ppv.color, textTransform: 'uppercase' }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: ppv.color, display: 'inline-block' }} />{ppv.name}
               </span>
             ))}
@@ -756,7 +756,7 @@ export default function ScheduleClient({ initialYear }: { initialYear: number })
         )}
         {showTwitch && (
           <div style={{ padding: '0 3rem', marginBottom: '2rem' }}>
-            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.62rem', color: 'var(--accent-red)', letterSpacing: '0.15em', opacity: 0.8 }}>
+            <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--accent-red)', letterSpacing: '0.08em', opacity: 0.8 }}>
               Showing Twitch Showcase matches · Small dot on a date means a Live Show also occurred that day
             </span>
           </div>
