@@ -62,13 +62,11 @@ export default function Nav() {
         <div className="nav-links-desktop" style={{ display: 'flex', alignItems: 'center', gap: '0.15rem' }}>
           {navLinks.map(({ href, label }) => (
             <Link key={href} href={href}
+              className={`nav-link${isActive(href) ? ' active' : ''}`}
               style={{
                 fontFamily: 'var(--font-meta)', fontSize: '0.72rem', fontWeight: 700,
                 letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none',
                 padding: '0.55rem 1rem', whiteSpace: 'nowrap',
-                color: isActive(href) ? 'var(--text-strong)' : 'var(--text-muted)',
-                borderBottom: isActive(href) ? '2px solid var(--purple-hot)' : '2px solid transparent',
-                transition: 'color 0.15s, border-color 0.15s',
               }}
             >
               {label}
@@ -85,8 +83,8 @@ export default function Nav() {
                 <span style={{ fontSize: '0.85rem' }}>{isAdmin ? '⚙️' : isCreative ? '🎨' : '👤'}</span>
                 <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.1em', color: isAdmin ? 'var(--gold)' : 'var(--purple-hot)' }}>{user.nickname || user.name}</span>
               </div>
-              <button onClick={handleLogout}
-                style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-dim)', padding: '0.4rem 0.8rem', cursor: 'var(--cursor-pointer)', transition: 'color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s, box-shadow 0.15s' }}
+              <button onClick={handleLogout} className="nav-btn"
+                style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-dim)', padding: '0.4rem 0.8rem', cursor: 'var(--cursor-pointer)' }}
                 onMouseEnter={e => { const el = e.currentTarget; el.style.borderColor = 'var(--accent-red)'; el.style.color = 'var(--accent-red)' }}
                 onMouseLeave={e => { const el = e.currentTarget; el.style.borderColor = 'var(--border)'; el.style.color = 'var(--text-dim)' }}>
                 Sign Out
@@ -94,12 +92,12 @@ export default function Nav() {
             </>
           ) : (
             <>
-              <Link href="/login"
-                style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', color: 'var(--text-muted)', padding: '0.4rem 0.8rem', border: '1px solid var(--border)', transition: 'color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s, box-shadow 0.15s' }}>
+              <Link href="/login" className="nav-btn"
+                style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', color: 'var(--text-muted)', padding: '0.4rem 0.8rem', border: '1px solid var(--border)' }}>
                 Sign In
               </Link>
-              <a href="https://twitch.tv/daware" target="_blank" rel="noopener noreferrer"
-                style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', color: '#fff', background: 'var(--purple)', padding: '0.5rem 1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', transition: 'background 0.15s' }}>
+              <a href="https://twitch.tv/daware" target="_blank" rel="noopener noreferrer" className="nav-btn"
+                style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', color: '#fff', background: 'var(--purple)', padding: '0.5rem 1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent-red)', display: 'inline-block', animation: 'pulse-dot 1.5s infinite', flexShrink: 0 }} />
                 Watch Live
               </a>
@@ -133,11 +131,11 @@ export default function Nav() {
           {/* Nav links */}
           {navLinks.map(({ href, label }) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)}
+              className={`nav-link-mobile${isActive(href) ? ' active' : ''}`}
               style={{
                 fontFamily: 'var(--font-meta)', fontSize: '0.85rem', fontWeight: 700,
                 letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none',
                 padding: '0.85rem 0',
-                color: isActive(href) ? 'var(--purple-hot)' : 'var(--text-muted)',
                 borderBottom: '1px solid var(--border)',
               }}
             >
@@ -152,18 +150,18 @@ export default function Nav() {
                 <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.75rem', color: isAdmin ? 'var(--gold)' : 'var(--purple-hot)', letterSpacing: '0.08em', fontWeight: 700, alignSelf: 'center' }}>
                   {isAdmin ? '⚙️' : isCreative ? '🎨' : '👤'} {user.nickname || user.name}
                 </span>
-                <button onClick={handleLogout}
+                <button onClick={handleLogout} className="nav-btn"
                   style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-dim)', padding: '0.5rem 1rem', cursor: 'var(--cursor-pointer)' }}>
                   Sign Out
                 </button>
               </>
             ) : (
               <>
-                <Link href="/login" onClick={() => setMenuOpen(false)}
+                <Link href="/login" onClick={() => setMenuOpen(false)} className="nav-btn"
                   style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', color: 'var(--text-muted)', padding: '0.5rem 1rem', border: '1px solid var(--border)', flex: 1, textAlign: 'center' }}>
                   Sign In
                 </Link>
-                <a href="https://twitch.tv/daware" target="_blank" rel="noopener noreferrer"
+                <a href="https://twitch.tv/daware" target="_blank" rel="noopener noreferrer" className="nav-btn"
                   style={{ fontFamily: 'var(--font-meta)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', color: '#fff', background: 'var(--purple)', padding: '0.5rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', flex: 1 }}>
                   <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent-red)', display: 'inline-block', flexShrink: 0 }} />
                   Watch Live

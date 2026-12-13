@@ -134,7 +134,7 @@ export default function AdminDashboard() {
             </div>
           ))}
           <div style={{ marginTop:'auto', padding:'1rem 1.5rem', borderTop:'1px solid var(--border)' }}>
-            <button onClick={() => setShowNotes(!showNotes)} style={{ width:'100%', padding:'0.65rem', background:'rgba(128,0,218,0.15)', border:'1px solid var(--purple)', color:'var(--purple-hot)', fontFamily:'var(--font-meta)', fontSize:'0.65rem', fontWeight:700, letterSpacing:'0.12em', cursor:'var(--cursor-pointer)' }}>📋 Story Notes</button>
+            <button onClick={() => setShowNotes(!showNotes)} className="nav-btn" style={{ width:'100%', padding:'0.65rem', background:'rgba(128,0,218,0.15)', border:'1px solid var(--purple)', color:'var(--purple-hot)', fontFamily:'var(--font-meta)', fontSize:'0.65rem', fontWeight:700, letterSpacing:'0.12em', cursor:'var(--cursor-pointer)' }}>📋 Story Notes</button>
             <Link href="/" className="admin-nav-item" style={{ marginTop:'0.5rem', display:'flex', borderLeft:'none', color:'var(--text-dim)' }}>← Back to Site</Link>
           </div>
         </aside>

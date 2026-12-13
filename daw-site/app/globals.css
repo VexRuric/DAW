@@ -390,6 +390,19 @@ a, button, summary, select, label, [role='button'], input[type='checkbox'], inpu
 }
 .nav-hamburger:hover { border-color: var(--purple); color: var(--purple-hot); }
 
+/* Menu feedback: hover, keyboard focus and press */
+.nav-link, .nav-link-mobile, .nav-btn, .nav-hamburger, .admin-nav-item {
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, filter 0.15s, transform 0.1s;
+}
+.nav-link { color: var(--text-muted); border-bottom: 2px solid transparent; }
+.nav-link:hover, .nav-link:focus-visible { color: var(--text-strong); background: rgba(128,0,218,0.18); border-bottom-color: var(--purple); }
+.nav-link.active { color: var(--text-strong); border-bottom-color: var(--purple-hot); }
+.nav-link-mobile { color: var(--text-muted); }
+.nav-link-mobile:hover, .nav-link-mobile:focus-visible { color: var(--text-strong); background: rgba(128,0,218,0.18); }
+.nav-link-mobile.active { color: var(--purple-hot); }
+.nav-btn:hover, .nav-btn:focus-visible { filter: brightness(1.35); }
+.nav-link:active, .nav-link-mobile:active, .nav-btn:active, .nav-hamburger:active, .admin-nav-item:active { transform: scale(0.96); }
+
 /* Section padding helpers — fluid, no breakpoints needed */
 .home-section        { padding: clamp(1.75rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem); }
 .home-stream-section { padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }
