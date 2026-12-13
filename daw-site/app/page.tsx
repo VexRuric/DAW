@@ -6,7 +6,7 @@ import HomeUpcomingEvents, { EventItem } from '@/components/HomeUpcomingEvents'
 import HomeCommunityStrip from '@/components/HomeCommunityStrip'
 import { bySide, groupSides } from '@/lib/results'
 import { buildAndNewIds, buildReignStarts, deriveHashtag } from '@/lib/title-hashtag'
-import { buildExcerpt, buildHeadline, buildTemplateMap, formatDateLong, formatDateShortAbbr, participantImage, participantName, winnerForImage } from '@/lib/match-news'
+import { rotationTurns, buildExcerpt, buildHeadline, buildTemplateMap, formatDateLong, formatDateShortAbbr, participantImage, participantName, winnerForImage } from '@/lib/match-news'
 
 export const dynamic = 'force-dynamic'
 
@@ -79,13 +79,15 @@ export default async function HomePage() {
     const today = new Date().toISOString().slice(0, 10)
 
     // Parallel queries:
-    // - lastShowRes: most recent completed show (for news grid fallback)
+    // - lastShowRes: most recent show that has results (news grid, and matchcard fallback)
     // - streamLockedRes: next upcoming show with a committed matchcard (matchcard_locked=true)
     // - recentAiredLockedRes: most recent aired show with a committed matchcard but no results yet
     // - upcomingAllRes: all upcoming scheduled shows for the events strip (regardless of matchcard)
     // - settingsRes, templatesRes: site config
     const [lastShowRes, streamLockedRes, recentAiredLockedRes, upcomingAllRes, settingsRes, templatesRes] = await Promise.all([
-      supabase.from('shows').select('*').in('status', ['completed', 'committed'])
+      // !inner + the result filter skips shows whose results have not been entered yet
+      supabase.from('shows').select('*, matches!inner(match_participants!inner(result))').in('status', ['completed', 'committed'])
+        .in('matches.match_participants.result', ['winner', 'draw'])
         .neq('show_type', 'twitch')
         .lte('show_date', today).order('show_date', { ascending: false }).limit(1),
       supabase.from('shows').select('*').eq('status', 'committed').eq('matchcard_locked', true)
@@ -206,6 +208,7 @@ export default async function HomePage() {
     const nonTitleMatches = lastShowMatches.filter(m => !m.is_title_match && hasResult(m)).reverse()
     const newsMatches = [...titleMatches, ...nonTitleMatches]
 
+    const turns = rotationTurns(lastShowMatches, andNewIds, reignStarts, lastShow?.show_date)
     const newsCards: NewsCard[] = lastShow
       ? newsMatches.map(m => {
           const imageWinner = winnerForImage(m.match_participants ?? [])
@@ -218,8 +221,8 @@ export default async function HomePage() {
             hashtag: deriveHashtag(m, andNewIds, reignStarts, lastShow.show_date),
             date: formatDateLong(lastShow.show_date),
             dateShort: formatDateShortAbbr(lastShow.show_date),
-            title: buildHeadline(m, andNewIds, tplMap, reignStarts, lastShow.show_date),
-            excerpt: buildExcerpt(m, andNewIds, tplMap, reignStarts, lastShow.show_date),
+            title: buildHeadline(m, andNewIds, tplMap, reignStarts, lastShow.show_date, turns.get(m.id)),
+            excerpt: buildExcerpt(m, andNewIds, tplMap, reignStarts, lastShow.show_date, turns.get(m.id)),
             href: `/shows`,
             image_url: m.winner_image_url ?? (imageSource ? participantImage(imageSource) : null),
           }

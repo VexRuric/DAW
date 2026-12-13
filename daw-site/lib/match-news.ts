@@ -1,7 +1,7 @@
 // Match result headlines/excerpts and participant helpers shared by the home page
 // news grid and the shows page.
 
-import { deriveHashtag } from './title-hashtag'
+import { deriveHashtag } from './title-hashtag.ts'
 
 export type TemplateMap = Record<string, string[]>
 
@@ -32,11 +32,34 @@ export function winnerForImage(participants: any[]): any | null {
     ?? null
 }
 
-// Deterministic pick so same match always shows same variant
-function pick<T>(arr: T[], seed: string): T {
-  let h = 0
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return arr[h % arr.length]
+function hash(text: string): number {
+  let h = 2166136261
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0
+  return h
+}
+
+// Every show shuffles the templates differently, then its matches take them in turn, so none
+// repeats until all have been used. Deterministic: a match reads the same on every page load.
+function pick(pool: string[], seed: string, turn: number): string {
+  const order = [...pool].sort((a, b) => hash(a + seed) - hash(b + seed))
+  return order[turn % order.length]
+}
+
+function categoryOf(hashtag: string): 'andnew' | 'andstill' | 'winner' {
+  return hashtag === 'ANDNEW' ? 'andnew' : hashtag === 'ANDSTILL' ? 'andstill' : 'winner'
+}
+
+/** Each decided match's place in line among the same kind of result on one show. Pass the show's matches in card order. */
+export function rotationTurns(matches: any[], andNewIds: Set<string>, reignStarts?: Set<string>, showDate?: string): Map<string, number> {
+  const turns = new Map<string, number>()
+  const used: Record<string, number> = {}
+  for (const match of matches) {
+    if (!(match.match_participants ?? []).some((p: any) => p.result === 'winner')) continue
+    const category = categoryOf(deriveHashtag(match, andNewIds, reignStarts, showDate))
+    turns.set(match.id, used[category] ?? 0)
+    used[category] = (used[category] ?? 0) + 1
+  }
+  return turns
 }
 
 function fillTemplate(tpl: string, tokens: Record<string, string>): string {
@@ -94,48 +117,72 @@ const FALLBACK_EXCERPTS: TemplateMap = {
   ],
 }
 
-/** Everyone on the winning side. A faction win is named after the faction, not its members. */
-export function winnerNames(participants: any[]): string {
-  const winners = (participants ?? []).filter((p: any) => p.result === 'winner')
-  const factions = winners.filter((p: any) => p.teams && !p.wrestlers)
-  return [...new Set((factions.length ? factions : winners).map(participantName))].join(' & ')
+/** Everyone with this result. A faction is named as the faction, not also as each member. */
+function sideNames(participants: any[], result: 'winner' | 'loser' | 'draw'): string[] {
+  const side = (participants ?? []).filter((p: any) => p.result === result)
+  const factions = side.filter((p: any) => p.teams && !p.wrestlers)
+  return [...new Set<string>((factions.length ? factions : side).map(participantName))]
 }
 
-export function buildHeadline(match: any, andNewIds: Set<string>, tplMap: TemplateMap, reignStarts?: Set<string>, showDate?: string): string {
+export function winnerNames(participants: any[]): string {
+  return sideNames(participants, 'winner').join(' & ')
+}
+
+// Some records only name the winner, so sentences about an opponent cannot be used for them.
+const NO_LOSER_HEADLINES: TemplateMap = {
+  andnew_headline: ['{winner} Captured The {title}'],
+  andstill_headline: ['{winner} Retained The {title}'],
+  winner_headline: ['{winner} Picked Up The Win'],
+}
+
+const NO_LOSER_EXCERPTS: TemplateMap = {
+  andnew_excerpt: ['{winner} captured the {title} in a {match_type}.'],
+  andstill_excerpt: ['{winner} retained the {title} in a {match_type}.'],
+  winner_excerpt: ['{winner} got the victory in a {match_type}.'],
+}
+
+function templatesFor(category: string, hasLoser: boolean, custom: TemplateMap, fallback: TemplateMap, noLoser: TemplateMap): string[] {
+  const pool = custom[category]?.length ? custom[category] : fallback[category]
+  const usable = hasLoser ? pool : pool.filter((t) => !t.includes('{loser}'))
+  return usable.length ? usable : noLoser[category]
+}
+
+export function buildHeadline(match: any, andNewIds: Set<string>, tplMap: TemplateMap, reignStarts?: Set<string>, showDate?: string, turn = 0): string {
   const effectiveType = match.scheme === 'Promo' ? 'Promo' : match.match_type
   const promoLabel = match.scheme === 'Promo' && match.stipulation ? match.stipulation : effectiveType
   const winner = (match.match_participants ?? []).find((p: any) => p.result === 'winner')
   const promoSubject = match.scheme === 'Promo'
     ? (winner ?? (match.match_participants ?? [])[0] ?? null) : null
+  const drawn = sideNames(match.match_participants, 'draw')
   if (!winner) {
+    if (drawn.length) return `${drawn.join(' & ')} Fought To A Draw${match.is_title_match && match.titles?.name ? ` For The ${match.titles.name}` : ''}`
     if (promoSubject) return `${participantName(promoSubject)} — ${promoLabel}`
     return promoLabel
   }
   const wName = winnerNames(match.match_participants)
-  const losers = (match.match_participants ?? []).filter((p: any) => p.result === 'loser')
-  const lName = losers.length === 0 ? ''
-    : losers.length <= 3 ? losers.map((p: any) => participantName(p)).join(' & ')
-    : losers.slice(0, 2).map((p: any) => participantName(p)).join(', ') + ' & more'
+  const losers = sideNames(match.match_participants, 'loser')
+  const lName = losers.length <= 3 ? losers.join(' & ') : losers.slice(0, 2).join(', ') + ' & more'
   const hashtag = deriveHashtag(match, andNewIds, reignStarts, showDate)
   const titleName = match.titles?.name ?? 'Title'
-  const tokens = { winner: wName, loser: lName || wName, title: titleName, match_type: promoLabel }
+  const tokens = { winner: wName, loser: lName, title: titleName, match_type: promoLabel }
 
-  const catKey = hashtag === 'ANDNEW' ? 'andnew_headline' : hashtag === 'ANDSTILL' ? 'andstill_headline' : 'winner_headline'
-  const pool = (tplMap[catKey]?.length ? tplMap[catKey] : FALLBACK_HEADLINES[catKey])!
-  return fillTemplate(pick(pool, match.id), tokens)
+  const catKey = `${categoryOf(hashtag)}_headline`
+  const pool = templatesFor(catKey, losers.length > 0, tplMap, FALLBACK_HEADLINES, NO_LOSER_HEADLINES)
+  return fillTemplate(pick(pool, `${showDate}|${catKey}`, turn), tokens)
 }
 
-export function buildExcerpt(match: any, andNewIds: Set<string>, tplMap: TemplateMap, reignStarts?: Set<string>, showDate?: string): string {
-  const losers = (match.match_participants ?? []).filter((p: any) => p.result === 'loser')
+export function buildExcerpt(match: any, andNewIds: Set<string>, tplMap: TemplateMap, reignStarts?: Set<string>, showDate?: string, turn = 0): string {
+  const losers = sideNames(match.match_participants, 'loser')
   const wName = winnerNames(match.match_participants)
-  const lStr = losers.map((p: any) => participantName(p)).join(' and ')
   const hashtag = deriveHashtag(match, andNewIds, reignStarts, showDate)
   const titleName = match.titles?.name ?? 'title'
   const effectiveType = match.scheme === 'Promo' ? 'Promo' : match.match_type
   const stip = match.stipulation ? ` ${match.stipulation}` : ''
-  const tokens = { winner: wName, loser: lStr || wName, title: titleName, match_type: `${effectiveType}${stip}` }
+  const tokens = { winner: wName, loser: losers.join(' and '), title: titleName, match_type: `${effectiveType}${stip}` }
+  const drawn = sideNames(match.match_participants, 'draw')
+  if (!wName && drawn.length) return `${drawn.join(' and ')} went to a draw in a ${tokens.match_type}.`
 
-  const catKey = hashtag === 'ANDNEW' ? 'andnew_excerpt' : hashtag === 'ANDSTILL' ? 'andstill_excerpt' : 'winner_excerpt'
-  const pool = (tplMap[catKey]?.length ? tplMap[catKey] : FALLBACK_EXCERPTS[catKey])!
-  return fillTemplate(pick(pool, match.id), tokens)
+  const catKey = `${categoryOf(hashtag)}_excerpt`
+  const pool = templatesFor(catKey, losers.length > 0, tplMap, FALLBACK_EXCERPTS, NO_LOSER_EXCERPTS)
+  return fillTemplate(pick(pool, `${showDate}|${catKey}`, turn), tokens)
 }

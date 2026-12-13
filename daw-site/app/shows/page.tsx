@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase-server'
 import Link from 'next/link'
 import { Metadata } from 'next'
 import { buildAndNewIds, buildReignStarts, deriveHashtag, HASHTAG_BG, HASHTAG_FG } from '@/lib/title-hashtag'
-import { buildExcerpt, buildHeadline, buildTemplateMap, formatDateShortAbbr, participantImage, winnerForImage } from '@/lib/match-news'
+import { rotationTurns, buildExcerpt, buildHeadline, buildTemplateMap, formatDateShortAbbr, participantImage, winnerForImage } from '@/lib/match-news'
 
 export const dynamic = 'force-dynamic'
 
@@ -101,6 +101,7 @@ export default async function ShowsPage({ searchParams }: PageProps) {
             const allMatches = matchesByShow[show.id] ?? []
             const completedMatches = allMatches.filter(hasResult)
             if (completedMatches.length === 0) return null
+            const turns = rotationTurns(allMatches, andNewIds, reignStarts, show.show_date)
 
             const showLabel = show.ppv_name ?? show.name
             const isPPV = show.show_type === 'ppv'
@@ -126,8 +127,8 @@ export default async function ShowsPage({ searchParams }: PageProps) {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.25rem' }}>
                   {completedMatches.map((match: any) => {
                     const hashtag = deriveHashtag(match, andNewIds, reignStarts, show.show_date)
-                    const headline = buildHeadline(match, andNewIds, tplMap, reignStarts, show.show_date)
-                    const excerpt  = buildExcerpt(match, andNewIds, tplMap, reignStarts, show.show_date)
+                    const headline = buildHeadline(match, andNewIds, tplMap, reignStarts, show.show_date, turns.get(match.id))
+                    const excerpt  = buildExcerpt(match, andNewIds, tplMap, reignStarts, show.show_date, turns.get(match.id))
                     const imageWinner = winnerForImage(match.match_participants ?? [])
                     const firstP   = (match.match_participants ?? []).find((p: any) => p.wrestlers?.render_url)
                       ?? (match.match_participants ?? [])[0]
