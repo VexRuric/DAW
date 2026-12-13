@@ -4,7 +4,7 @@ import HomeStreamSection, { CompactMatch, StreamShowInfo } from '@/components/Ho
 import HomeNewsGrid, { NewsCard } from '@/components/HomeNewsGrid'
 import HomeUpcomingEvents, { EventItem } from '@/components/HomeUpcomingEvents'
 import HomeCommunityStrip from '@/components/HomeCommunityStrip'
-import { getParticipantsPerSide } from '@/lib/match-format'
+import { bySide, groupSides } from '@/lib/results'
 import { buildAndNewIds, buildReignStarts, deriveHashtag } from '@/lib/title-hashtag'
 import { buildExcerpt, buildHeadline, buildTemplateMap, formatDateLong, formatDateShortAbbr, participantImage, participantName, winnerForImage } from '@/lib/match-news'
 
@@ -43,25 +43,15 @@ function buildSides(participants: any[], matchType: string) {
     })
   }
 
-  const wrestlers = participants.filter(p => p.wrestlers || p.write_in_name)
+  const wrestlers = bySide<any>(participants.filter(p => p.wrestlers || p.write_in_name))
 
   if (matchType === 'Tag Team') {
-    const sides: { name: string; image_url: string | null; isLogo: boolean; members: { name: string; image_url: string | null }[] }[] = []
-    // Same split the booker/Results Entry use: 6 wrestlers = 3v3, otherwise 2v2
-    const perSide = getParticipantsPerSide(matchType, wrestlers.length)
-    let start = 0
-    for (const count of perSide) {
-      const pair = wrestlers.slice(start, start + count)
-      start += count
-      if (pair.length === 0) continue
-      sides.push({
-        name: pair.map((p: any) => participantName(p)).join(' & '),
-        image_url: participantImage(pair[0]),
-        isLogo: false,
-        members: pair.map((p: any) => ({ name: participantName(p), image_url: participantImage(p) })),
-      })
-    }
-    return sides
+    return groupSides<any>(wrestlers, matchType).filter(pair => pair.length > 0).map(pair => ({
+      name: pair.map((p: any) => participantName(p)).join(' & '),
+      image_url: participantImage(pair[0]),
+      isLogo: false,
+      members: pair.map((p: any) => ({ name: participantName(p), image_url: participantImage(p) })),
+    }))
   }
 
   return wrestlers.map(p => ({ name: participantName(p), image_url: participantImage(p) }))
@@ -149,7 +139,7 @@ export default async function HomePage() {
       fetches.push((async () => {
         const { data } = await supabase
           .from('matches')
-          .select('id, match_number, match_type, scheme, stipulation, is_title_match, winner_image_url, match_participants(wrestler_id, team_id, result, write_in_name, wrestlers(name, render_url), teams(name, render_url)), titles(id, name)')
+          .select('id, match_number, match_type, scheme, stipulation, is_title_match, winner_image_url, match_participants(*, wrestlers(name, render_url), teams(name, render_url)), titles(id, name)')
           .eq('show_id', lastShow.id)
           .order('match_number', { ascending: true })
         lastShowMatches = data ?? []

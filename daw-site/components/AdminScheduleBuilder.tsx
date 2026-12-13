@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
 import { replaceMatches } from '@/lib/replace-matches'
+import { bySide, sideNumbers } from '@/lib/results'
+import { insertParticipant } from '@/lib/participants'
 import { MATCH_TYPES, STIP_COLORS, getParticipantsPerSide } from '@/lib/match-format'
 
 /* ── Types ──────────────────────────────────────────── */
@@ -157,7 +159,7 @@ function BookerModal({
     async function load() {
       const { data } = await supabase
         .from('matches')
-        .select('id, match_number, match_type, scheme, stipulation, is_title_match, title_id, match_participants(wrestler_id, team_id, write_in_name, wrestlers(name))')
+        .select('id, match_number, match_type, scheme, stipulation, is_title_match, title_id, match_participants(*, wrestlers(name))')
         .eq('show_id', show.id)
         .order('match_number')
 
@@ -165,23 +167,33 @@ function BookerModal({
         const maxNum    = Math.max(...data.map((m: any) => m.match_number))
         const finalCount = Math.min(20, Math.max(data.length, initialSlotCount))
         const loaded: BookerSlot[] = data.map((m: any) => {
-          const allMPs      = m.match_participants ?? []
+          const allMPs      = bySide<any>(m.match_participants ?? [])
           const wrestlerMPs = allMPs.filter((mp: any) => mp.wrestler_id || mp.write_in_name)
           const factionMPs  = allMPs.filter((mp: any) => mp.team_id && !mp.wrestler_id && !mp.write_in_name)
           const rawSize = wrestlerMPs.length
+          const sided = wrestlerMPs.some((mp: any) => mp.side)
+          const bigSide = [1, 2].some(n => wrestlerMPs.filter((mp: any) => mp.side === n).length > 2)
           const ms = m.match_type === 'Battle Royal'
             ? Math.max(8, rawSize)
             : m.match_type === 'Royal Rumble'
             ? Math.max(30, rawSize)
             : m.match_type === 'Tag Team'
-            ? (rawSize === 6 ? 6 : 4)
+            ? (rawSize === 6 || bigSide ? 6 : 4)
             : 0
           const count   = participantCount(m.match_type, ms || undefined)
-          const filled: BookerParticipant[] = wrestlerMPs.map((mp: any) => ({
+          const toSlot = (mp: any): BookerParticipant => ({
             type: mp.wrestler_id ? 'roster' as const : 'writein' as const,
             wrestlerId: mp.wrestler_id ?? null,
             name: mp.wrestlers?.name ?? mp.write_in_name ?? '',
-          }))
+          })
+          // With stored sides, an empty spot stays on its own side instead of closing up
+          const filled: BookerParticipant[] = sided
+            ? getParticipantsPerSide(m.match_type, ms || undefined).flatMap((size, i) => {
+                const team = wrestlerMPs.filter((mp: any) => mp.side === i + 1).map(toSlot)
+                while (team.length < size) team.push(emptyParticipant())
+                return team
+              }).concat(wrestlerMPs.filter((mp: any) => !mp.side).map(toSlot))
+            : wrestlerMPs.map(toSlot)
           while (filled.length < count) filled.push(emptyParticipant())
           const perSide = getParticipantsPerSide(m.match_type, ms || undefined)
           const sideFactionIds: (string | null)[] = Array(perSide.length).fill(null)
@@ -190,6 +202,7 @@ function BookerModal({
             for (const fmp of factionMPs) {
               const faction = factions.find(f => f.id === fmp.team_id)
               if (!faction) continue
+              if (fmp.side) { sideFactionIds[fmp.side - 1] = fmp.team_id; continue }
               const memberIds = new Set(faction.members.map((mem: { id: string }) => mem.id))
               for (let si = 0; si < groups.length; si++) {
                 if (groups[si].side.some(p => p.wrestlerId && memberIds.has(p.wrestlerId))) {
@@ -397,7 +410,8 @@ function BookerModal({
     let savedCount = 0
     for (const slot of slots) {
       const count  = participantCount(slot.matchType, slot.matchSize)
-      const filled = slot.participants.slice(0, count).filter(p => p.name)
+      const numbers = sideNumbers(slot.matchType, count) // by position, before empty spots are dropped
+      const filled = slot.participants.slice(0, count).map((p, i) => ({ ...p, side: numbers[i] })).filter(p => p.name)
       const stipStr = buildStipulationString(slot)
       const { data: matchData, error: matchErr } = await supabase
         .from('matches')
@@ -413,12 +427,13 @@ function BookerModal({
       if (matchErr) throw matchErr
       const matchId = matchData.id
       for (const p of filled) {
-        const { error: mpErr } = await supabase.from('match_participants').insert({
+        const { error: mpErr } = await insertParticipant(supabase, {
           match_id: matchId,
           wrestler_id: p.type === 'roster' ? p.wrestlerId : null,
           team_id: null,
           write_in_name: p.type === 'writein' ? p.name : null,
           result: 'loser',
+          side: p.side,
         })
         if (mpErr) throw mpErr
       }
@@ -426,8 +441,8 @@ function BookerModal({
       for (let si = 0; si < perSide.length; si++) {
         const factionId = slot.sideFactionIds?.[si]
         if (!factionId) continue
-        const { error: fpErr } = await supabase.from('match_participants').insert({
-          match_id: matchId, wrestler_id: null, team_id: factionId, write_in_name: null, result: 'loser',
+        const { error: fpErr } = await insertParticipant(supabase, {
+          match_id: matchId, wrestler_id: null, team_id: factionId, write_in_name: null, result: 'loser', side: si + 1,
         })
         if (fpErr) throw fpErr
       }

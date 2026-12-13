@@ -4,7 +4,8 @@ import { localToday } from '@/lib/today'
 import { useState, useEffect, Fragment } from 'react'
 import { supabase } from '@/lib/supabase'
 import { MATCH_TYPES } from '@/lib/match-format'
-import { computeResults, initialWinner, DRAW } from '@/lib/results'
+import { computeResults, initialWinner, bySide, openSide, sideNumbers, DRAW } from '@/lib/results'
+import { insertParticipant, setSide } from '@/lib/participants'
 import { saveMatchResult, isBlank, type MatchEntry, type FineDraft } from '@/lib/save-results'
 import { syncTitleReign } from '../sync-title-reign'
 
@@ -12,7 +13,7 @@ const DEFEAT_TYPES = ['', 'Pin', 'Submission', 'DQ', 'Count Out', 'No Contest', 
 const RATINGS      = ['', '0.5','1.0','1.5','2.0','2.5','3.0','3.5','4.0','4.5','5.0']
 interface BookerTitle { id: string; name: string }
 interface ShowStub { id: string; name: string; show_date: string; status: string; stream_url: string | null }
-interface Participant { mp_id: string; name: string; result: string | null; wrestler_id: string | null; team_id: string | null }
+interface Participant { mp_id: string; name: string; result: string | null; wrestler_id: string | null; team_id: string | null; side?: number | null }
 interface MatchCard { id: string; match_number: number; match_type: string; stipulation: string | null; scheme: string | null; is_title_match: boolean; is_draw: boolean; defeat_type: string | null; rating: number | null; notes: string | null; winner_image_url: string | null; participants: Participant[] }
 interface MitBHolder { titleId: string; titleName: string; holderName: string; holderWrestlerId: string | null; holderTeamId: string | null }
 type MatchFine = FineDraft & { name: string }
@@ -114,10 +115,13 @@ export function ResultsEntry() {
     } else {
       payload.write_in_name = writeInName
     }
-    const { data, error } = await supabase.from('match_participants').insert(payload).select('id').single()
+    const match = matches.find(m => m.id === matchId)
+    const side = match && entry?.kind !== 'team' ? openSide(match.participants, match.match_type) : null
+    if (side) payload.side = side
+    const { data, error } = await insertParticipant(supabase, payload)
     setAddingEntry(false)
     if (error || !data) { setSubmitError(error?.message ?? 'Could not add the participant.'); return }
-    const newP: Participant = { mp_id: data.id, name: entry?.name ?? writeInName ?? 'Unknown', result: 'loser', wrestler_id: entry?.kind === 'wrestler' ? entry.id : null, team_id: entry?.kind === 'team' ? entry.id : null }
+    const newP: Participant = { mp_id: data.id, name: entry?.name ?? writeInName ?? 'Unknown', result: 'loser', wrestler_id: entry?.kind === 'wrestler' ? entry.id : null, team_id: entry?.kind === 'team' ? entry.id : null, side }
     setMatches(prev => prev.map(m => m.id === matchId ? { ...m, participants: [...m.participants, newP] } : m))
     setAddingTo(null); setAddSearch(''); setAddWriteIn('')
   }
@@ -136,7 +140,17 @@ export function ResultsEntry() {
   async function updateMatchType(matchId: string, newType: string) {
     const { error } = await supabase.from('matches').update({ match_type: newType }).eq('id', matchId)
     if (error) { setSubmitError(error.message); return }
-    setMatches(prev => prev.map(m => m.id === matchId ? { ...m, match_type: newType } : m))
+    // Sides depend on the type, so lay them out again in the order shown
+    const match = matches.find(m => m.id === matchId)
+    const wrestlers = match?.participants.filter(p => !p.team_id) ?? []
+    const numbers = sideNumbers(newType, wrestlers.length)
+    try {
+      for (const [i, p] of wrestlers.entries()) if (numbers[i]) await setSide(supabase, p.mp_id, numbers[i])
+    } catch (e: any) {
+      setSubmitError(e?.message ?? 'Could not update the sides.')
+    }
+    const sideOf = new Map(wrestlers.map((p, i) => [p.mp_id, numbers[i] ?? null]))
+    setMatches(prev => prev.map(m => m.id === matchId ? { ...m, match_type: newType, participants: m.participants.map(p => sideOf.has(p.mp_id) ? { ...p, side: sideOf.get(p.mp_id) } : p) } : m))
   }
 
   async function saveStreamUrl() {
@@ -168,8 +182,8 @@ export function ResultsEntry() {
 
   async function selectShow(show: ShowStub) {
     setSelectedShow(show); setStreamUrl(show.stream_url ?? ''); setStreamSaved(false); setLoadingMatches(true); setSubmitDone(false); setSubmitError(null); setSkipped(0); setFailedMatch(null)
-    const { data } = await supabase.from('matches').select('id, match_number, match_type, stipulation, scheme, is_title_match, is_draw, defeat_type, rating, notes, winner_image_url, match_participants(id, wrestler_id, team_id, write_in_name, result, wrestlers(name), teams(name))').eq('show_id', show.id).order('match_number')
-    const cards: MatchCard[] = (data ?? []).map((m: any) => ({ id: m.id, match_number: m.match_number, match_type: m.match_type, stipulation: m.stipulation, scheme: m.scheme, is_title_match: m.is_title_match, is_draw: m.is_draw, defeat_type: m.defeat_type, rating: m.rating, notes: m.notes, winner_image_url: m.winner_image_url ?? null, participants: (m.match_participants ?? []).map((mp: any) => ({ mp_id: mp.id, name: mp.write_in_name ?? mp.wrestlers?.name ?? mp.teams?.name ?? 'Unknown', result: mp.result, wrestler_id: mp.wrestler_id ?? null, team_id: mp.team_id ?? null })) }))
+    const { data } = await supabase.from('matches').select('id, match_number, match_type, stipulation, scheme, is_title_match, is_draw, defeat_type, rating, notes, winner_image_url, match_participants(*, wrestlers(name), teams(name))').eq('show_id', show.id).order('match_number')
+    const cards: MatchCard[] = (data ?? []).map((m: any) => ({ id: m.id, match_number: m.match_number, match_type: m.match_type, stipulation: m.stipulation, scheme: m.scheme, is_title_match: m.is_title_match, is_draw: m.is_draw, defeat_type: m.defeat_type, rating: m.rating, notes: m.notes, winner_image_url: m.winner_image_url ?? null, participants: bySide<any>(m.match_participants ?? []).map((mp: any) => ({ mp_id: mp.id, name: mp.write_in_name ?? mp.wrestlers?.name ?? mp.teams?.name ?? 'Unknown', result: mp.result, wrestler_id: mp.wrestler_id ?? null, team_id: mp.team_id ?? null, side: mp.side ?? null })) }))
     setMatches(cards)
     const initial: Record<string, MatchEntry> = {}
     for (const c of cards) {
@@ -282,11 +296,12 @@ export function ResultsEntry() {
       ]
       for (const p of participants) {
         const result = qmWinner === 0 ? 'draw' : p.side === qmWinner ? 'winner' : 'loser'
-        const { error } = await supabase.from('match_participants').insert({
+        const { error } = await insertParticipant(supabase, {
           match_id: match.id,
           wrestler_id: p.kind === 'wrestler' ? p.id : null,
           team_id:     p.kind === 'team'     ? p.id : null,
           result,
+          side: p.side,
         })
         if (error) throw error
       }

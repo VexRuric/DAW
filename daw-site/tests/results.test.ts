@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { computeResults, initialWinner, DRAW } from '../lib/results.ts'
+import { computeResults, initialWinner, bySide, openSide, DRAW } from '../lib/results.ts'
+import { insertParticipant } from '../lib/participants.ts'
 import { isBlank, saveMatchResult } from '../lib/save-results.ts'
 import { replaceMatches } from '../lib/replace-matches.ts'
 import { fakeDb } from './fake-db.ts'
@@ -82,4 +83,26 @@ test('a card with a recorded draw cannot be overwritten', async () => {
   const db = fakeDb({ matches: [{ ...card()[0], is_draw: true }] })
   await assert.rejects(replaceMatches(db.client, 's1', async () => {}), /already been entered/)
   assert.equal(db.writes('matches').length, 0)
+})
+
+test('stored sides hold even when the rows come back in another order', () => {
+  const on = (id: string, side: number) => ({ ...w(id), side })
+  const shuffled = [on('a', 1), on('c', 2), on('b', 1), on('d', 2)]
+  assert.deepEqual(computeResults(shuffled, 'Tag Team', 'a', []), { a: 'winner', c: 'loser', b: 'winner', d: 'loser' })
+  assert.deepEqual(bySide(shuffled).map(p => p.mp_id), ['a', 'b', 'c', 'd'])
+})
+
+test('a replacement joins the short side and a run-in joins none', () => {
+  const on = (id: string, side: number) => ({ ...w(id), side })
+  assert.equal(openSide([on('a', 1), on('c', 2), on('d', 2)], 'Tag Team'), 1)
+  assert.equal(openSide([on('a', 1), on('b', 2)], 'Singles'), null)
+  assert.deepEqual(computeResults([on('a', 1), on('b', 2), w('runin')], 'Singles', 'runin', []), { a: 'loser', b: 'loser', runin: 'winner' })
+})
+
+test('writes still work before the side column exists', async () => {
+  const sent: Record<string, unknown>[] = []
+  const db = { from: () => ({ insert: (row: Record<string, unknown>) => { sent.push(row); return { select: () => ({ single: async () => 'side' in row ? { data: null, error: { code: 'PGRST204' } } : { data: { id: 'x' }, error: null } }) } } }) }
+  const res = await insertParticipant(db as never, { match_id: 'm', side: 2 })
+  assert.equal(res.error, null)
+  assert.deepEqual(sent, [{ match_id: 'm', side: 2 }, { match_id: 'm' }])
 })
