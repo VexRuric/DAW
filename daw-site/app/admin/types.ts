@@ -1,0 +1,1 @@
+export interface DBStoryNote { id: string; note_type: string; title: string; body: string; wrestler_ids: string[]; team_ids: string[]; priority: string; resolved: boolean; created_by: string | null; created_at: string; author_name?: string | null }
