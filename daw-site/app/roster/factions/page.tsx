@@ -142,7 +142,8 @@ export default async function FactionsPage() {
                   <Link
                     key={team.id}
                     href={`/roster/factions/${toSlug(team.name)}`}
-                    style={{ textDecoration: 'none', display: 'block', position: 'relative', aspectRatio: '2/3', overflow: 'hidden', border: `1px solid ${cardBorder}`, background: 'var(--surface-2)' }}
+                    className="hover-glow"
+                    style={{ ...(isChamp && ({ '--glow': 'rgba(255,201,51,0.55)' } as React.CSSProperties)), textDecoration: 'none', display: 'block', position: 'relative', aspectRatio: '2/3', overflow: 'hidden', border: `1px solid ${cardBorder}`, background: 'var(--surface-2)' }}
                   >
                     {/* Champion stripe */}
                     {isChamp && (
@@ -253,6 +254,7 @@ export default async function FactionsPage() {
                   <Link
                     key={team.id}
                     href={`/roster/factions/${toSlug(team.name)}`}
+                    className="hover-glow"
                     style={{ textDecoration: 'none', display: 'block', position: 'relative', aspectRatio: '2/3', overflow: 'hidden', border: '1px solid var(--border)', background: 'var(--surface-2)', filter: 'grayscale(0.7) brightness(0.7)' }}
                   >
                     <div style={{ position: 'absolute', inset: 0 }}>

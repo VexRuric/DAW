@@ -61,7 +61,9 @@ export default function WrestlerCard({
   return (
     <Link
       href={`/roster/${slug}`}
+      className="hover-glow"
       style={{
+        ...(isChampion && ({ '--glow': 'rgba(255,201,51,0.55)' } as React.CSSProperties)),
         display: 'block',
         textDecoration: 'none',
         position: 'relative',

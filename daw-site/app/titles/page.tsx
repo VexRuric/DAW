@@ -93,7 +93,9 @@ export default async function TitlesPage() {
           return (
             <div
               key={title.id}
+              className="hover-glow-within"
               style={{
+                ...({ '--glow': 'rgba(255,201,51,0.55)' } as React.CSSProperties),
                 background: 'var(--surface)',
                 border: '1px solid rgba(255,201,51,0.35)',
                 position: 'relative',

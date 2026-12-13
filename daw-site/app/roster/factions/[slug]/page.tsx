@@ -252,8 +252,8 @@ export default async function FactionStatPage({ params }: PageProps) {
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                   {currentMembers.map((m: { id: string; name: string; render_url: string | null; role: string | null }) => (
-                    <Link key={m.id} href={`/roster/${toSlug(m.name)}`}
-                      style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0.75rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', transition: 'border-color 0.15s' }}
+                    <Link key={m.id} href={`/roster/${toSlug(m.name)}`} className="hover-glow"
+                      style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0.75rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', transition: 'border-color 0.15s, box-shadow 0.2s' }}
                       onMouseEnter={undefined}
                     >
                       {m.render_url ? (
@@ -279,7 +279,7 @@ export default async function FactionStatPage({ params }: PageProps) {
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                   {formerMembers.map((m: { id: string; name: string }) => (
-                    <Link key={m.id} href={`/roster/${toSlug(m.name)}`}
+                    <Link key={m.id} href={`/roster/${toSlug(m.name)}`} className="hover-glow"
                       style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em', textDecoration: 'none', padding: '0.3rem 0.65rem', border: '1px solid var(--border)', background: 'var(--surface)' }}
                     >
                       {m.name}

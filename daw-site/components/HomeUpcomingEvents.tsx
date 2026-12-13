@@ -35,7 +35,9 @@ export default function HomeUpcomingEvents({ events }: { events: EventItem[] }) 
         display: 'flex',
         gap: '1rem',
         overflowX: 'auto',
-        paddingBottom: '0.75rem',
+        padding: '1.5rem',
+        margin: '-1.5rem',
+        scrollPadding: '1.5rem',
         scrollSnapType: 'x mandatory',
         scrollbarColor: 'var(--purple) var(--surface)',
         scrollbarWidth: 'thin',
@@ -46,7 +48,9 @@ export default function HomeUpcomingEvents({ events }: { events: EventItem[] }) 
             <Link
               key={event.id}
               href={event.href}
+              className="hover-glow"
               style={{
+                ...(isPPV && ({ '--glow': 'rgba(255,201,51,0.55)' } as React.CSSProperties)),
                 flex: '0 0 280px',
                 background: 'var(--surface)',
                 border: isPPV ? '2px solid var(--gold)' : '1px solid var(--border)',
@@ -56,7 +60,7 @@ export default function HomeUpcomingEvents({ events }: { events: EventItem[] }) 
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
-                transition: 'border-color .2s, transform .2s',
+                transition: 'border-color .2s, transform .2s, box-shadow .2s',
               }}
             >
               <div style={{ aspectRatio: '4 / 5', background: 'var(--surface-2)', overflow: 'hidden', position: 'relative' }}>

@@ -93,7 +93,7 @@ function ShowRow({ show }: { show: ArchiveShow }) {
   )
 
   return (
-    <div style={{ border: isPPV ? '2px solid var(--gold)' : '1px solid var(--border)', overflow: 'hidden' }}>
+    <div className="hover-glow-within" style={{ ...(isPPV && ({ '--glow': 'rgba(255,201,51,0.55)' } as React.CSSProperties)), border: isPPV ? '2px solid var(--gold)' : '1px solid var(--border)', overflow: 'hidden' }}>
       {/* Show header row: expand button + optional Watch link */}
       <div style={{ display: 'flex', alignItems: 'stretch' }}>
         <button

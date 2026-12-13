@@ -366,6 +366,7 @@ export default async function WrestlerStatPage({ params }: PageProps) {
                     <Link
                       key={team.id}
                       href={`/roster/factions/${toSlug(team.name)}`}
+                      className="hover-glow"
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: '0.6rem',
                         padding: '0.5rem 0.85rem',

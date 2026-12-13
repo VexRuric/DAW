@@ -100,6 +100,7 @@ function AlumniCard({ wrestler, record }: { wrestler: Wrestler; record: Wrestler
   return (
     <Link
       href={`/roster/${toSlug(wrestler.name)}`}
+      className="hover-glow"
       style={{
         textDecoration: 'none',
         display: 'block',

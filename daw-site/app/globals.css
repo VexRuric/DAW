@@ -403,6 +403,14 @@ a, button, summary, select, label, [role='button'], input[type='checkbox'], inpu
 .nav-btn:hover, .nav-btn:focus-visible { filter: brightness(1.35); }
 .nav-link:active, .nav-link-mobile:active, .nav-btn:active, .nav-hamburger:active, .admin-nav-item:active { transform: scale(0.96); }
 
+/* Glow behind anything that opens more detail. Gold where the card sets --glow. */
+.hover-glow, .hover-glow-within { position: relative; transition: box-shadow 0.2s; }
+.hover-glow:hover, .hover-glow:focus-visible,
+.hover-glow-within:has(a:hover, button:hover, a:focus-visible, button:focus-visible) {
+  z-index: 3;
+  box-shadow: 0 0 0 1px var(--glow, rgba(168,77,255,0.6)), 0 0 24px 4px var(--glow, rgba(168,77,255,0.6));
+}
+
 /* Section padding helpers — fluid, no breakpoints needed */
 .home-section        { padding: clamp(1.75rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem); }
 .home-stream-section { padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }

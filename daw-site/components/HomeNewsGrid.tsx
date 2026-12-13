@@ -59,8 +59,8 @@ export default function HomeNewsGrid({ cards }: { cards: NewsCard[] }) {
 
           {featured ? (
             <>
-              <Link href={featured.href} style={{ textDecoration: 'none', display: 'block' }}>
-                <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--surface-2)', marginBottom: '1rem' }}>
+              <Link href={featured.href} className="hover-glow" style={{ textDecoration: 'none', display: 'block', marginBottom: '1rem' }}>
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--surface-2)' }}>
                   {featured.image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={featured.image_url} alt={featured.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />

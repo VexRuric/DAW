@@ -29,6 +29,7 @@ export default function HomeCommunityStrip() {
           href={twitchUrl}
           target="_blank"
           rel="noopener noreferrer"
+          className="hover-glow"
           style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s, box-shadow .2s' }}
         >
           <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.08em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Twitch</span>
@@ -45,6 +46,7 @@ export default function HomeCommunityStrip() {
           href={discordUrl || undefined}
           target={discordUrl ? '_blank' : undefined}
           rel={discordUrl ? 'noopener noreferrer' : undefined}
+          className="hover-glow"
           style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s, box-shadow .2s', opacity: discordUrl ? 1 : 0.5, cursor: discordUrl ? 'pointer' : 'default' }}
         >
           <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.08em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Discord</span>
@@ -61,6 +63,7 @@ export default function HomeCommunityStrip() {
           href={twitterUrl || undefined}
           target={twitterUrl ? '_blank' : undefined}
           rel={twitterUrl ? 'noopener noreferrer' : undefined}
+          className="hover-glow"
           style={{ padding: '2rem', background: 'var(--surface)', border: '1px solid var(--border)', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.5rem', transition: 'color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s, box-shadow .2s', opacity: twitterUrl ? 1 : 0.5, cursor: twitterUrl ? 'pointer' : 'default' }}
         >
           <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.7rem', letterSpacing: '0.08em', color: 'var(--purple-hot)', fontWeight: 700, textTransform: 'uppercase' }}>Twitter / X</span>

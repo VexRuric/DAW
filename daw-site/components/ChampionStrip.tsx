@@ -27,7 +27,7 @@ function ChampionCard({ champion, renderUrl, titleImageUrl }: ChampionCardProps)
   const wrestlerSlug = champion.holder_wrestler_id && !champion.holder_team_id && !champion.holder_wrestler_id_2 ? toSlug(champion.holder_name) : null
 
   return (
-    <div style={{ position: 'relative', aspectRatio: '3/4', overflow: 'hidden', background: 'rgb(8,6,2)', border: '1px solid rgba(255,201,51,0.4)' }}>
+    <div className="hover-glow-within" style={{ position: 'relative', aspectRatio: '3/4', overflow: 'hidden', background: 'rgb(8,6,2)', border: '1px solid rgba(255,201,51,0.4)', '--glow': 'rgba(255,201,51,0.55)' } as React.CSSProperties}>
 
       {/* Wrestler render — dim texture behind everything */}
       {renderUrl && (

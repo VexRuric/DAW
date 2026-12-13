@@ -191,7 +191,7 @@ export default async function TitleHistoryPage({ params }: PageProps) {
             {/* Portraits — one per holder (both partners for co-held tag titles) */}
             <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
               {currentHolders.flatMap(h => (h.kind === 'team' ? [h, ...(h.members ?? [])] : [h])).map(h => (
-                <Link key={h.id} href={holderHref(h)} style={{ textDecoration: 'none' }}>
+                <Link key={h.id} href={holderHref(h)} className="hover-glow" style={{ textDecoration: 'none', ...({ '--glow': 'rgba(255,201,51,0.55)' } as React.CSSProperties) }}>
                   <div
                     style={{
                       width: 120,
