@@ -136,7 +136,7 @@ function DropZone({ preview, onFile }: { preview: string | null; onFile: (f: Fil
         <>
           <span style={{ fontSize: '2rem' }}>🖼️</span>
           <span>Drop image here or <span style={{ color: 'var(--purple-hot)' }}>browse</span></span>
-          <span style={{ fontSize: '0.6875rem', opacity: 0.6 }}>PNG / JPG — Max 5MB</span>
+          <span style={{ fontSize: '0.6875rem', opacity: 0.6 }}>PNG / JPG — Max 4MB</span>
         </>
       )}
       <input ref={ref} type="file" accept="image/*" style={{ display: 'none' }}

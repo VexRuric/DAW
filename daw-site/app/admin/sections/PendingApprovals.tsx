@@ -217,20 +217,26 @@ export function PendingApprovals({ onCountChange }: { onCountChange: (n: number)
         if ('country' in snap) updates.country = snap.country
         if ('gimmick' in snap) updates.gimmick = snap.gimmick
         if (snap.bio != null) updates.bio = JSON.stringify(snap.bio)
-        const { error: updateErr } = await supabase.from(item.table).update(updates).eq('id', item.editOf)
-        if (!updateErr) {
+        // .select() so an update that matched no row (e.g. blocked by RLS) does not discard the request
+        const { data: saved, error: updateErr } = await supabase.from(item.table).update(updates).eq('id', item.editOf).select('id')
+        if (updateErr || !saved?.length) {
+          alert(`The edit was not saved: ${updateErr?.message ?? 'the original could not be updated'}`)
+        } else {
           await supabase.from(item.table).delete().eq('id', item.id)
           setItems((prev) => { const next = prev.filter((i) => i.id !== item.id); onCountChange(next.length); return next })
         }
-      } catch { /* */ }
+      } catch {
+        alert('The edit was not saved: the request could not be read')
+      }
       setActing(null)
       return
     }
 
     const updates: Record<string, unknown> = { status: 'hired' }
     if (item.table === 'wrestlers') { updates.brand = 'DAW'; updates.active = true }
-    const { error } = await supabase.from(item.table).update(updates).eq('id', item.id)
-    if (!error) setItems((prev) => { const next = prev.filter((i) => i.id !== item.id); onCountChange(next.length); return next })
+    const { data: saved, error } = await supabase.from(item.table).update(updates).eq('id', item.id).select('id')
+    if (error || !saved?.length) alert(`Not approved: ${error?.message ?? 'the submission could not be updated'}`)
+    else setItems((prev) => { const next = prev.filter((i) => i.id !== item.id); onCountChange(next.length); return next })
     setActing(null)
   }
 
