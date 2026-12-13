@@ -20,7 +20,7 @@ export function RosterImages() {
   const loadItems = useCallback(async () => {
     setLoading(true); setExpandedId(null)
     const table = tab === 'wrestlers' ? 'wrestlers' : 'teams'
-    const { data } = await supabase.from(table).select('id, name, render_url, status').order('name')
+    const { data } = await supabase.from(table).select('id, name, render_url, status').neq('status', 'draft').order('name')
     setItems(data ?? []); setLoading(false)
   }, [tab])
 

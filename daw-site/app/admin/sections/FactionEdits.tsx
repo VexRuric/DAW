@@ -31,8 +31,8 @@ export function FactionEdits() {
   useEffect(() => {
     async function load() {
       const [activeRes, dissolvedRes] = await Promise.all([
-        supabase.from('teams').select('id, name, brand, division, role, status, backstory').eq('active', true).order('name'),
-        supabase.from('teams').select('id, name, brand, division, role, status, backstory').eq('active', false).order('name'),
+        supabase.from('teams').select('id, name, brand, division, role, status, backstory').eq('active', true).not('status', 'in', '(draft,pending,rejected)').order('name'),
+        supabase.from('teams').select('id, name, brand, division, role, status, backstory').eq('active', false).not('status', 'in', '(draft,pending,rejected)').order('name'),
       ])
       setRows((activeRes.data ?? []).map((r: any) => ({ ...r, saved: false, role: r.role ?? null, backstory: r.backstory ?? null })))
       setDissolvedRows((dissolvedRes.data ?? []).map((r: any) => ({ ...r, saved: false, role: r.role ?? null, backstory: r.backstory ?? null })))

@@ -233,8 +233,8 @@ export function PendingApprovals({ onCountChange }: { onCountChange: (n: number)
     }
 
     const updates: Record<string, unknown> = { status: 'hired' }
+    updates.brand = 'DAW'; updates.active = true
     if (item.table === 'wrestlers') {
-      updates.brand = 'DAW'; updates.active = true
       // the public roster's Division filter reads this; the creator only asks for gender
       if (item.gender === 'Male') updates.division = 'Mens'
       if (item.gender === 'Female') updates.division = 'Womens'

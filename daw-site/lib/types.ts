@@ -5,7 +5,7 @@
 
 export type Json = string | number | boolean | null | { [key: string]: Json } | Json[]
 
-export type WrestlerStatus = 'pending' | 'hired' | 'retired' | 'released' | 'rejected'
+export type WrestlerStatus = 'draft' | 'pending' | 'hired' | 'retired' | 'released' | 'rejected'
 
 export interface Wrestler {
   id: string
@@ -30,7 +30,7 @@ export interface Wrestler {
   updated_at: string
 }
 
-export type TeamStatus = 'pending' | 'hired' | 'retired' | 'released' | 'rejected'
+export type TeamStatus = 'draft' | 'pending' | 'hired' | 'retired' | 'released' | 'rejected'
 
 export interface Team {
   id: string

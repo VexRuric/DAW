@@ -22,7 +22,7 @@ export function FinesSection() {
   useEffect(() => {
     load()
     supabase.from('wrestlers').select('id, name').eq('brand', 'DAW').order('name').then(r => setWrestlers(r.data ?? []))
-    supabase.from('teams').select('id, name').order('name').then(r => setTeams(r.data ?? []))
+    supabase.from('teams').select('id, name').neq('status', 'draft').order('name').then(r => setTeams(r.data ?? []))
   }, [])
 
   async function load() {

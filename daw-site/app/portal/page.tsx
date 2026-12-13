@@ -162,6 +162,7 @@ function Toast({ message, onDone }: { message: string; onDone: () => void }) {
 interface WrestlerEditData {
   id: string
   name: string
+  status: CreationStatus
   gender: string | null
   role: string | null
   country: string | null
@@ -179,6 +180,8 @@ interface WrestlerBuilderProps {
 export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }: WrestlerBuilderProps) {
   const parsedBio = editData?.bio ? (() => { try { return JSON.parse(editData.bio!) } catch { return {} } })() : {}
   const isEditing = !!editData
+  // drafts are saved directly; anything already sent to DAW changes only through an approved edit request
+  const isDraft = !editData || editData.status === 'draft'
 
   const [creationType, setCreationType] = useState<'original' | 'community'>(parsedBio?.creationType ?? 'original')
   const [communityKeyword, setCommunityKeyword] = useState<string>(parsedBio?.communityKeyword ?? '')
@@ -206,7 +209,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
   const [imgFile, setImgFile]   = useState<File | null>(null)
   const [imgPreview, setImgPreview] = useState<string | null>(null)
   const [sliders, setSliders]   = useState<number[]>(parsedBio?.personalitySliders ?? PERSONALITY_TRAITS.map(() => 50))
-  const [toast, setToast]       = useState(false)
+  const [toast, setToast]       = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -217,7 +220,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
     reader.readAsDataURL(file)
   }
 
-  async function handleSubmit() {
+  async function handleSubmit(apply: boolean) {
     if (!ringName.trim()) { setSubmitError('Ring name is required.'); return }
     if (creationType === 'community' && !communityKeyword.trim()) { setSubmitError('Creation keyword is required.'); return }
     setSubmitting(true)
@@ -228,7 +231,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
       ? { creationType: 'community', communityKeyword: communityKeyword.trim(), personalitySliders: sliders }
       : { creationType: 'original', style, weightClass: weight, height: heightLabel, primaryColor: primary, secondaryColor: secondary, hair, eyes, finisher, songUrl, personalitySliders: sliders }
 
-    if (isEditing && editData) {
+    if (editData && !isDraft) {
       // Upload image directly to original's path (image updates bypass text-field approval)
       if (imgFile) {
         const failed = await uploadPortalImage(imgFile, 'wrestlers', editData.id)
@@ -253,21 +256,24 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
       })
       setSubmitting(false)
       if (error) { setSubmitError('Edit submission failed — please try again.'); return }
-      setToast(true)
+      setToast('Edit submitted! Daware will review your changes shortly.')
       onSubmitted?.()
       return
     }
 
-    const { data: newRow, error } = await supabase.from('wrestlers').insert({
-      name:         ringName.trim(),
-      gender:       gender ?? null,
-      role:         alignment ?? null,
-      country:      homeState || null,
-      gimmick:      gimmick.trim() || null,
-      status:       'pending',
-      submitted_by: userId,
-      bio:          JSON.stringify(bioFields),
-    }).select('id').single()
+    const fields = {
+      name:    ringName.trim(),
+      gender:  gender ?? null,
+      role:    alignment ?? null,
+      country: homeState || null,
+      gimmick: gimmick.trim() || null,
+      status:  apply ? 'pending' : 'draft',
+      bio:     JSON.stringify(bioFields),
+    }
+    const write = editData
+      ? supabase.from('wrestlers').update(fields).eq('id', editData.id)
+      : supabase.from('wrestlers').insert({ ...fields, submitted_by: userId, active: false })
+    const { data: newRow, error } = await write.select('id').single()
 
     if (error || !newRow) {
       setSubmitting(false)
@@ -286,7 +292,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
     }
 
     setSubmitting(false)
-    setToast(true)
+    setToast(apply ? 'Application sent! Daware will review your character shortly.' : 'Character saved.')
     onSubmitted?.()
   }
 
@@ -458,17 +464,26 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
 
           <div className="modal-footer">
             <button className="btn btn-ghost" onClick={onClose} disabled={submitting}>Cancel</button>
-            <button className="btn btn-primary" onClick={handleSubmit} disabled={submitting}>
-              {submitting ? 'Submitting…' : isEditing ? 'Submit Edit for Approval' : 'Submit for Approval'}
-            </button>
+            {isDraft ? (
+              <>
+                <button className="btn btn-ghost" onClick={() => handleSubmit(false)} disabled={submitting || !!toast}>Save</button>
+                <button className="btn btn-primary" onClick={() => handleSubmit(true)} disabled={submitting || !!toast}>
+                  {submitting ? 'Saving…' : 'Apply for DAW'}
+                </button>
+              </>
+            ) : (
+              <button className="btn btn-primary" onClick={() => handleSubmit(false)} disabled={submitting || !!toast}>
+                {submitting ? 'Submitting…' : 'Submit Edit for Approval'}
+              </button>
+            )}
           </div>
         </div>
       </div>
 
       {toast && (
         <Toast
-          message={isEditing ? 'Edit submitted! Daware will review your changes shortly.' : 'Submitted! Daware will review your character shortly.'}
-          onDone={() => { setToast(false); onClose() }}
+          message={toast}
+          onDone={() => { setToast(null); onClose() }}
         />
       )}
     </>
@@ -480,6 +495,7 @@ export function WrestlerBuilderModal({ onClose, onSubmitted, userId, editData }:
 interface FactionEditData {
   id: string
   name: string
+  status: CreationStatus
   bio: string | null
 }
 
@@ -493,6 +509,8 @@ interface FactionBuilderProps {
 export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: FactionBuilderProps) {
   const parsedBio = editData?.bio ? (() => { try { return JSON.parse(editData.bio!) } catch { return {} } })() : {}
   const isEditing = !!editData
+  // drafts are saved directly; anything already sent to DAW changes only through an approved edit request
+  const isDraft = !editData || editData.status === 'draft'
 
   const existingMembers: string[] = parsedBio?.members ?? []
   const initMembers = existingMembers.length >= 2 ? existingMembers : [...existingMembers, ...Array(2 - existingMembers.length).fill('')]
@@ -505,7 +523,7 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
   const [members, setMembers] = useState<string[]>(initMembers)
   const [imgFile, setImgFile]   = useState<File | null>(null)
   const [imgPreview, setImgPreview] = useState<string | null>(null)
-  const [toast, setToast]     = useState(false)
+  const [toast, setToast]     = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -525,7 +543,7 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
     reader.readAsDataURL(file)
   }
 
-  async function handleSubmit() {
+  async function handleSubmit(apply: boolean) {
     if (!name.trim()) {
       setSubmitError('Faction name is required.')
       return
@@ -535,7 +553,7 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
 
     const bioFields = { color, motion, songUrl, members: members.filter(Boolean) }
 
-    if (isEditing && editData) {
+    if (editData && !isDraft) {
       if (imgFile) {
         const failed = await uploadPortalImage(imgFile, 'teams', editData.id)
         if (failed) alert(`Your details were sent, but the picture was not saved: ${failed}`)
@@ -549,17 +567,16 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
       })
       setSubmitting(false)
       if (error) { setSubmitError('Edit submission failed — please try again.'); return }
-      setToast(true)
+      setToast('Edit submitted! Daware will review your changes shortly.')
       onSubmitted?.()
       return
     }
 
-    const { data: newRow, error } = await supabase.from('teams').insert({
-      name:         name.trim(),
-      status:       'pending',
-      submitted_by: userId,
-      bio:          JSON.stringify(bioFields),
-    }).select('id').single()
+    const fields = { name: name.trim(), status: apply ? 'pending' : 'draft', bio: JSON.stringify(bioFields) }
+    const write = editData
+      ? supabase.from('teams').update(fields).eq('id', editData.id)
+      : supabase.from('teams').insert({ ...fields, submitted_by: userId, active: false })
+    const { data: newRow, error } = await write.select('id').single()
 
     setSubmitting(false)
 
@@ -573,7 +590,7 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
       if (failed) alert(`Your details were sent, but the picture was not saved: ${failed}`)
     }
 
-    setToast(true)
+    setToast(apply ? 'Application sent! Daware will review your faction shortly.' : 'Faction saved.')
     onSubmitted?.()
   }
 
@@ -665,17 +682,26 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
 
           <div className="modal-footer">
             <button className="btn btn-ghost" onClick={onClose} disabled={submitting}>Cancel</button>
-            <button className="btn btn-primary" onClick={handleSubmit} disabled={submitting}>
-              {submitting ? 'Submitting…' : isEditing ? 'Submit Edit for Approval' : 'Submit for Approval'}
-            </button>
+            {isDraft ? (
+              <>
+                <button className="btn btn-ghost" onClick={() => handleSubmit(false)} disabled={submitting || !!toast}>Save</button>
+                <button className="btn btn-primary" onClick={() => handleSubmit(true)} disabled={submitting || !!toast}>
+                  {submitting ? 'Saving…' : 'Apply for DAW'}
+                </button>
+              </>
+            ) : (
+              <button className="btn btn-primary" onClick={() => handleSubmit(false)} disabled={submitting || !!toast}>
+                {submitting ? 'Submitting…' : 'Submit Edit for Approval'}
+              </button>
+            )}
           </div>
         </div>
       </div>
 
       {toast && (
         <Toast
-          message={isEditing ? 'Edit submitted! Daware will review your changes shortly.' : 'Faction submitted! Daware will review it shortly.'}
-          onDone={() => { setToast(false); onClose() }}
+          message={toast}
+          onDone={() => { setToast(null); onClose() }}
         />
       )}
     </>
@@ -684,7 +710,7 @@ export function FactionBuilderModal({ onClose, onSubmitted, userId, editData }: 
 
 /* ── Creation Card ────────────────────────────────── */
 
-type CreationStatus = 'hired' | 'pending' | 'rejected'
+type CreationStatus = 'draft' | 'pending' | 'hired' | 'rejected'
 
 interface Creation {
   id: string
@@ -702,16 +728,18 @@ interface Creation {
 }
 
 const STATUS_CONFIG: Record<CreationStatus, { label: string; color: string; bg: string; icon: string }> = {
-  hired:    { label: 'Hired!',   color: '#00c864', bg: 'rgba(0,200,100,0.12)',   icon: '✓' },
-  pending:  { label: 'Pending',  color: '#f59e0b', bg: 'rgba(245,158,11,0.12)',  icon: '⏳' },
+  draft:    { label: 'Saved',     color: 'var(--text-dim)', bg: 'rgba(255,255,255,0.06)', icon: '✎' },
+  pending:  { label: 'Applied',   color: '#f59e0b', bg: 'rgba(245,158,11,0.12)',  icon: '⏳' },
+  hired:    { label: 'Superstar', color: '#00c864', bg: 'rgba(0,200,100,0.12)',   icon: '★' },
   rejected: { label: 'Rejected', color: 'var(--accent-red)', bg: 'rgba(255,51,85,0.12)', icon: '✕' },
 }
 
 /* ── Portal Page ──────────────────────────────────── */
 
 // Module-level + memo so typing elsewhere on the page doesn't re-render every card (and its full-size image)
-const CreationCard = memo(function CreationCard({ c, deleting, onEdit, onDelete }: {
+const CreationCard = memo(function CreationCard({ c, deleting, onEdit, onDelete, onApply }: {
   c: Creation; deleting: boolean; onEdit: (c: Creation) => void; onDelete: (id: string, type: 'wrestler' | 'faction') => void
+  onApply: (id: string, type: 'wrestler' | 'faction') => void
 }) {
   const cfg = STATUS_CONFIG[c.status]
   return (
@@ -777,6 +805,12 @@ const CreationCard = memo(function CreationCard({ c, deleting, onEdit, onDelete 
                     ) : c.editPending ? (
                       <div style={{ marginTop: '0.4rem', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.1em' }}>
                         ✎ EDIT PENDING
+                      </div>
+                    ) : c.status === 'draft' ? (
+                      <div style={{ marginTop: '0.4rem', display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                        <button className="btn btn-primary" style={{ fontSize: '0.6875rem', padding: '0.2rem 0.5rem' }} onClick={() => onApply(c.id, c.type)}>Apply for DAW</button>
+                        <button className="btn btn-ghost" style={{ fontSize: '0.6875rem', padding: '0.2rem 0.5rem' }} onClick={() => onEdit(c)}>Edit</button>
+                        <button className="btn btn-ghost" style={{ fontSize: '0.6875rem', padding: '0.2rem 0.5rem' }} onClick={() => onDelete(c.id, c.type)} disabled={deleting} aria-label={`Delete ${c.name}`}>{deleting ? '…' : '✕'}</button>
                       </div>
                     ) : c.status === 'rejected' ? (
                       <button
@@ -845,12 +879,12 @@ export default function PortalPage() {
         .from('wrestlers')
         .select('id, name, status, bio, render_url, gender, role, country, gimmick')
         .eq('submitted_by', user.id)
-        .in('status', ['pending', 'hired', 'rejected']),
+        .in('status', ['draft', 'pending', 'hired', 'rejected']),
       supabase
         .from('teams')
         .select('id, name, status, bio, render_url')
         .eq('submitted_by', user.id)
-        .in('status', ['pending', 'hired', 'rejected']),
+        .in('status', ['draft', 'pending', 'hired', 'rejected']),
       supabase.from('profiles').select('twitch_handle').eq('id', user.id).single(),
     ])
 
@@ -906,6 +940,13 @@ export default function PortalPage() {
   }, [user])
 
   useEffect(() => { fetchCreations() }, [fetchCreations])
+
+  const applyForDaw = useCallback(async (id: string, type: 'wrestler' | 'faction') => {
+    const { data, error } = await supabase.from(type === 'wrestler' ? 'wrestlers' : 'teams')
+      .update({ status: 'pending' }).eq('id', id).eq('status', 'draft').select('id')
+    if (error || !data?.length) { alert(`Application not sent: ${error?.message ?? 'refresh the page and try again'}`); return }
+    fetchCreations()
+  }, [fetchCreations])
 
   useEffect(() => {
     supabase.from('site_settings').select('value').eq('key', 'role_permissions').single().then(({ data }) => {
@@ -1062,7 +1103,7 @@ export default function PortalPage() {
             </div>
           ) : (
             creations.map((c) => (
-              <CreationCard key={c.id} c={c} deleting={deletingId === c.id} onEdit={onEditCreation} onDelete={onDeleteCreation} />
+              <CreationCard key={c.id} c={c} deleting={deletingId === c.id} onEdit={onEditCreation} onDelete={onDeleteCreation} onApply={applyForDaw} />
             ))
           )}
 
@@ -1072,7 +1113,7 @@ export default function PortalPage() {
             const effectiveMax = isStaff ? Infinity : subscriptionTier === 'subscriber' ? subMaxWrestlers : fanMaxWrestlers
             const activeWrestlers = creations.filter((c) => c.type === 'wrestler' && c.status !== 'rejected' && !c.twitchLinked).length
             return activeWrestlers < effectiveMax ? (
-              <NewCard icon="⚡" label="New Wrestler" sub="Submit a character" onClick={() => setOpenNewWrestler(true)} />
+              <NewCard icon="⚡" label="New Wrestler" sub="Create a character" onClick={() => setOpenNewWrestler(true)} />
             ) : (
               <NewCard icon="⚡" label="New Wrestler" sub={`Slot full (${activeWrestlers}/${effectiveMax})`} onClick={() => {}} disabled />
             )
@@ -1111,8 +1152,9 @@ export default function PortalPage() {
                 {cfg.icon} {cfg.label.toUpperCase()}
               </span>
               <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>
-                {key === 'hired'    && '— Character approved and active on the roster'}
-                {key === 'pending'  && '— Awaiting Daware review (usually within 48h)'}
+                {key === 'draft'    && '— Yours only, not sent to DAW yet'}
+                {key === 'pending'  && '— Applied for DAW, awaiting Daware review (usually within 48h)'}
+                {key === 'hired'    && '— Approved for Superstar Status and on the roster'}
                 {key === 'rejected' && "— Didn't meet guidelines, see notes"}
               </span>
             </div>
@@ -1302,6 +1344,7 @@ export default function PortalPage() {
           editData={editingWrestler ? {
             id: editingWrestler.id,
             name: editingWrestler.name,
+            status: editingWrestler.status,
             gender: editingWrestler.gender ?? null,
             role: editingWrestler.role ?? null,
             country: editingWrestler.country ?? null,
@@ -1318,6 +1361,7 @@ export default function PortalPage() {
           editData={editingFaction ? {
             id: editingFaction.id,
             name: editingFaction.name,
+            status: editingFaction.status,
             bio: editingFaction.bio ?? null,
           } : undefined}
         />

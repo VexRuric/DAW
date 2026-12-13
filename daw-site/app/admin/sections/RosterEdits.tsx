@@ -43,8 +43,8 @@ export function RosterEdits() {
   useEffect(() => {
     async function load() {
       const [activeRes, retiredRes] = await Promise.all([
-        supabase.from('wrestlers').select('id, name, brand, gender, division, role, injured, status, backstory, bio').eq('active', true).order('name'),
-        supabase.from('wrestlers').select('id, name, brand, gender, division, role, injured, status, backstory, bio').eq('active', false).order('name'),
+        supabase.from('wrestlers').select('id, name, brand, gender, division, role, injured, status, backstory, bio').eq('active', true).not('status', 'in', '(draft,pending,rejected)').order('name'),
+        supabase.from('wrestlers').select('id, name, brand, gender, division, role, injured, status, backstory, bio').eq('active', false).not('status', 'in', '(draft,pending,rejected)').order('name'),
       ])
       setRows((activeRes.data ?? []).map((r: any) => ({ ...r, injured: !!r.injured, saved: false, backstory: r.backstory ?? null, bio: r.bio ?? null })))
       setRetiredRows((retiredRes.data ?? []).map((r: any) => ({ ...r, injured: !!r.injured, saved: false, backstory: r.backstory ?? null, bio: r.bio ?? null })))

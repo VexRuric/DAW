@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   if (!serviceKey) return Response.json({ error: 'Service key not configured' }, { status: 500 })
   const admin = createAdminClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, serviceKey)
 
-  // Verify ownership and that the creation is rejected before deleting
+  // Verify ownership and that the creation never made the roster before deleting
   const { data: row, error: fetchErr } = await admin
     .from(table)
     .select('submitted_by, status')
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
   if (fetchErr || !row) return Response.json({ error: 'Not found' }, { status: 404 })
   if (row.submitted_by !== user.id) return Response.json({ error: 'Forbidden' }, { status: 403 })
-  if (row.status !== 'rejected') return Response.json({ error: 'Only rejected creations can be deleted' }, { status: 400 })
+  if (row.status !== 'rejected' && row.status !== 'draft') return Response.json({ error: 'Only saved or rejected creations can be deleted' }, { status: 400 })
 
   const { error: deleteErr } = await admin.from(table).delete().eq('id', id)
   if (deleteErr) return Response.json({ error: deleteErr.message }, { status: 500 })
