@@ -10,6 +10,14 @@ interface ChampRow { title_id: string; title_name: string; holder_name: string; 
 
 /* ── Champions Management ───────────────────────────── */
 
+// An update blocked by the database's access rules returns no error, only no rows, so both are checked.
+async function saved(change: PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>, action: string) {
+  const { data, error } = await change
+  if (!error && data?.length) return true
+  alert(`${action} did not save: ${error?.message ?? 'the database changed nothing. Your account may not have permission.'}`)
+  return false
+}
+
 export function ChampionsSection() {
   const [titles, setTitles]       = useState<TitleRow[]>([])
   const [champs, setChamps]       = useState<ChampRow[]>([])
@@ -115,27 +123,29 @@ export function ChampionsSection() {
     // Insert first, then close the previous reign — a failed insert leaves the old champion in place
     const { error } = await supabase.from('title_reigns').insert(insertPayload)
     if (error) {
-      setSaveError(error.code === '23514'
+      const message = error.code === '23514'
         ? 'Database does not yet allow a team + members reign — run sql/migration_team_title_members.sql, or save without selecting members.'
-        : error.message)
+        : error.message
+      setSaveError(message); alert(`Champion not set: ${message}`)
       setSaving(false); return
     }
     const oldIds = (current ?? []).map((r: { id: string }) => r.id)
-    if (oldIds.length > 0) await supabase.from('title_reigns').update({ lost_date: wonDate }).in('id', oldIds)
+    if (oldIds.length > 0) await saved(supabase.from('title_reigns').update({ lost_date: wonDate }).in('id', oldIds).select('id'), 'Ending the previous reign')
     await loadAll()
     setEditId(null); setHolderId2(''); setSelectedMemberIds([]); setSaving(false)
   }
 
   async function vacate(titleId: string) {
-    await supabase.from('title_reigns').update({ lost_date: localToday() }).eq('title_id', titleId).is('lost_date', null)
+    await saved(supabase.from('title_reigns').update({ lost_date: localToday() }).eq('title_id', titleId).is('lost_date', null).select('id'), 'Vacating the title')
     await loadAll()
   }
 
   async function retire(titleId: string, titleName: string) {
     if (!confirm(`Retire "${titleName}"? This will close the current reign and mark the title inactive. It will no longer appear on the site but its history is preserved.`)) return
     const today = localToday()
-    await supabase.from('title_reigns').update({ lost_date: today }).eq('title_id', titleId).is('lost_date', null)
-    await supabase.from('titles').update({ active: false }).eq('id', titleId)
+    // a vacant title has no reign to close
+    if (getChamp(titleId) && !await saved(supabase.from('title_reigns').update({ lost_date: today }).eq('title_id', titleId).is('lost_date', null).select('id'), 'Retiring the title')) return
+    await saved(supabase.from('titles').update({ active: false }).eq('id', titleId).select('id'), 'Retiring the title')
     await loadAll()
   }
 
@@ -147,7 +157,7 @@ export function ChampionsSection() {
     const trimmed = renameValue.trim()
     if (!trimmed) return
     setRenameSaving(true)
-    await supabase.from('titles').update({ name: trimmed }).eq('id', titleId)
+    await saved(supabase.from('titles').update({ name: trimmed }).eq('id', titleId).select('id'), 'Renaming the title')
     setRenamingId(null)
     setRenameSaving(false)
     await loadAll()
