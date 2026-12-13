@@ -233,7 +233,12 @@ export function PendingApprovals({ onCountChange }: { onCountChange: (n: number)
     }
 
     const updates: Record<string, unknown> = { status: 'hired' }
-    if (item.table === 'wrestlers') { updates.brand = 'DAW'; updates.active = true }
+    if (item.table === 'wrestlers') {
+      updates.brand = 'DAW'; updates.active = true
+      // the public roster's Division filter reads this; the creator only asks for gender
+      if (item.gender === 'Male') updates.division = 'Mens'
+      if (item.gender === 'Female') updates.division = 'Womens'
+    }
     const { data: saved, error } = await supabase.from(item.table).update(updates).eq('id', item.id).select('id')
     if (error || !saved?.length) alert(`Not approved: ${error?.message ?? 'the submission could not be updated'}`)
     else setItems((prev) => { const next = prev.filter((i) => i.id !== item.id); onCountChange(next.length); return next })
