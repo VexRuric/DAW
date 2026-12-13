@@ -3,22 +3,26 @@ import { supabase } from '@/lib/supabase'
 // Move (or retain) a championship based on a title match's recorded winner.
 // Idempotent per match: re-saving first undoes this match's previous effect, then re-applies.
 export async function syncTitleReign(matchId: string, showDate: string) {
-  const { data: m } = await supabase
+  const { data: m, error: matchErr } = await supabase
     .from('matches')
     .select('id, is_title_match, title_id, match_participants(wrestler_id, team_id, result)')
     .eq('id', matchId).single()
+  if (matchErr) throw matchErr
   if (!m?.is_title_match || !m.title_id) return
   const titleId = m.title_id as string
 
   // Don't rewrite history if the title has already changed hands after this show
-  const { data: later } = await supabase.from('title_reigns').select('id')
+  const { data: later, error: laterErr } = await supabase.from('title_reigns').select('id')
     .eq('title_id', titleId).gt('won_date', showDate)
     .or(`won_at_match_id.is.null,won_at_match_id.neq.${matchId}`).limit(1)
+  if (laterErr) throw laterErr
   if (later && later.length > 0) return
 
   // Undo anything this match did previously
-  await supabase.from('title_reigns').delete().eq('won_at_match_id', matchId)
-  await supabase.from('title_reigns').update({ lost_date: null, lost_at_match_id: null }).eq('lost_at_match_id', matchId)
+  const { error: deleteErr } = await supabase.from('title_reigns').delete().eq('won_at_match_id', matchId)
+  if (deleteErr) throw deleteErr
+  const { error: reopenErr } = await supabase.from('title_reigns').update({ lost_date: null, lost_at_match_id: null }).eq('lost_at_match_id', matchId)
+  if (reopenErr) throw reopenErr
 
   const winners = ((m.match_participants ?? []) as { wrestler_id: string | null; team_id: string | null; result: string }[])
     .filter(p => p.result === 'winner')
@@ -26,9 +30,10 @@ export async function syncTitleReign(matchId: string, showDate: string) {
   const wrestlerIds = winners.map(p => p.wrestler_id).filter((id): id is string => !!id)
   if (!teamId && wrestlerIds.length === 0) return // draw, no result, or write-in winner
 
-  const { data: current } = await supabase.from('title_reigns')
+  const { data: current, error: currentErr } = await supabase.from('title_reigns')
     .select('id, holder_wrestler_id, holder_wrestler_id_2, holder_team_id')
     .eq('title_id', titleId).is('lost_date', null).limit(1)
+  if (currentErr) throw currentErr
   const cur = current?.[0]
   // Retained (#ANDSTILL): the existing reign is left untouched so its won date and
   // days held keep counting from when the title was first won.

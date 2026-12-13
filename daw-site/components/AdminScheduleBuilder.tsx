@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
+import { replaceMatches } from '@/lib/replace-matches'
 import { MATCH_TYPES, STIP_COLORS, getParticipantsPerSide } from '@/lib/match-format'
 
 /* ── Types ──────────────────────────────────────────── */
@@ -387,20 +388,12 @@ function BookerModal({
   }
 
   async function doSaveMatchcard(): Promise<number> {
-    const { data: existing } = await supabase.from('matches').select('id').eq('show_id', show.id)
+    let savedCount = 0
+    await replaceMatches(supabase, show.id, async () => { savedCount = await writeMatchcard() })
+    return savedCount
+  }
 
-    // Block resave if any results have already been recorded
-    if (existing?.length) {
-      const ids = existing.map((m: any) => m.id)
-      const { data: hasResults } = await supabase
-        .from('match_participants').select('id').in('match_id', ids).eq('result', 'winner').limit(1)
-      if (hasResults && hasResults.length > 0) {
-        throw new Error('Results have already been entered for this show. Use Results Entry to manage this matchcard.')
-      }
-      await supabase.from('match_participants').delete().in('match_id', ids)
-      await supabase.from('matches').delete().in('id', ids)
-    }
-
+  async function writeMatchcard(): Promise<number> {
     let savedCount = 0
     for (const slot of slots) {
       const count  = participantCount(slot.matchType, slot.matchSize)

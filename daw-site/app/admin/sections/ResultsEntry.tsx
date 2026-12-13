@@ -3,7 +3,9 @@
 import { localToday } from '@/lib/today'
 import { useState, useEffect, Fragment } from 'react'
 import { supabase } from '@/lib/supabase'
-import { MATCH_TYPES, getParticipantsPerSide } from '@/lib/match-format'
+import { MATCH_TYPES } from '@/lib/match-format'
+import { computeResults, initialWinner, DRAW } from '@/lib/results'
+import { saveMatchResult, isBlank, type MatchEntry, type FineDraft } from '@/lib/save-results'
 import { syncTitleReign } from '../sync-title-reign'
 
 const DEFEAT_TYPES = ['', 'Pin', 'Submission', 'DQ', 'Count Out', 'No Contest', 'TKO']
@@ -11,10 +13,9 @@ const RATINGS      = ['', '0.5','1.0','1.5','2.0','2.5','3.0','3.5','4.0','4.5',
 interface BookerTitle { id: string; name: string }
 interface ShowStub { id: string; name: string; show_date: string; status: string; stream_url: string | null }
 interface Participant { mp_id: string; name: string; result: string | null; wrestler_id: string | null; team_id: string | null }
-interface MatchCard { id: string; match_number: number; match_type: string; stipulation: string | null; is_title_match: boolean; is_draw: boolean; defeat_type: string | null; rating: number | null; notes: string | null; winner_image_url: string | null; participants: Participant[] }
-interface MatchResultForm { winner_mp_id: string; defeat_type: string; rating: string; notes: string; add_to_story_board: boolean; cash_in_title_id: string }
+interface MatchCard { id: string; match_number: number; match_type: string; stipulation: string | null; scheme: string | null; is_title_match: boolean; is_draw: boolean; defeat_type: string | null; rating: number | null; notes: string | null; winner_image_url: string | null; participants: Participant[] }
 interface MitBHolder { titleId: string; titleName: string; holderName: string; holderWrestlerId: string | null; holderTeamId: string | null }
-interface MatchFine { id?: string; wrestler_id: string | null; team_id: string | null; name: string; amount: string; reason: string }
+type MatchFine = FineDraft & { name: string }
 
 /* ── Results Entry ───────────────────────────────────── */
 
@@ -28,7 +29,7 @@ export function ResultsEntry() {
   const [selectedShow, setSelectedShow] = useState<ShowStub | null>(null)
   const [matches, setMatches]           = useState<MatchCard[]>([])
   const [loadingMatches, setLoadingMatches] = useState(false)
-  const [forms, setForms]               = useState<Record<string, MatchResultForm>>({})
+  const [forms, setForms]               = useState<Record<string, MatchEntry>>({})
   const [submitting, setSubmitting]     = useState(false)
   const [submitDone, setSubmitDone]     = useState(false)
   const [submitError, setSubmitError]   = useState<string | null>(null)
@@ -37,6 +38,8 @@ export function ResultsEntry() {
   const [addingFine, setAddingFine]     = useState<string | null>(null)
   const [newFine, setNewFine]           = useState({ participant_key: '', amount: '', reason: '' })
   const [savedMatch, setSavedMatch]     = useState<string | null>(null)
+  const [failedMatch, setFailedMatch]   = useState<{ id: string; message: string } | null>(null)
+  const [skipped, setSkipped]           = useState(0)
   const [streamUrl, setStreamUrl]       = useState('')
   const [savingStream, setSavingStream] = useState(false)
   const [streamSaved, setStreamSaved]   = useState(false)
@@ -113,14 +116,15 @@ export function ResultsEntry() {
     }
     const { data, error } = await supabase.from('match_participants').insert(payload).select('id').single()
     setAddingEntry(false)
-    if (error || !data) return
+    if (error || !data) { setSubmitError(error?.message ?? 'Could not add the participant.'); return }
     const newP: Participant = { mp_id: data.id, name: entry?.name ?? writeInName ?? 'Unknown', result: 'loser', wrestler_id: entry?.kind === 'wrestler' ? entry.id : null, team_id: entry?.kind === 'team' ? entry.id : null }
     setMatches(prev => prev.map(m => m.id === matchId ? { ...m, participants: [...m.participants, newP] } : m))
     setAddingTo(null); setAddSearch(''); setAddWriteIn('')
   }
 
   async function removeParticipant(matchId: string, mpId: string) {
-    await supabase.from('match_participants').delete().eq('id', mpId)
+    const { error } = await supabase.from('match_participants').delete().eq('id', mpId)
+    if (error) { setSubmitError(error.message); return }
     setMatches(prev => prev.map(m => m.id === matchId ? { ...m, participants: m.participants.filter(p => p.mp_id !== mpId) } : m))
     setForms(prev => {
       const form = prev[matchId]
@@ -130,15 +134,18 @@ export function ResultsEntry() {
   }
 
   async function updateMatchType(matchId: string, newType: string) {
-    await supabase.from('matches').update({ match_type: newType }).eq('id', matchId)
+    const { error } = await supabase.from('matches').update({ match_type: newType }).eq('id', matchId)
+    if (error) { setSubmitError(error.message); return }
     setMatches(prev => prev.map(m => m.id === matchId ? { ...m, match_type: newType } : m))
   }
 
   async function saveStreamUrl() {
     if (!selectedShow) return
     setSavingStream(true)
-    await supabase.from('shows').update({ stream_url: streamUrl.trim() || null }).eq('id', selectedShow.id)
-    setStreamSaved(true); setSavingStream(false)
+    const { error } = await supabase.from('shows').update({ stream_url: streamUrl.trim() || null }).eq('id', selectedShow.id)
+    setSavingStream(false)
+    if (error) { setSubmitError(error.message); return }
+    setStreamSaved(true)
     setTimeout(() => setStreamSaved(false), 3000)
   }
 
@@ -160,14 +167,13 @@ export function ResultsEntry() {
   }
 
   async function selectShow(show: ShowStub) {
-    setSelectedShow(show); setStreamUrl(show.stream_url ?? ''); setStreamSaved(false); setLoadingMatches(true); setSubmitDone(false); setSubmitError(null)
-    const { data } = await supabase.from('matches').select('id, match_number, match_type, stipulation, is_title_match, is_draw, defeat_type, rating, notes, winner_image_url, match_participants(id, wrestler_id, team_id, write_in_name, result, wrestlers(name), teams(name))').eq('show_id', show.id).order('match_number')
-    const cards: MatchCard[] = (data ?? []).map((m: any) => ({ id: m.id, match_number: m.match_number, match_type: m.match_type, stipulation: m.stipulation, is_title_match: m.is_title_match, is_draw: m.is_draw, defeat_type: m.defeat_type, rating: m.rating, notes: m.notes, winner_image_url: m.winner_image_url ?? null, participants: (m.match_participants ?? []).map((mp: any) => ({ mp_id: mp.id, name: mp.write_in_name ?? mp.wrestlers?.name ?? mp.teams?.name ?? 'Unknown', result: mp.result, wrestler_id: mp.wrestler_id ?? null, team_id: mp.team_id ?? null })) }))
+    setSelectedShow(show); setStreamUrl(show.stream_url ?? ''); setStreamSaved(false); setLoadingMatches(true); setSubmitDone(false); setSubmitError(null); setSkipped(0); setFailedMatch(null)
+    const { data } = await supabase.from('matches').select('id, match_number, match_type, stipulation, scheme, is_title_match, is_draw, defeat_type, rating, notes, winner_image_url, match_participants(id, wrestler_id, team_id, write_in_name, result, wrestlers(name), teams(name))').eq('show_id', show.id).order('match_number')
+    const cards: MatchCard[] = (data ?? []).map((m: any) => ({ id: m.id, match_number: m.match_number, match_type: m.match_type, stipulation: m.stipulation, scheme: m.scheme, is_title_match: m.is_title_match, is_draw: m.is_draw, defeat_type: m.defeat_type, rating: m.rating, notes: m.notes, winner_image_url: m.winner_image_url ?? null, participants: (m.match_participants ?? []).map((mp: any) => ({ mp_id: mp.id, name: mp.write_in_name ?? mp.wrestlers?.name ?? mp.teams?.name ?? 'Unknown', result: mp.result, wrestler_id: mp.wrestler_id ?? null, team_id: mp.team_id ?? null })) }))
     setMatches(cards)
-    const initial: Record<string, MatchResultForm> = {}
+    const initial: Record<string, MatchEntry> = {}
     for (const c of cards) {
-      const existingWinner = c.participants.find((p) => p.result === 'winner' && !p.team_id) ?? c.participants.find((p) => p.result === 'winner')
-      initial[c.id] = { winner_mp_id: existingWinner?.mp_id ?? '', defeat_type: c.defeat_type ?? '', rating: c.rating != null ? String(c.rating) : '', notes: c.notes ?? '', add_to_story_board: false, cash_in_title_id: '' }
+      initial[c.id] = { winner_mp_id: initialWinner(c.participants, c.is_draw), defeat_type: c.defeat_type ?? '', rating: c.rating != null ? String(c.rating) : '', notes: c.notes ?? '', add_to_story_board: false, cash_in_title_id: '' }
     }
     setForms(initial)
     const imageMap: Record<string, string | null> = {}
@@ -189,9 +195,9 @@ export function ResultsEntry() {
     setLoadingMatches(false)
   }
 
-  function updateForm(matchId: string, patch: Partial<MatchResultForm>) {
+  function updateForm(matchId: string, patch: Partial<MatchEntry>) {
     setForms((prev) => ({ ...prev, [matchId]: { ...prev[matchId], ...patch } }))
-    setSavedMatch(null)
+    setSavedMatch(null); setSubmitDone(false)
   }
 
   async function uploadMatchImage(matchId: string, e: React.ChangeEvent<HTMLInputElement>) {
@@ -212,74 +218,30 @@ export function ResultsEntry() {
     setUploadingMatchImage(null)
   }
 
+  async function persistMatch(match: MatchCard, form: MatchEntry) {
+    await saveMatchResult({
+      db: supabase, show: selectedShow!, match, form,
+      fines: matchFines[match.id] ?? [],
+      memberships: teamMemberships,
+      syncTitle: syncTitleReign,
+      onFineSaved: (index, id) => setMatchFines(prev => ({ ...prev, [match.id]: prev[match.id].map((f, i) => i === index ? { ...f, id } : f) })),
+    })
+    if (form.cash_in_title_id) setMitbTitles(prev => prev.filter(t => t.titleId !== form.cash_in_title_id))
+    // One-off actions are done, so a second save doesn't repeat them
+    setForms(prev => ({ ...prev, [match.id]: { ...prev[match.id], add_to_story_board: false, cash_in_title_id: '' } }))
+  }
+
   async function saveMatch(matchId: string) {
     const match = matches.find((m) => m.id === matchId)
     const form  = forms[matchId]
     if (!match || !form) return
-    setSavingMatch(matchId); setSavedMatch(null)
+    setSavingMatch(matchId); setSavedMatch(null); setFailedMatch(null)
     try {
-      const wrestlerParts = match.participants.filter(p => !p.team_id)
-      const factionParts  = match.participants.filter(p => !!p.team_id)
-      const winnerFaction = factionParts.find(fp => fp.mp_id === form.winner_mp_id)
-      if (winnerFaction) {
-        // Faction selected directly as winner
-        const memberIds = new Set(teamMemberships.filter(m => m.teamId === winnerFaction.team_id).map(m => m.wrestlerId))
-        for (const p of wrestlerParts) {
-          const newResult = (p.wrestler_id && memberIds.has(p.wrestler_id)) ? 'winner' : 'loser'
-          await supabase.from('match_participants').update({ result: newResult }).eq('id', p.mp_id)
-        }
-        for (const fp of factionParts) {
-          const newResult = fp.mp_id === form.winner_mp_id ? 'winner' : 'loser'
-          await supabase.from('match_participants').update({ result: newResult }).eq('id', fp.mp_id)
-        }
-      } else {
-        // Wrestler-selected winner or draw: side-based logic
-        const perSide = getParticipantsPerSide(match.match_type, wrestlerParts.length)
-        const winnerIdx = form.winner_mp_id ? wrestlerParts.findIndex(p => p.mp_id === form.winner_mp_id) : -1
-        let winningSide = -1
-        if (winnerIdx >= 0) {
-          let cum = 0
-          for (let s = 0; s < perSide.length; s++) { cum += perSide[s]; if (winnerIdx < cum) { winningSide = s; break } }
-        }
-        let sideStart = 0
-        for (let s = 0; s < perSide.length; s++) {
-          for (const p of wrestlerParts.slice(sideStart, sideStart + perSide[s])) {
-            const newResult = form.winner_mp_id === '' ? 'draw' : (winningSide >= 0 && s === winningSide) ? 'winner' : 'loser'
-            await supabase.from('match_participants').update({ result: newResult }).eq('id', p.mp_id)
-          }
-          sideStart += perSide[s]
-        }
-        if (factionParts.length > 0) {
-          for (const fp of factionParts) {
-            const memberIds = new Set(teamMemberships.filter(m => m.teamId === fp.team_id).map(m => m.wrestlerId))
-            let factionSide = -1; let wIdx = 0
-            for (let s = 0; s < perSide.length; s++) {
-              if (wrestlerParts.slice(wIdx, wIdx + perSide[s]).some(p => p.wrestler_id && memberIds.has(p.wrestler_id))) { factionSide = s; break }
-              wIdx += perSide[s]
-            }
-            const newResult = form.winner_mp_id === '' ? 'draw' : (factionSide >= 0 && factionSide === winningSide) ? 'winner' : 'loser'
-            await supabase.from('match_participants').update({ result: newResult }).eq('id', fp.mp_id)
-          }
-        }
-      }
-      await supabase.from('matches').update({ defeat_type: form.defeat_type || null, rating: form.rating ? parseFloat(form.rating) : null, notes: form.notes || null, is_draw: form.winner_mp_id === '', mitb_cashin: !!form.cash_in_title_id }).eq('id', matchId)
-      // Cash In: end the briefcase reign
-      if (form.cash_in_title_id) {
-        await supabase.from('title_reigns').update({ lost_date: selectedShow!.show_date, cashed_in: true }).eq('title_id', form.cash_in_title_id).is('lost_date', null)
-        setMitbTitles(prev => prev.filter(t => t.titleId !== form.cash_in_title_id))
-      }
-      // Save fines
-      const currentFines = matchFines[matchId] ?? []
-      for (const fine of currentFines) {
-        if (!fine.id && fine.wrestler_id || !fine.id && fine.team_id) {
-          await supabase.from('fines').insert({ wrestler_id: fine.wrestler_id, team_id: fine.team_id, match_id: matchId, show_id: selectedShow!.id, amount: parseInt(fine.amount) || 0, reason: fine.reason, issued_date: selectedShow!.show_date })
-        }
-      }
-      if (match.is_title_match) await syncTitleReign(matchId, selectedShow!.show_date)
+      await persistMatch(match, form)
       setSavedMatch(matchId)
       setTimeout(() => setSavedMatch(null), 3000)
     } catch (e: any) {
-      setSubmitError(e?.message ?? 'Save failed — please try again.')
+      setFailedMatch({ id: matchId, message: e?.message ?? 'Save failed — please try again.' })
     } finally {
       setSavingMatch(null)
     }
@@ -320,15 +282,17 @@ export function ResultsEntry() {
       ]
       for (const p of participants) {
         const result = qmWinner === 0 ? 'draw' : p.side === qmWinner ? 'winner' : 'loser'
-        await supabase.from('match_participants').insert({
+        const { error } = await supabase.from('match_participants').insert({
           match_id: match.id,
           wrestler_id: p.kind === 'wrestler' ? p.id : null,
           team_id:     p.kind === 'team'     ? p.id : null,
           result,
         })
+        if (error) throw error
       }
       if (qmCashInTitleId) {
-        await supabase.from('title_reigns').update({ lost_date: qmDate, cashed_in: true }).eq('title_id', qmCashInTitleId).is('lost_date', null)
+        const { error: cashErr } = await supabase.from('title_reigns').update({ lost_date: qmDate, cashed_in: true }).eq('title_id', qmCashInTitleId).is('lost_date', null)
+        if (cashErr) throw cashErr
         setMitbTitles(prev => prev.filter(t => t.titleId !== qmCashInTitleId))
       }
       if (qmTitleChange && qmTitleId) await syncTitleReign(match.id, qmDate)
@@ -342,74 +306,25 @@ export function ResultsEntry() {
 
   async function submitResults() {
     if (!selectedShow) return
-    setSubmitting(true); setSubmitError(null)
+    const open = matches.filter(m => m.scheme !== 'Promo' && !forms[m.id]?.winner_mp_id)
+    if (open.length && !confirm(`No winner picked for match ${open.map(m => m.match_number).join(', ')}. Submit anyway? No result will be recorded for ${open.length === 1 ? 'it' : 'them'}.`)) return
+    setSubmitting(true); setSubmitError(null); setFailedMatch(null)
+    let current = 0
     try {
       for (const match of matches) {
         const form = forms[match.id]
-        if (!form) continue
-        const wrestlerParts = match.participants.filter(p => !p.team_id)
-        const factionParts  = match.participants.filter(p => !!p.team_id)
-        const winnerFaction = factionParts.find(fp => fp.mp_id === form.winner_mp_id)
-        if (winnerFaction) {
-          const memberIds = new Set(teamMemberships.filter(m => m.teamId === winnerFaction.team_id).map(m => m.wrestlerId))
-          for (const p of wrestlerParts) {
-            const newResult = (p.wrestler_id && memberIds.has(p.wrestler_id)) ? 'winner' : 'loser'
-            const { error } = await supabase.from('match_participants').update({ result: newResult }).eq('id', p.mp_id)
-            if (error) throw error
-          }
-          for (const fp of factionParts) {
-            const newResult = fp.mp_id === form.winner_mp_id ? 'winner' : 'loser'
-            const { error } = await supabase.from('match_participants').update({ result: newResult }).eq('id', fp.mp_id)
-            if (error) throw error
-          }
-        } else {
-          const perSide = getParticipantsPerSide(match.match_type, wrestlerParts.length)
-          const winnerIdx = form.winner_mp_id ? wrestlerParts.findIndex(p => p.mp_id === form.winner_mp_id) : -1
-          let winningSide = -1
-          if (winnerIdx >= 0) {
-            let cum = 0
-            for (let s = 0; s < perSide.length; s++) { cum += perSide[s]; if (winnerIdx < cum) { winningSide = s; break } }
-          }
-          let sideStart = 0
-          for (let s = 0; s < perSide.length; s++) {
-            for (const p of wrestlerParts.slice(sideStart, sideStart + perSide[s])) {
-              const newResult = form.winner_mp_id === '' ? 'draw' : (winningSide >= 0 && s === winningSide) ? 'winner' : 'loser'
-              const { error } = await supabase.from('match_participants').update({ result: newResult }).eq('id', p.mp_id)
-              if (error) throw error
-            }
-            sideStart += perSide[s]
-          }
-          if (factionParts.length > 0) {
-            for (const fp of factionParts) {
-              const memberIds = new Set(teamMemberships.filter(m => m.teamId === fp.team_id).map(m => m.wrestlerId))
-              let factionSide = -1; let wIdx = 0
-              for (let s = 0; s < perSide.length; s++) {
-                if (wrestlerParts.slice(wIdx, wIdx + perSide[s]).some(p => p.wrestler_id && memberIds.has(p.wrestler_id))) { factionSide = s; break }
-                wIdx += perSide[s]
-              }
-              const newResult = form.winner_mp_id === '' ? 'draw' : (factionSide >= 0 && factionSide === winningSide) ? 'winner' : 'loser'
-              const { error } = await supabase.from('match_participants').update({ result: newResult }).eq('id', fp.mp_id)
-              if (error) throw error
-            }
-          }
-        }
-        const { error: matchErr } = await supabase.from('matches').update({ defeat_type: form.defeat_type || null, rating: form.rating ? parseFloat(form.rating) : null, notes: form.notes || null, is_draw: form.winner_mp_id === '', mitb_cashin: !!form.cash_in_title_id }).eq('id', match.id)
-        if (matchErr) throw matchErr
-        if (form.cash_in_title_id) {
-          await supabase.from('title_reigns').update({ lost_date: selectedShow.show_date, cashed_in: true }).eq('title_id', form.cash_in_title_id).is('lost_date', null)
-        }
-        if (match.is_title_match) await syncTitleReign(match.id, selectedShow.show_date)
-        if (form.add_to_story_board && form.notes.trim()) {
-          await supabase.from('story_notes').insert({ note_type: 'angle', title: `${selectedShow.name} — Match ${match.match_number}`, body: form.notes.trim(), show_id: selectedShow.id })
-        }
+        if (!form || isBlank(form, matchFines[match.id] ?? [])) continue
+        current = match.match_number
+        await persistMatch(match, form)
       }
       const { error: showErr } = await supabase.from('shows').update({ status: 'completed' }).eq('id', selectedShow.id)
       if (showErr) throw showErr
       setShows((prev) => prev.map((s) => s.id === selectedShow.id ? { ...s, status: 'completed' } : s))
       setSelectedShow((prev) => prev ? { ...prev, status: 'completed' } : prev)
+      setSkipped(open.length)
       setSubmitDone(true)
     } catch (e: any) {
-      setSubmitError(e?.message ?? 'Submit failed — please try again.')
+      setSubmitError(`${current ? `Match ${current}: ` : ''}${e?.message ?? 'Submit failed — please try again.'}`)
     } finally {
       setSubmitting(false)
     }
@@ -704,6 +619,8 @@ export function ResultsEntry() {
         <button onClick={saveStreamUrl} disabled={savingStream} style={{ padding:'0.5rem 1rem', background: streamSaved ? 'rgba(0,200,100,0.15)' : 'rgba(128,0,218,0.15)', border:`1px solid ${streamSaved ? '#00c864' : 'var(--purple)'}`, color: streamSaved ? '#00c864' : 'var(--purple-hot)', fontFamily:'var(--font-meta)', fontSize:'0.65rem', fontWeight:700, letterSpacing:'0.1em', cursor:'var(--cursor-pointer)', flexShrink:0 }}>{savingStream ? 'Saving…' : streamSaved ? '✓ Saved' : 'Save URL'}</button>
       </div>
 
+      {submitDone && skipped > 0 && <p style={{ fontFamily:'var(--font-meta)', fontSize:'0.6875rem', color:'var(--gold)', marginBottom:'1rem' }}>Saved. {skipped} {skipped === 1 ? 'match has' : 'matches have'} no result yet.</p>}
+
       {submitError && <div style={{ padding:'0.75rem 1rem', background:'rgba(255,51,85,0.1)', border:'1px solid var(--accent-red)', color:'var(--accent-red)', fontFamily:'var(--font-meta)', fontSize:'0.68rem', letterSpacing:'0.08em', marginBottom:'1rem' }}>✕ {submitError}</div>}
 
       {loadingMatches ? (
@@ -711,7 +628,8 @@ export function ResultsEntry() {
       ) : (
         <div style={{ display:'flex', flexDirection:'column', gap:'1rem' }}>
           {matches.map((match, idx) => {
-            const form = forms[match.id] ?? { winner_mp_id:'', defeat_type:'', rating:'', notes:'', add_to_story_board:false }
+            const form = forms[match.id] ?? { winner_mp_id:'', defeat_type:'', rating:'', notes:'', add_to_story_board:false, cash_in_title_id:'' }
+            const preview = computeResults(match.participants, match.match_type, form.winner_mp_id, teamMemberships)
             const isMainEvent = idx === matches.length - 1
             return (
               <div key={match.id} style={{ background:'var(--surface)', border:`2px solid ${isMainEvent ? 'var(--gold)' : 'var(--border)'}`, padding:'1.25rem' }}>
@@ -739,23 +657,8 @@ export function ResultsEntry() {
                 <div style={{ marginBottom:'1rem' }}>
                   <p style={{ fontFamily:'var(--font-meta)', fontSize:'0.6rem', color:'var(--text-dim)', letterSpacing:'0.15em', marginBottom:'0.5rem' }}>WINNER</p>
                   <div style={{ display:'flex', flexWrap:'wrap', gap:'0.5rem' }}>
-                    {match.participants.filter(p => !p.team_id).map((p, _i, wrestlerParts) => {
-                      // Highlight everyone who will be saved as a winner: the whole winning side
-                      // (e.g. both tag partners), or all members of a faction picked directly.
-                      const winnerFaction = match.participants.find(fp => fp.team_id && fp.mp_id === form.winner_mp_id)
-                      let selected = form.winner_mp_id === p.mp_id
-                      if (winnerFaction) {
-                        selected = !!p.wrestler_id && teamMemberships.some(m => m.teamId === winnerFaction.team_id && m.wrestlerId === p.wrestler_id)
-                      } else if (form.winner_mp_id) {
-                        const perSide = getParticipantsPerSide(match.match_type, wrestlerParts.length)
-                        const winnerIdx = wrestlerParts.findIndex(w => w.mp_id === form.winner_mp_id)
-                        const myIdx = wrestlerParts.indexOf(p)
-                        let start = 0
-                        for (const n of perSide) {
-                          if (winnerIdx >= start && winnerIdx < start + n) { selected = myIdx >= start && myIdx < start + n; break }
-                          start += n
-                        }
-                      }
+                    {match.participants.filter(p => !p.team_id).map((p) => {
+                      const selected = preview[p.mp_id] === 'winner'
                       return editingMatch === match.id ? (
                         <div key={p.mp_id} style={{ display:'flex', alignItems:'center', gap:'0.25rem', padding:'0.35rem 0.75rem', background:'var(--surface-2)', border:'1px solid var(--border)' }}>
                           <span style={{ fontFamily:'var(--font-display)', fontSize:'0.82rem', color:'var(--text-muted)', textTransform:'uppercase' }}>{p.name}</span>
@@ -768,33 +671,17 @@ export function ResultsEntry() {
                       )
                     })}
                     {editingMatch !== match.id && (
-                      <button type="button" onClick={() => updateForm(match.id, { winner_mp_id: '' })} style={{ padding:'0.5rem 1rem', background: form.winner_mp_id === '' ? 'rgba(245,158,11,0.15)' : 'var(--surface-2)', border:`1px solid ${form.winner_mp_id === '' ? '#f59e0b' : 'var(--border)'}`, color: form.winner_mp_id === '' ? '#f59e0b' : 'var(--text-dim)', fontFamily:'var(--font-meta)', fontSize:'0.65rem', letterSpacing:'0.1em', cursor:'var(--cursor-pointer)' }}>Draw / No Contest</button>
+                      <button type="button" onClick={() => updateForm(match.id, { winner_mp_id: DRAW })} style={{ padding:'0.5rem 1rem', background: form.winner_mp_id === DRAW ? 'rgba(245,158,11,0.15)' : 'var(--surface-2)', border:`1px solid ${form.winner_mp_id === DRAW ? '#f59e0b' : 'var(--border)'}`, color: form.winner_mp_id === DRAW ? '#f59e0b' : 'var(--text-dim)', fontFamily:'var(--font-meta)', fontSize:'0.65rem', letterSpacing:'0.1em', cursor:'var(--cursor-pointer)' }}>Draw / No Contest</button>
                     )}
                   </div>
                   {(() => {
                     const factionParts = match.participants.filter(p => !!p.team_id)
                     if (factionParts.length === 0) return null
-                    const wrestlerParts = match.participants.filter(p => !p.team_id)
-                    const perSide = getParticipantsPerSide(match.match_type, wrestlerParts.length)
-                    const winnerIdx = form.winner_mp_id ? wrestlerParts.findIndex(p => p.mp_id === form.winner_mp_id) : -1
-                    let winningSide = -1
-                    if (winnerIdx >= 0) {
-                      let cum = 0
-                      for (let s = 0; s < perSide.length; s++) { cum += perSide[s]; if (winnerIdx < cum) { winningSide = s; break } }
-                    }
                     return (
                       <div style={{ display:'flex', flexWrap:'wrap', gap:'0.5rem', marginTop:'0.5rem', alignItems:'center' }}>
                         <span style={{ fontFamily:'var(--font-meta)', fontSize:'0.55rem', color:'var(--text-dim)', letterSpacing:'0.15em' }}>FACTION</span>
                         {factionParts.map(fp => {
-                          const memberIds = new Set(teamMemberships.filter(m => m.teamId === fp.team_id).map(m => m.wrestlerId))
-                          let factionSide = -1; let wIdx = 0
-                          for (let s = 0; s < perSide.length; s++) {
-                            if (wrestlerParts.slice(wIdx, wIdx + perSide[s]).some(p => p.wrestler_id && memberIds.has(p.wrestler_id))) { factionSide = s; break }
-                            wIdx += perSide[s]
-                          }
-                          const directSelected = form.winner_mp_id === fp.mp_id
-                          const computedResult = form.winner_mp_id === '' ? 'draw' : (directSelected || (factionSide >= 0 && factionSide === winningSide)) ? 'winner' : 'loser'
-                          const isWin = computedResult === 'winner'; const isDraw = computedResult === 'draw'
+                          const isWin = preview[fp.mp_id] === 'winner'; const isDraw = preview[fp.mp_id] === 'draw'
                           return (
                             <button key={fp.mp_id} type="button" onClick={() => updateForm(match.id, { winner_mp_id: fp.mp_id })} style={{ padding:'0.35rem 0.75rem', background: isWin ? 'rgba(0,200,100,0.1)' : isDraw ? 'rgba(245,158,11,0.1)' : 'var(--surface-2)', border:`1px solid ${isWin ? '#00c864' : isDraw ? '#f59e0b' : 'var(--border)'}`, display:'flex', alignItems:'center', gap:'0.4rem', cursor:'var(--cursor-pointer)' }}>
                               <span style={{ fontFamily:'var(--font-meta)', fontSize:'0.45rem', fontWeight:700, letterSpacing:'0.08em', padding:'1px 4px', background:'rgba(128,0,218,0.2)', color:'var(--purple-hot)' }}>FACTION</span>
@@ -937,7 +824,8 @@ export function ResultsEntry() {
                   </button>
                 )}
 
-                <div style={{ display:'flex', justifyContent:'flex-end', marginTop:'0.75rem' }}>
+                <div style={{ display:'flex', justifyContent:'flex-end', alignItems:'center', gap:'0.75rem', marginTop:'0.75rem' }}>
+                  {failedMatch?.id === match.id && <span role="alert" style={{ fontFamily:'var(--font-meta)', fontSize:'0.6875rem', color:'var(--accent-red)' }}>Not saved: {failedMatch.message}</span>}
                   <button
                     onClick={() => saveMatch(match.id)}
                     disabled={savingMatch === match.id}
