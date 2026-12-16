@@ -48,7 +48,7 @@ function defaultMatchSize(matchType: string): number {
 
 function participantCount(matchType: string, matchSize?: number): number {
   switch (matchType) {
-    case 'Tag Team':      return matchSize === 6 ? 6 : 4
+    case 'Tag Team':      return matchSize === 8 ? 8 : matchSize === 6 ? 6 : 4
     case 'Triple Threat': return 3
     case 'Fatal 4-Way':   return 4
     case 'Gauntlet':      return 6
@@ -178,7 +178,7 @@ function BookerModal({
             : m.match_type === 'Royal Rumble'
             ? Math.max(30, rawSize)
             : m.match_type === 'Tag Team'
-            ? (rawSize === 6 || bigSide ? 6 : 4)
+            ? (rawSize >= 8 || wrestlerMPs.some((mp: any) => mp.side && wrestlerMPs.filter((o: any) => o.side === mp.side).length > 3) ? 8 : rawSize === 6 || bigSide ? 6 : 4)
             : 0
           const count   = participantCount(m.match_type, ms || undefined)
           const toSlot = (mp: any): BookerParticipant => ({
@@ -917,10 +917,10 @@ function BookerModal({
                         {/* Tag Team 2v2/3v3 toggle */}
                         {slot.matchType === 'Tag Team' && (
                           <div style={{ display: 'flex', gap: '0.2rem' }} onClick={e => e.stopPropagation()}>
-                            {([4, 6] as const).map(n => (
+                            {([4, 6, 8] as const).map(n => (
                               <button key={n} onClick={e => { e.stopPropagation(); updateSlotField(slot.id, 'matchSize', n) }}
                                 style={{ padding: '0.28rem 0.55rem', background: slot.matchSize === n ? 'var(--purple)' : 'transparent', border: `1px solid ${slot.matchSize === n ? 'var(--purple)' : 'var(--border)'}`, color: slot.matchSize === n ? 'white' : 'var(--text-dim)', fontFamily: 'var(--font-meta)', fontSize: '0.6rem', fontWeight: 700, cursor: 'var(--cursor-pointer)' }}>
-                                {n === 4 ? '2v2' : '3v3'}
+                                {n === 4 ? '2v2' : n === 6 ? '3v3' : '4v4'}
                               </button>
                             ))}
                           </div>

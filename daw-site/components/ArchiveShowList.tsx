@@ -43,7 +43,7 @@ function pName(p: Participant): string {
 
 function getPerSide(matchType: string, total: number): number[] {
   switch (matchType) {
-    case 'Tag Team':      return total === 6 ? [3, 3] : [2, 2]
+    case 'Tag Team':      return total === 8 ? [4, 4] : total === 6 ? [3, 3] : [2, 2]
     case 'Triple Threat': return [1, 1, 1]
     case 'Fatal 4-Way':   return [1, 1, 1, 1]
     case 'Gauntlet':      return [1, 1, 1, 1, 1, 1]

@@ -13,11 +13,11 @@ export const STIP_COLORS: Record<string, string> = {
 
 /**
  * Wrestlers per side, in card order. `size` is the total number of wrestlers
- * (6 = 3-on-3 tag; any size for Battle Royal / Royal Rumble).
+ * (6 = 3-on-3 tag, 8 = 4-on-4 tag; any size for Battle Royal / Royal Rumble).
  */
 export function getParticipantsPerSide(matchType: string, size?: number): number[] {
   switch (matchType) {
-    case 'Tag Team':      return size === 6 ? [3, 3] : [2, 2]
+    case 'Tag Team':      return size === 8 ? [4, 4] : size === 6 ? [3, 3] : [2, 2]
     case 'Triple Threat': return [1, 1, 1]
     case 'Fatal 4-Way':   return [1, 1, 1, 1]
     case 'Gauntlet':      return [1, 1, 1, 1, 1, 1]
