@@ -12,7 +12,7 @@ const suggMetaStyle: React.CSSProperties = { fontFamily: 'var(--font-meta)', fon
 const suggDimStyle: React.CSSProperties  = { ...suggMetaStyle, color: 'var(--text-dim)' }
 const ERRSTYLE: React.CSSProperties = { color: 'var(--accent-red)', border: '1px solid rgba(200,0,0,0.4)', background: 'rgba(200,0,0,0.08)', padding: '0.5rem 0.75rem' }
 
-function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onReject, onRecall, onAcknowledge, onSendMessage }: {
+function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onReject, onRecall, onAcknowledge, onComplete, onReopen, onSendMessage }: {
   s: SuggestionRow
   inDumpster?: boolean
   acting: string | null
@@ -21,6 +21,8 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
   onReject: (s: SuggestionRow) => void
   onRecall: (s: SuggestionRow) => void
   onAcknowledge?: (s: SuggestionRow) => void
+  onComplete?: (s: SuggestionRow) => void
+  onReopen?: (s: SuggestionRow) => void
   onSendMessage?: (suggId: string, body: string) => Promise<void>
 }) {
   const [chatOpen, setChatOpen]   = useState(false)
@@ -30,10 +32,15 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
   const isApproved     = s.status === 'approved'
   const isRejected     = s.status === 'rejected'
   const isAcknowledged = s.status === 'acknowledged'
-  const bodyColor  = inDumpster ? (isApproved ? '#00c864' : 'var(--purple-hot)') : 'var(--text-muted)'
+  const isCompleted    = s.status === 'completed'
+  const isActive       = isApproved && !inDumpster   // an approved story that is still running
+  // Chat is live while in discussion or while the approved story runs; a completed story keeps its thread read-only
+  const chatLive    = chatEnabled && !inDumpster && (isAcknowledged || isActive)
+  const chatHistory = chatEnabled && isCompleted && (s.messages?.length ?? 0) > 0
+  const bodyColor  = inDumpster ? (isCompleted ? 'var(--text-dim)' : 'var(--purple-hot)') : 'var(--text-muted)'
   const leftBorder = inDumpster
-    ? (isApproved ? '#00c864' : 'var(--purple)')
-    : isAcknowledged ? '#3b82f6' : 'var(--gold)'
+    ? (isCompleted ? 'var(--gold)' : 'var(--purple)')
+    : isActive ? '#00c864' : isAcknowledged ? '#3b82f6' : 'var(--gold)'
 
   async function handleSend() {
     if (!msgDraft.trim() || sendingMsg) return
@@ -55,9 +62,14 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
               💬 IN DISCUSSION
             </span>
           )}
+          {isActive && (
+            <span style={{ ...suggMetaStyle, fontWeight: 700, letterSpacing: '0.15em', color: '#00c864', padding: '0.1rem 0.45rem', border: '1px solid #00c864', background: 'rgba(0,200,100,0.08)' }}>
+              ✓ APPROVED — IN THE STORY
+            </span>
+          )}
           {inDumpster && (
-            <span style={{ ...suggMetaStyle, fontWeight: 700, letterSpacing: '0.15em', color: isApproved ? '#00c864' : 'var(--purple-hot)', padding: '0.1rem 0.45rem', border: `1px solid ${isApproved ? '#00c864' : 'var(--purple)'}`, background: isApproved ? 'rgba(0,200,100,0.08)' : 'rgba(128,0,218,0.1)' }}>
-              {isApproved ? '✓ APPROVED' : '✕ REJECTED'}
+            <span style={{ ...suggMetaStyle, fontWeight: 700, letterSpacing: '0.15em', color: isCompleted ? 'var(--gold)' : 'var(--purple-hot)', padding: '0.1rem 0.45rem', border: `1px solid ${isCompleted ? 'var(--gold)' : 'var(--purple)'}`, background: isCompleted ? 'rgba(255,201,51,0.08)' : 'rgba(128,0,218,0.1)' }}>
+              {isCompleted ? '★ COMPLETED' : '✕ REJECTED'}
             </span>
           )}
         </div>
@@ -70,7 +82,7 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
         </div>
       )}
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-        {!inDumpster && (<>
+        {!inDumpster && !isActive && (<>
           <button className="btn btn-primary" style={{ fontSize: '0.65rem', padding: '0.4rem 0.85rem' }} disabled={acting === s.id} onClick={() => onApprove(s)}>Approve → Story Board</button>
           <button className="btn" style={{ fontSize: '0.65rem', padding: '0.4rem 0.85rem', background: 'rgba(200,0,0,0.12)', border: '1px solid rgba(200,0,0,0.4)', color: 'var(--accent-red)' }} disabled={acting === s.id} onClick={() => onReject(s)}>Reject</button>
           {chatEnabled && !isAcknowledged && (
@@ -79,12 +91,22 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
             </button>
           )}
         </>)}
-        {inDumpster && (
+        {isActive && (
+          <button className="btn btn-primary" style={{ fontSize: '0.65rem', padding: '0.4rem 0.85rem' }} disabled={acting === s.id} onClick={() => onComplete?.(s)}>
+            {acting === s.id ? '…' : '★ Mark story completed'}
+          </button>
+        )}
+        {(isActive || (inDumpster && !isCompleted)) && (
           <button className="btn" style={{ fontSize: '0.62rem', padding: '0.35rem 0.75rem', background: 'rgba(128,0,218,0.08)', border: '1px solid var(--border)', color: 'var(--text-dim)' }} disabled={acting === s.id} onClick={() => onRecall(s)}>
             {acting === s.id ? '…' : '↩ Recall to Queue'}
           </button>
         )}
-        {chatEnabled && isAcknowledged && !inDumpster && (
+        {inDumpster && isCompleted && (
+          <button className="btn" style={{ fontSize: '0.62rem', padding: '0.35rem 0.75rem', background: 'rgba(0,200,100,0.08)', border: '1px solid #00c864', color: '#00c864' }} disabled={acting === s.id} onClick={() => onReopen?.(s)}>
+            {acting === s.id ? '…' : '↻ Reopen story'}
+          </button>
+        )}
+        {(chatLive || chatHistory) && (
           <button onClick={() => setChatOpen(v => !v)} style={{ fontSize: '0.62rem', padding: '0.35rem 0.75rem', background: chatOpen ? 'rgba(59,130,246,0.15)' : 'rgba(59,130,246,0.07)', border: '1px solid #3b82f6', color: '#3b82f6', fontFamily: 'var(--font-meta)', fontWeight: 700, letterSpacing: '0.1em', cursor: 'var(--cursor-pointer)' }}>
             💬 {chatOpen ? 'Hide Chat' : `Chat${(s.messages?.length ?? 0) > 0 ? ` (${s.messages!.length})` : ''}`}
           </button>
@@ -92,10 +114,10 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
       </div>
 
       {/* Chat thread */}
-      {chatEnabled && isAcknowledged && chatOpen && !inDumpster && (
+      {(chatLive || chatHistory) && chatOpen && (
         <div style={{ marginTop: '0.85rem', borderTop: '1px solid rgba(59,130,246,0.2)', paddingTop: '0.75rem' }}>
           {(s.messages ?? []).length === 0 ? (
-            <p style={{ ...suggDimStyle, marginBottom: '0.65rem' }}>No messages yet — start the discussion below.</p>
+            <p style={{ ...suggDimStyle, marginBottom: '0.65rem' }}>No messages yet{chatLive ? ' — start the discussion below.' : '.'}</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.65rem' }}>
               {(s.messages ?? []).map(m => {
@@ -112,7 +134,7 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
               })}
             </div>
           )}
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          {chatLive ? <div style={{ display: 'flex', gap: '0.5rem' }}>
             <input
               className="form-input"
               placeholder="Reply to fan…"
@@ -126,7 +148,7 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
               disabled={!msgDraft.trim() || sendingMsg}
               style={{ padding: '0.4rem 0.85rem', background: 'rgba(128,0,218,0.2)', border: '1px solid var(--purple)', color: 'var(--purple-hot)', fontFamily: 'var(--font-meta)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', cursor: 'var(--cursor-pointer)', opacity: (!msgDraft.trim() || sendingMsg) ? 0.5 : 1, flexShrink: 0 }}
             >{sendingMsg ? '…' : 'Send'}</button>
-          </div>
+          </div> : <p style={suggDimStyle}>Story completed. The discussion is closed.</p>}
         </div>
       )}
     </div>
@@ -134,13 +156,15 @@ function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onRejec
 }
 
 export function StorySuggestions() {
-  const [pending, setPending]           = useState<SuggestionRow[]>([])
-  const [dumpster, setDumpster]         = useState<SuggestionRow[]>([])
+  const [rows, setRows]                 = useState<SuggestionRow[]>([])
   const [loading, setLoading]           = useState(true)
   const [acting, setActing]             = useState<string | null>(null)
   const [showDumpster, setShowDumpster] = useState(false)
   const [chatEnabled, setChatEnabled]   = useState(false)
   const [err, setErr]                   = useState<string | null>(null)
+  const pending  = rows.filter(s => s.status === 'pending' || s.status === 'acknowledged')
+  const active   = rows.filter(s => s.status === 'approved')
+  const dumpster = rows.filter(s => s.status === 'rejected' || s.status === 'completed').reverse()
 
   const fetchAll = useCallback(async () => {
     setLoading(true)
@@ -180,7 +204,7 @@ export function StorySuggestions() {
 
     // Load messages for acknowledged suggestions
     if (chatOn) {
-      const acknowledgedIds = enriched.filter(s => s.status === 'acknowledged').map(s => s.id)
+      const acknowledgedIds = enriched.filter(s => ['acknowledged', 'approved', 'completed'].includes(s.status)).map(s => s.id)
       if (acknowledgedIds.length > 0) {
         const { data: msgs } = await supabase
           .from('suggestion_messages')
@@ -196,8 +220,7 @@ export function StorySuggestions() {
       }
     }
 
-    setPending(enriched.filter((s) => s.status === 'pending' || s.status === 'acknowledged'))
-    setDumpster(enriched.filter((s) => s.status !== 'pending' && s.status !== 'acknowledged').reverse())
+    setRows(enriched)
     setLoading(false)
   }, [])
 
@@ -211,13 +234,19 @@ export function StorySuggestions() {
     return res.ok
   }
 
-  const acknowledge = useCallback(async (s: SuggestionRow) => {
-    setActing(s.id)
-    const ok = await updateSuggestionStatus(s.id, 'acknowledged')
-    if (ok) setPending(prev => prev.map(x => x.id === s.id ? { ...x, status: 'acknowledged' } : x))
-    else setErr('Could not open the discussion. Nothing was changed.')
+  // Change a status, and only update the screen if the server accepted it
+  const changeStatus = useCallback(async (s: SuggestionRow, status: string, failMsg: string) => {
+    setActing(s.id); setErr(null)
+    const ok = await updateSuggestionStatus(s.id, status)
+    if (ok) setRows(prev => prev.map(x => x.id === s.id ? { ...x, status } : x))
+    else setErr(failMsg)
     setActing(null)
   }, [])
+  const acknowledge = (s: SuggestionRow) => changeStatus(s, 'acknowledged', 'Could not open the discussion. Nothing was changed.')
+  const reject   = (s: SuggestionRow) => changeStatus(s, 'rejected', 'Could not reject the suggestion. Nothing was changed.')
+  const recall   = (s: SuggestionRow) => changeStatus(s, 'pending', 'Could not recall the suggestion. Nothing was changed.')
+  const complete = (s: SuggestionRow) => changeStatus(s, 'completed', 'Could not mark the story completed. Nothing was changed. If this keeps happening, the status rule on story_suggestions may not allow "completed" yet.')
+  const reopen   = (s: SuggestionRow) => changeStatus(s, 'approved', 'Could not reopen the story. Nothing was changed.')
 
   const sendAdminMessage = useCallback(async (suggId: string, body: string) => {
     const res = await fetch('/api/suggestion-message', {
@@ -229,7 +258,7 @@ export function StorySuggestions() {
         id: `tmp-${Date.now()}`, user_id: 'admin', display_name: 'Creative Team',
         message: body, created_at: new Date().toISOString(),
       }
-      setPending(prev => prev.map(s => s.id === suggId ? { ...s, messages: [...(s.messages ?? []), newMsg] } : s))
+      setRows(prev => prev.map(s => s.id === suggId ? { ...s, messages: [...(s.messages ?? []), newMsg] } : s))
     }
   }, [])
 
@@ -264,33 +293,14 @@ export function StorySuggestions() {
       setErr('Could not mark the suggestion approved. Nothing was changed.')
       setActing(null); return
     }
-    setPending((prev) => prev.filter((x) => x.id !== s.id))
-    setDumpster((prev) => [{ ...s, status: 'approved' }, ...prev])
-    setActing(null)
-  }, [])
-
-  const reject = useCallback(async (s: SuggestionRow) => {
-    setActing(s.id)
-    setPending((prev) => prev.filter((x) => x.id !== s.id))
-    setDumpster((prev) => [{ ...s, status: 'rejected' }, ...prev])
-    const ok = await updateSuggestionStatus(s.id, 'rejected')
-    if (!ok) { setDumpster((prev) => prev.filter((x) => x.id !== s.id)); setPending((prev) => [...prev, s]); setErr('Could not reject the suggestion. Nothing was changed.') }
-    setActing(null)
-  }, [])
-
-  const recall = useCallback(async (s: SuggestionRow) => {
-    setActing(s.id)
-    setDumpster((prev) => prev.filter((x) => x.id !== s.id))
-    setPending((prev) => [...prev, { ...s, status: 'pending' }])
-    const ok = await updateSuggestionStatus(s.id, 'pending')
-    if (!ok) { setPending((prev) => prev.filter((x) => x.id !== s.id)); setDumpster((prev) => [...prev, s]); setErr('Could not recall the suggestion. Nothing was changed.') }
+    setRows(prev => prev.map(x => x.id === s.id ? { ...x, status: 'approved' } : x))
     setActing(null)
   }, [])
 
   return (
     <div>
       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', color: 'var(--text-strong)', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Fan Story Suggestions</h2>
-      <p style={suggDimStyle}>Approved suggestions are added to Story Development as "Owner Suggestion" notes. Fans cannot see approval status.</p>
+      <p style={suggDimStyle}>Approved suggestions are added to Story Development as "Owner Suggestion" notes and become active stories. The fan sees the approval and can chat with you until you mark the story completed.</p>
 
       {err && <p role="alert" style={{ ...suggMetaStyle, ...ERRSTYLE, marginTop: '1rem' }}>{err}</p>}
       {loading ? (
@@ -306,6 +316,20 @@ export function StorySuggestions() {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {pending.map((s) => <SuggestionCard key={s.id} s={s} acting={acting} chatEnabled={chatEnabled} onApprove={approve} onReject={reject} onRecall={recall} onAcknowledge={acknowledge} onSendMessage={sendAdminMessage} />)}
+            </div>
+          )}
+        </div>
+
+        {/* Approved stories that are still running: chat stays open until the creative team completes them */}
+        <div style={{ marginTop: '2rem' }}>
+          <p style={{ ...suggMetaStyle, color: '#00c864', fontWeight: 700, letterSpacing: '0.2em', marginBottom: '0.75rem' }}>
+            ACTIVE STORIES — {active.length}
+          </p>
+          {active.length === 0 ? (
+            <p style={suggDimStyle}>No approved stories running. Approve a suggestion to start one.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {active.map((s) => <SuggestionCard key={s.id} s={s} acting={acting} chatEnabled={chatEnabled} onApprove={approve} onReject={reject} onRecall={recall} onComplete={complete} onAcknowledge={acknowledge} onSendMessage={sendAdminMessage} />)}
             </div>
           )}
         </div>
@@ -329,10 +353,10 @@ export function StorySuggestions() {
             {showDumpster && (
               <>
                 <p style={{ ...suggDimStyle, marginBottom: '1rem' }}>
-                  Approved shown in green · Rejected shown in purple with strikethrough · Recall sends a suggestion back to the pending queue.
+                  Completed stories shown in gold, with their chat kept read-only · Rejected shown in purple with strikethrough · Recall sends a rejected suggestion back to the pending queue.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                  {dumpster.map((s) => <SuggestionCard key={s.id} s={s} inDumpster acting={acting} chatEnabled={chatEnabled} onApprove={approve} onReject={reject} onRecall={recall} onAcknowledge={acknowledge} onSendMessage={sendAdminMessage} />)}
+                  {dumpster.map((s) => <SuggestionCard key={s.id} s={s} inDumpster acting={acting} chatEnabled={chatEnabled} onApprove={approve} onReject={reject} onRecall={recall} onReopen={reopen} onAcknowledge={acknowledge} onSendMessage={sendAdminMessage} />)}
                 </div>
               </>
             )}

@@ -1007,7 +1007,7 @@ export default function PortalPage() {
     setSuggChatEnabled(chatOn)
     const suggs = data ?? []
     if (chatOn && suggs.length > 0) {
-      const ackIds = suggs.filter(s => s.status === 'acknowledged').map(s => s.id)
+      const ackIds = suggs.filter(s => ['acknowledged', 'approved', 'completed'].includes(s.status)).map(s => s.id)
       if (ackIds.length > 0) {
         const { data: msgs } = await supabase
           .from('suggestion_messages')
@@ -1258,14 +1258,18 @@ export default function PortalPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {suggestions.map((s) => {
                   const isAcknowledged = s.status === 'acknowledged'
+                  const isApproved  = s.status === 'approved'
+                  const isCompleted = s.status === 'completed'
                   const chatOpen = openChatId === s.id
-                  const leftBorder = isAcknowledged ? '#3b82f6' : 'var(--purple)'
+                  // Approved stories turn green, completed ones gold; rejected look like any other submission
+                  const tone = isApproved ? '#00c864' : isCompleted ? 'var(--gold)' : isAcknowledged ? '#3b82f6' : 'var(--purple)'
+                  const leftBorder = tone
                   return (
-                    <div key={s.id} style={{ padding: '0.85rem 1rem', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `3px solid ${leftBorder}` }}>
+                    <div key={s.id} style={{ padding: '0.85rem 1rem', background: isApproved ? 'rgba(0,200,100,0.06)' : isCompleted ? 'rgba(255,201,51,0.05)' : 'var(--surface)', border: '1px solid var(--border)', borderLeft: `3px solid ${leftBorder}` }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.3rem', flexWrap: 'wrap', gap: '0.4rem' }}>
                         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: isAcknowledged ? '#3b82f6' : 'var(--purple-hot)', fontWeight: 700, letterSpacing: '0.08em' }}>
-                            {isAcknowledged ? '💬 IN DISCUSSION' : 'SUBMITTED'}
+                          <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: isApproved ? '#00c864' : isCompleted ? 'var(--gold)' : isAcknowledged ? '#3b82f6' : 'var(--purple-hot)', fontWeight: 700, letterSpacing: '0.08em' }}>
+                            {isApproved ? '✓ APPROVED — IN THE STORY' : isCompleted ? '★ STORY COMPLETED' : isAcknowledged ? '💬 IN DISCUSSION' : 'SUBMITTED'}
                           </span>
                         </div>
                         <span style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--text-dim)', letterSpacing: '0.08em' }}>{new Date(s.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
@@ -1274,8 +1278,8 @@ export default function PortalPage() {
                       {s.image_url && (
                         <img src={s.image_url} alt="Attachment" style={{ maxWidth: '100%', maxHeight: 160, objectFit: 'cover', border: '1px solid var(--border)', display: 'block', marginTop: '0.4rem' }} />
                       )}
-                      {/* Chat toggle for acknowledged suggestions */}
-                      {suggChatEnabled && isAcknowledged && (
+                      {/* Chat: open while in discussion or an approved story is running; read-only once completed */}
+                      {suggChatEnabled && (isAcknowledged || isApproved || isCompleted) && (
                         <div style={{ marginTop: '0.65rem' }}>
                           <button
                             onClick={() => setOpenChatId(chatOpen ? null : s.id)}
@@ -1307,6 +1311,9 @@ export default function PortalPage() {
                                   })}
                                 </div>
                               )}
+                              {isCompleted ? (
+                                <p style={{ fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', color: 'var(--gold)', letterSpacing: '0.08em' }}>The creative team marked this story completed, so the discussion is closed.</p>
+                              ) : (
                               <div style={{ display: 'flex', gap: '0.5rem' }}>
                                 <input
                                   className="form-input"
@@ -1322,6 +1329,7 @@ export default function PortalPage() {
                                   style={{ padding: '0.4rem 0.85rem', background: 'rgba(59,130,246,0.15)', border: '1px solid #3b82f6', color: '#3b82f6', fontFamily: 'var(--font-meta)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.1em', cursor: 'var(--cursor-pointer)', opacity: (!chatMsg.trim() || sendingChatMsg) ? 0.5 : 1, flexShrink: 0 }}
                                 >{sendingChatMsg ? '…' : 'Send'}</button>
                               </div>
+                              )}
                             </div>
                           )}
                         </div>

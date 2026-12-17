@@ -132,12 +132,12 @@ export default function AdminShell({ initialWs = 'home', initialTab = '' }: { in
       if (!live) return
       let ideas = 0, ideasFailed = false
       if (canAccess('suggestions')) {
-        const sug = await supabase.from('story_suggestions').select('id, status, submitted_by').in('status', ['pending', 'acknowledged'])
+        const sug = await supabase.from('story_suggestions').select('id, status, submitted_by').in('status', ['pending', 'acknowledged', 'approved'])
         if (sug.error) ideasFailed = true
         else {
           const rows = sug.data ?? []
           ideas = rows.filter(r => r.status === 'pending').length
-          const open = rows.filter(r => r.status === 'acknowledged')
+          const open = rows.filter(r => r.status === 'acknowledged' || r.status === 'approved')
           if (open.length) {
             const msgs = await supabase.from('suggestion_messages').select('suggestion_id, user_id, created_at').in('suggestion_id', open.map(r => r.id)).order('created_at', { ascending: true })
             if (msgs.error) ideasFailed = true

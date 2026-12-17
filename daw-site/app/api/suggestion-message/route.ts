@@ -17,20 +17,24 @@ export async function POST(request: Request) {
   const { data: profile } = await admin.from('profiles').select('display_name').eq('id', user.id).single()
   const displayName = profile?.display_name ?? 'Unknown'
 
+  const { data: suggestion } = await admin
+    .from('story_suggestions')
+    .select('submitted_by, status')
+    .eq('id', suggestion_id)
+    .single()
+  if (!suggestion) return Response.json({ error: 'Not found' }, { status: 404 })
+  // Once the creative team marks the story completed, the discussion is closed for everyone
+  if (suggestion.status === 'completed') return Response.json({ error: 'This story is completed' }, { status: 400 })
+
   if (from_admin) {
     const role = (user.app_metadata as Record<string, unknown>)?.role
     if (!['admin', 'creative', 'writer'].includes(role as string)) {
       return Response.json({ error: 'Forbidden' }, { status: 403 })
     }
   } else {
-    const { data: suggestion } = await admin
-      .from('story_suggestions')
-      .select('submitted_by, status')
-      .eq('id', suggestion_id)
-      .single()
-    if (!suggestion) return Response.json({ error: 'Not found' }, { status: 404 })
     if (suggestion.submitted_by !== user.id) return Response.json({ error: 'Forbidden' }, { status: 403 })
-    if (suggestion.status !== 'acknowledged') return Response.json({ error: 'Not open for chat' }, { status: 400 })
+    // Chat is open while a suggestion is in discussion or an approved story is running
+    if (!['acknowledged', 'approved'].includes(suggestion.status)) return Response.json({ error: 'Not open for chat' }, { status: 400 })
   }
 
   const { error } = await admin.from('suggestion_messages').insert({
