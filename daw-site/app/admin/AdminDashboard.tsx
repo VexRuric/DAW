@@ -125,6 +125,11 @@ export default function AdminDashboard() {
                   {group.label}
                 </div>
               )}
+              {group.label === 'Show Management' && (
+                <Link href="/admin/match-select" className="admin-nav-item" style={{ display:'flex', alignItems:'center', gap:'0.4rem' }}>
+                  Match Setup <span style={{ fontFamily:'var(--font-meta)', fontSize:'0.5rem', letterSpacing:'0.15em', color:'var(--gold)', border:'1px solid var(--gold)', padding:'0 0.3rem' }}>BETA</span>
+                </Link>
+              )}
               {group.items.map((s) => (
                 <button key={s.id} onClick={() => setSection(s.id)} className={`admin-nav-item${section === s.id ? ' active' : ''}`}>
                   {s.label}

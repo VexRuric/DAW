@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T15:43:34Z",
+  "title": "Design System: DAW Warehouse LIVE",
+  "extensions": {
+    "colorMeta": {
+      "daw-purple": {
+        "role": "primary",
+        "displayName": "DAW Purple",
+        "canonical": "#8000da",
+        "tonalRamp": [
+          "#2b0d3f",
+          "#4d0c7b",
+          "#7006bb",
+          "#9301fa",
+          "#ac37fe",
+          "#c475fa",
+          "#dbb3f8",
+          "#f4eafb"
+        ]
+      },
+      "daw-purple-hot": {
+        "role": "primary",
+        "displayName": "DAW Purple Hot",
+        "canonical": "#a84dff",
+        "tonalRamp": [
+          "#270d3f",
+          "#450c7b",
+          "#6306bb",
+          "#8001fa",
+          "#9d37fe",
+          "#b975fa",
+          "#d6b3f8",
+          "#f2eafb"
+        ]
+      },
+      "belt-gold": {
+        "role": "secondary",
+        "displayName": "Belt Gold",
+        "canonical": "#ffc933",
+        "tonalRamp": [
+          "#3f320d",
+          "#7b5d0c",
+          "#bb8b06",
+          "#fab801",
+          "#feca37",
+          "#fad775",
+          "#f8e5b3",
+          "#fbf6ea"
+        ]
+      },
+      "live-red": {
+        "role": "tertiary",
+        "displayName": "Live Red",
+        "canonical": "#ff3355",
+        "tonalRamp": [
+          "#3f0d16",
+          "#7b0c1e",
+          "#bb0624",
+          "#fa012a",
+          "#fe3759",
+          "#fa758c",
+          "#f8b3be",
+          "#fbeaed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0a0a0c",
+        "tonalRamp": [
+          "#242429",
+          "#3e3e48",
+          "#585869",
+          "#727289",
+          "#9292a4",
+          "#b2b2be",
+          "#d2d2d8",
+          "#f1f1f3"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#16161b",
+        "tonalRamp": [
+          "#242429",
+          "#3e3e49",
+          "#57576a",
+          "#71718a",
+          "#9191a5",
+          "#b1b1bf",
+          "#d2d2d9",
+          "#f1f1f3"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Edge",
+        "canonical": "#2a2a33",
+        "tonalRamp": [
+          "#242429",
+          "#3e3e49",
+          "#585869",
+          "#72728a",
+          "#9191a4",
+          "#b2b2be",
+          "#d2d2d8",
+          "#f1f1f3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f5f5f7",
+        "tonalRamp": [
+          "#232329",
+          "#3d3d4a",
+          "#56566b",
+          "#70708c",
+          "#9090a6",
+          "#b1b1bf",
+          "#d1d1d9",
+          "#f1f1f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and hero names; condensed, uppercase."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and descriptions at about 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, pills, buttons and table heads; mono, tracked."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay-lift",
+        "value": "0 18px 48px rgba(0,0,0,0.55)",
+        "purpose": "Popovers and the quick-jump box."
+      },
+      {
+        "name": "purple-glow",
+        "value": "0 0 12px rgba(168,77,255,0.35)",
+        "purpose": "Hover or selected tile or card."
+      },
+      {
+        "name": "gold-glow",
+        "value": "0 0 12px rgba(255,201,51,0.4)",
+        "purpose": "Champion emphasis."
+      },
+      {
+        "name": "offset-block",
+        "value": "3px 3px 0 #fff",
+        "purpose": "Primary button hover only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ui-fast",
+        "value": "0.15s",
+        "purpose": "Color and border changes on nav and tabs."
+      },
+      {
+        "name": "ui-base",
+        "value": "0.2s",
+        "purpose": "Buttons, cards and modal fade."
+      },
+      {
+        "name": "modal-rise",
+        "value": "0.25s ease-out",
+        "purpose": "Modal slide-up."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "admin-rail",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action; lifts with a white offset block on hover.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Save card</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.75rem 1.5rem;border:0;cursor:pointer;transition:background-color .2s,transform .2s,box-shadow .2s;}.ds-btn-primary{background:#8000da;color:#fff}.ds-btn-primary:hover{background:#a84dff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 #fff}.ds-btn:focus-visible{outline:2px solid #ffc933;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action; border turns purple on hover.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.75rem 1.5rem;border:0;cursor:pointer;transition:background-color .2s,transform .2s,box-shadow .2s;}.ds-btn-ghost{background:transparent;border:1px solid #2a2a33;color:#b8b8c2}.ds-btn-ghost:hover{border-color:#8000da;color:#fff}.ds-btn:focus-visible{outline:2px solid #ffc933;outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-red",
+      "description": "Destructive or alarm actions only.",
+      "html": "<button class=\"ds-btn ds-btn-red\">Delete</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.75rem 1.5rem;border:0;cursor:pointer;transition:background-color .2s,transform .2s,box-shadow .2s;}.ds-btn-red{background:#ff3355;color:#fff}.ds-btn-red:hover{background:#ff4f6b;transform:translateY(-1px)}.ds-btn:focus-visible{outline:2px solid #ffc933;outline-offset:2px}"
+    },
+    {
+      "name": "Pills",
+      "kind": "chip",
+      "refersTo": "pill-purple",
+      "description": "Status and type tags: purple, gold, red, ghost.",
+      "html": "<span class=\"ds-pill ds-p\">Weekly</span> <span class=\"ds-pill ds-g\">Champion</span> <span class=\"ds-pill ds-r\">Live</span> <span class=\"ds-pill ds-gh\">Beta</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;margin-right:.4rem}.ds-p{background:#8000da;color:#fff}.ds-g{background:#ffc933;color:#000}.ds-r{background:#ff3355;color:#fff}.ds-gh{background:rgba(168,77,255,.12);border:1px solid #8000da;color:#a84dff}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Panel with a 1px edge; border lights up on hover.",
+      "html": "<div class=\"ds-card\"><b>FRIDAY NIGHT</b><span>Dec 18 \u00b7 6 matches</span></div>",
+      "css": ".ds-card{background:#16161b;border:1px solid #2a2a33;padding:1rem;display:flex;flex-direction:column;gap:.3rem;color:#f5f5f7;min-width:200px;transition:border-color .2s}.ds-card:hover{border-color:#a84dff}.ds-card b{font-family:Anton,sans-serif;font-weight:400;font-size:1.4rem;letter-spacing:.01em}.ds-card span{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#8e8e99;letter-spacing:.08em;text-transform:uppercase}"
+    },
+    {
+      "name": "Admin Rail Item",
+      "kind": "nav",
+      "refersTo": "card",
+      "description": "Icon-over-label item in the admin rail; active has a purple left bar.",
+      "html": "<button class=\"ds-ri on\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4\"/></svg>Shows</button>",
+      "css": ".ds-ri{width:76px;padding:.6rem 0 .5rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#8e8e99;background:none;border:0;border-left:3px solid transparent;cursor:pointer}.ds-ri svg{display:block;margin:0 auto .3rem}.ds-ri:hover{color:#fff;background:#1f1f25}.ds-ri.on{color:#fff;background:rgba(128,0,218,.18);border-left-color:#a84dff}.ds-ri:focus-visible{outline:2px solid #ffc933;outline-offset:-2px}"
+    },
+    {
+      "name": "Admin Tab",
+      "kind": "nav",
+      "refersTo": "card",
+      "description": "Tab strip item; active has a gold underline.",
+      "html": "<button class=\"ds-tab on\">Show Booker</button><button class=\"ds-tab\">Match Setup <span class=\"ds-tag\">beta</span></button>",
+      "css": ".ds-tab{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.1rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#8e8e99;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer}.ds-tab:hover{color:#fff}.ds-tab.on{color:#fff;border-bottom-color:#ffc933}.ds-tab:focus-visible{outline:2px solid #ffc933;outline-offset:-2px}.ds-tag{font-size:.62rem;letter-spacing:.08em;padding:0 .35rem;border:1px solid #ffc933;color:#ffc933;text-transform:uppercase}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fight Card",
+    "overview": "Everything is laid out like a card on a poster and read like a broadcast graphic: a condensed headline, a mono scoreboard line under it, hard rectangles, and one loud color per job.",
+    "keyCharacteristics": [
+      "Near-black stage (#0a0a0c) with purple-tinted accents and no light mode.",
+      "Square corners everywhere; the one exception is a 99px pill for dots.",
+      "Condensed uppercase display type over mono uppercase labels.",
+      "One accent per job: purple for identity and actions, gold for titles, red for danger or live.",
+      "Cursor is a custom brand-purple arrow."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Is The Belt Rule",
+        "body": "Gold means a title, a champion or the one thing to do next. Never use it for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Loud Color Rule",
+        "body": "A screen has at most one filled accent doing the shouting; the rest stay panel and edge.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Only Rule",
+        "body": "There is no light theme; surfaces never go lighter than Panel High, except white pills used as inverted labels.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scoreboard Label Rule",
+        "body": "Anything that is data about the thing is mono, small and uppercase on the public site; names and titles are display.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Is Earned Rule",
+        "body": "A glow marks selection, hover on an interactive tile, or a champion. It is never ambient decoration.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use 0 radius on every box, button, pill and card.",
+      "Do use gold only for championships and the one primary action on a screen.",
+      "Do put data labels in JetBrains Mono, uppercase on the public site; keep admin labels at 0.72rem or larger.",
+      "Do use 1px Edge borders for structure and tonal panels for depth.",
+      "Do give every interactive element a visible :focus-visible outline.",
+      "Do handle missing wrestler images with an initials tile, not an empty box."
+    ],
+    "donts": [
+      "Don't add rounded corners, soft shadows or gradient fills to panels or buttons.",
+      "Don't use glows as ambient decoration.",
+      "Don't use more than one filled accent color on a screen.",
+      "Don't introduce a light theme or pastel surfaces.",
+      "Don't set text below 0.7rem or track uppercase labels wider than 0.08em.",
+      "Don't use emoji or text symbols as icons; use the authored SVG set."
+    ]
+  }
+}
