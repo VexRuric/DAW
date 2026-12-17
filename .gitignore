@@ -36,3 +36,6 @@ Thumbs.db
 
 .vercel
 .env*.local
+
+# SQL scripts are kept locally, not in git
+sql/
