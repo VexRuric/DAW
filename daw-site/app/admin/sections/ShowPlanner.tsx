@@ -140,7 +140,7 @@ export function ShowPlanner({ onOpen }: { onOpen: (target: PlannerTarget, showId
                   <button key={s.id} type="button" className={`pl-chip ${s.show_type}`}
                     onClick={e => { e.stopPropagation(); setNote(null); setDialog({ mode: 'edit', show: s }) }}
                     title={`${s.name}${s.matchcard_locked ? ' (card committed)' : ''}`}>
-                    {s.icon_url && <img src={s.icon_url} alt="" />}
+                    <img src={s.icon_url || '/dawlogo.png'} alt="" className={s.icon_url ? undefined : 'dflt'} />
                     <span className="nm">{chipName(s.name)}</span>
                     <span className="ct">{s.planned_matches != null ? `${n}/${s.planned_matches}` : n > 0 ? n : ''}</span>
                   </button>
@@ -449,13 +449,13 @@ function ShowDialog({ dialog, full, onClose, onDone, onOpen }: {
             {full && (
               <div className="pl-f">Icon
                 <div className="pl-icon">
-                  {iconShown ? <img src={iconShown} alt="Show icon preview" /> : <span className="none">None</span>}
+                  {iconShown ? <img src={iconShown} alt="Show icon preview" /> : <img src="/dawlogo.png" alt="Default icon: the site logo" className="dflt" />}
                   <label className="pl-btn ghost">{iconShown ? 'Replace' : 'Upload'}
                     <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={e => { pickIcon(e.target.files?.[0] ?? null); e.target.value = '' }} />
                   </label>
                   {iconShown && <button type="button" className="pl-btn ghost" onClick={clearIcon}>Remove</button>}
                 </div>
-                <small>PNG, JPEG, WebP or GIF, up to 4 MB.</small>
+                <small>PNG, JPEG, WebP or GIF, up to 4 MB. With none, the site logo is used.</small>
               </div>
             )}
           </div>
@@ -534,6 +534,7 @@ const CSS = `
 .pl-chip.skip{background:var(--surface-3);color:var(--text-muted)}
 .pl-chip:hover{border-color:#fff}
 .pl-chip img{width:18px;height:18px;object-fit:cover;flex:none}
+.pl-chip img.dflt,.pl-icon img.dflt{object-fit:contain;background:var(--surface-3)}
 .pl-chip .nm{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pl-chip .ct{flex:none;font-weight:700;opacity:.9}
 .pl-legend{font-family:var(--font-meta);font-size:.76rem;color:var(--text-dim);margin-top:0.75rem;display:flex;flex-wrap:wrap;gap:0.25rem 0.75rem;align-items:center}

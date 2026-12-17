@@ -18,8 +18,9 @@ interface Person { name: string; render_url: string | null }
 interface Part {
   id: string; wrestler_id: string | null; team_id: string | null; write_in_name: string | null
   side: number | null; result: string | null
-  wrestlers: Person | null; teams: Person | null
+  wrestlers: Person | null; teams: (Person & { team_memberships?: Member[] }) | null
 }
+interface Member { start_date: string | null; end_date: string | null; wrestlers: Person | null }
 export interface BMatch {
   id: string; match_number: number; match_type: string; stipulation: string | null; is_title_match: boolean
   titles: { id: string; name: string } | null
@@ -43,9 +44,13 @@ function dayLabel(d: string): string {
 }
 function typeLabel(t: string): string { return t === 'ppv' ? 'PPV' : t === 'special' ? 'Special' : t === 'skip' ? 'Skipped' : 'Regular' }
 
-function toEntry(p: Part): Entry {
+function toEntries(p: Part): Entry[] {
+  const winner = p.result === 'winner'
+  // A team shows each member who was on it that night; a team with no members on record shows its logo
+  const members = (one(p.teams)?.team_memberships ?? []).flatMap(m => one(m.wrestlers) ?? [])
+  if (members.length) return members.map((w, i) => ({ key: `${p.id}:${i}`, name: w.name, img: w.render_url ?? null, winner }))
   const person = one(p.wrestlers) ?? one(p.teams)
-  return { key: p.id, name: person?.name ?? p.write_in_name ?? 'TBD', img: person?.render_url ?? null, winner: p.result === 'winner' }
+  return [{ key: p.id, name: person?.name ?? p.write_in_name ?? 'TBD', img: person?.render_url ?? null, winner }]
 }
 
 /* ── A face: portrait with an initials fallback ───────────── */
@@ -106,7 +111,7 @@ export function MatchRow({ m, locked, expanded, onToggle, confirming, onAskRemov
 }) {
   const sides = useMemo(() => {
     const ents = m.match_participants.map(p => ({ mp_id: p.id, wrestler_id: p.wrestler_id, team_id: p.team_id, side: p.side, result: p.result, part: p }))
-    return groupSides(ents, m.match_type).map(g => g.map(x => toEntry(x.part)))
+    return groupSides(ents, m.match_type).map(g => g.flatMap(x => toEntries(x.part)))
   }, [m])
   const layout = layoutFor(sides.map(s => s.length))
   const total = sides.reduce((a, s) => a + s.length, 0)
@@ -151,7 +156,7 @@ function ShowItem({ s, selected, onSelect }: { s: BShow; selected: boolean; onSe
   return (
     <li>
       <button type="button" className={`bk-item${selected ? ' on' : ''}`} aria-current={selected ? 'true' : undefined} onClick={onSelect}>
-        {s.icon_url ? <img src={s.icon_url} alt="" className="ic" /> : <span className="ic none" aria-hidden="true">{typeLabel(s.show_type).charAt(0)}</span>}
+        <img src={s.icon_url || '/dawlogo.png'} alt="" className={`ic${s.icon_url ? '' : ' dflt'}`} />
         <span className="tx">
           <span className="n">{chipName(s.name)}</span>
           <span className="d">{dayLabel(s.show_date)}</span>
@@ -208,14 +213,22 @@ export function ShowBookerBeta({ initialShowId, onNewShow }: { initialShowId?: s
     const mine = ++reqId.current
     const { data, error } = await supabase.from('matches')
       .select(`id, match_number, match_type, stipulation, is_title_match,
-        titles(id, name),
-        match_participants(id, wrestler_id, team_id, write_in_name, side, result, wrestlers(name, render_url), teams(name, render_url))`)
+        titles(id, name), shows(show_date),
+        match_participants(id, wrestler_id, team_id, write_in_name, side, result, wrestlers(name, render_url),
+          teams(name, render_url, team_memberships(start_date, end_date, wrestlers(name, render_url))))`)
       .eq('show_id', id).order('match_number', { ascending: true })
     if (mine !== reqId.current) return // a newer request replaced this one
     if (error) { setCardErr(error.message); setMatches([]); return }
     setCardErr(null)
-    const rows = (data ?? []) as unknown as (Omit<BMatch, 'titles'> & { titles: BMatch['titles'] | BMatch['titles'][] })[]
-    setMatches(rows.map(r => ({ ...r, titles: one(r.titles) })))
+    const rows = (data ?? []) as unknown as (Omit<BMatch, 'titles'> & { titles: BMatch['titles'] | BMatch['titles'][]; shows: { show_date: string } | { show_date: string }[] | null })[]
+    setMatches(rows.map(r => {
+      const date = one(r.shows)?.show_date ?? ''
+      // Keep only members who were on the team on show night
+      const onTeam = (m: Member) => (!m.start_date || m.start_date <= date) && (!m.end_date || m.end_date >= date)
+      const match_participants = r.match_participants.map(p => p.teams?.team_memberships
+        ? { ...p, teams: { ...p.teams, team_memberships: p.teams.team_memberships.filter(onTeam) } } : p)
+      return { ...r, match_participants, titles: one(r.titles) }
+    }))
   }, [])
 
   useEffect(() => {
@@ -322,7 +335,7 @@ export function ShowBookerBeta({ initialShowId, onNewShow }: { initialShowId?: s
           ) : (
             <>
               <div className="bk-sh">
-                {show.icon_url ? <img src={show.icon_url} alt="" className="big" /> : null}
+                <img src={show.icon_url || '/dawlogo.png'} alt="" className={`big${show.icon_url ? '' : ' dflt'}`} />
                 <div className="info">
                   <h2>{chipName(show.name)}</h2>
                   <p>
@@ -407,7 +420,6 @@ const CSS = `
 .bk-item:hover{border-color:var(--border-hot)}
 .bk-item.on{border-color:var(--purple-hot);background:rgba(128,0,218,.18)}
 .bk-item .ic{width:34px;height:34px;object-fit:cover;flex:none}
-.bk-item .ic.none{display:flex;align-items:center;justify-content:center;background:var(--surface-3);font-family:var(--font-meta);font-weight:700;font-size:.8rem;color:var(--text-dim)}
 .bk-item .tx{flex:1;min-width:0;display:flex;flex-direction:column}
 .bk-item .n{font-family:var(--font-meta);font-size:.8rem;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .bk-item .d{font-family:var(--font-meta);font-size:.74rem;color:var(--text-dim)}
@@ -425,6 +437,7 @@ const CSS = `
 .bk-card{min-width:0;display:flex;flex-direction:column;gap:1rem}
 .bk-sh{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);padding:1rem 1rem}
 .bk-sh .big{width:56px;height:56px;object-fit:cover}
+.bk-item .ic.dflt,.bk-sh .big.dflt{object-fit:contain;background:var(--surface-3)}
 .bk-sh .info{flex:1;min-width:200px}
 .bk-sh .info p{font-family:var(--font-meta);font-size:.8rem;color:var(--text-muted);margin-top:0.25rem}
 .bk-sh .acts{display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap}

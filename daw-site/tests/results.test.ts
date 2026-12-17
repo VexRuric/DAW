@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { computeResults, initialWinner, bySide, openSide, DRAW } from '../lib/results.ts'
+import { computeResults, initialWinner, bySide, openSide, groupSides, DRAW } from '../lib/results.ts'
 import { insertParticipant } from '../lib/participants.ts'
 import { isBlank, saveMatchResult } from '../lib/save-results.ts'
 import { replaceMatches } from '../lib/replace-matches.ts'
@@ -105,4 +105,11 @@ test('writes still work before the side column exists', async () => {
   const res = await insertParticipant(db as never, { match_id: 'm', side: 2 })
   assert.equal(res.error, null)
   assert.deepEqual(sent, [{ match_id: 'm', side: 2 }, { match_id: 'm' }])
+})
+
+test('groupSides: two team rows with no stored sides are one side each', () => {
+  const t = (id: string) => ({ mp_id: id, wrestler_id: null, team_id: `t-${id}` })
+  assert.deepEqual(groupSides([t('a'), t('b')], 'Tag Team').map(s => s.length), [1, 1])
+  // wrestlers still split two per side
+  assert.deepEqual(groupSides([w('1'), w('2'), w('3'), w('4')], 'Tag Team').map(s => s.length), [2, 2])
 })

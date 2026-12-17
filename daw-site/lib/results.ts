@@ -25,6 +25,8 @@ export function groupSides<T extends Entrant>(wrestlers: T[], matchType: string)
     const numbers = [...new Set(wrestlers.flatMap(p => p.side ? [p.side] : []))].sort((a, b) => a - b)
     return numbers.map(n => wrestlers.filter(p => p.side === n))
   }
+  // Teams with no stored sides (older rows): each team is one side, not a pair to split
+  if (wrestlers.length > 0 && wrestlers.every(p => p.team_id)) return wrestlers.map(p => [p])
   let start = 0
   return getParticipantsPerSide(matchType, wrestlers.length).map(size => wrestlers.slice(start, start += size))
 }
