@@ -1,0 +1,220 @@
+
+2022-05-27
+  #6 Single: Ando* vs Potassium   [sides: no "vs" in xlsx, split as two]
+  #7 Single: Daware vs Squirrelpool*   [sides: no "vs" in xlsx, split as two]
+  #8 Single: Skribblez vs Meeks*   [sides: no "vs" in xlsx, split as two]
+  #9 Single: Speczii vs Sweets*   [sides: no "vs" in xlsx, split as two]
+
+2022-06-01
+  #3 Tag Team: Sweets* + Pasta* vs The Swamp Sisters   [sides GUESSED: last team vs the rest]
+
+2022-06-17
+  #7 Tag Team: Daware + HarrisonClyde vs Butteredham* + Squirrelpool*
+
+2022-07-08
+  #2 Tornado Tag Team: Celduiin* + Pyropixie* vs Speczii + Pixieixie
+
+2022-07-15
+  #8 Tag Team: Sweets* + Pyropixie* vs Speczii + Izzy
+
+2022-08-05
+  #4 Mixed Tag Team: Potassium + Kate vs Bonesy* + Izzy*
+
+2022-09-02
+  #8 Single: Meeks Open Challenge   [only one side found in xlsx text; write-ins: Meeks Open Challenge]
+
+2022-11-04
+  #6 Tag Team: Izzy + Pyropixie vs Speczii* + Celduiin*
+
+2022-11-11
+  #8 Tag Team: Sweets* + Liv Morgan* vs MamaSquirrel + Pyropixie
+
+2022-11-18
+  #8 Tag Team: Sweets* + Liv Morgan* vs Pixieixie + Kate
+
+2022-12-23
+  #2 Tag Team: Pasta + Terran vs Sweets* + Aendi*
+
+2022-12-30
+  #7 Tornado Tag Team: Capn and the Willie* vs Cimmerian Shade
+  #12 Royal Rumble: CapnMattchew* + Squirrelpool + Dorito + Skribblez + Revolver + Tombwolf + Delzak + Daware + Meeks + Bonesy + PigPoacher + Bearclaw + Gingerlord + Clorox + Batman + Coolbro + Nikeeshoe + Druncle + LolJakes + Jarrod + Seirion + JarOfEyes + Charlie + BrokenP1ank + Menitcide + Remi + HarrisonClyde + Ando + Butteredham + Potassium   [write-ins: Menitcide; type differs: xlsx 'Royale Rumble' vs db 'Royal Rumble']
+
+2023-01-06
+  #6 Tag Team: Pyropixie* + Aendi* vs Terran + Pasta
+
+2023-01-13
+  #9 Tag Team: Squirrelpool* + Meeks* vs HarrisonClyde + CapnMattchew
+
+2023-01-20
+  #4 Tag Team: Speczii + Kate vs Pyropixie* + Pasta*
+
+2023-02-03
+  #8 Tag Team: Squirrelpool* + CapnMattchew* vs Machine Gun Kelly + Logan Paul   [write-ins: Machine Gun Kelly]
+  #12 Tag Team: Jarrod* + Batman* + Gingerlord* vs Triple H + Randy Orton + Batista   [write-ins: Triple H, Batista]
+  #14 Royal Rumble: Doudrop* + Dakota Kai + Asuka + Celduiin + Kate + Stacy Keibler + Shotzi + Bianca Belair + Charolette Flair + Ronda Rousey + Nikki Cross + Shayna Baszler + MrsSquirrel + Candice LeRae + Rhea Ripley + Becky Lynch + Pyropixie + Speczii + Terran + MamaSquirrel + Liv Morgan + Bailey + Natalya + Sweets + Izzy + Io Shirai + Aendi + Pixieixie + Pasta + Alexa Bless   [write-ins: Charolette Flair, Ronda Rousey, Nikki Cross, Bailey, Alexa Bless; type differs: xlsx 'Royale Rumble' vs db 'Royal Rumble']
+
+2023-02-10
+  #1 Tornado Tag Team: Reach for the Ropes vs Brick Shit House vs Reckless Rebels vs Goon Squad*   [sides: one per team/pair, no "vs" in xlsx]
+
+2023-02-17
+  #6 Tag Team: Pyropixie* + Terran* vs Sweets + Celduiin
+
+2023-02-24
+  #5 Tag Team: LolJakes* + Potassium* vs MisterBonesy + Gingerlord   [write-ins: MisterBonesy]
+
+2023-03-17
+  #5 Tag Team: Aendi + Pyropixie vs Speczii* + Celduiin*
+
+2023-03-24
+  #4 Tag Team: Charlie + Clorox vs LolJakes* + Potassium*
+
+2023-03-31
+  #8 Tag Team: CapnMattchew* + Daware* vs Squirrelpool + Bonesy
+
+2023-04-07
+  #9 Tag Team: Sweets* + Speczii* vs Pyropixie + Terran
+
+2023-05-05
+  #1 Tag Team: Slapjax~ + Slaghammers~ vs Novert~ + Charlie~
+
+2023-05-19
+  #11 Tornado Tag Team: Ruric* + Quixpop* vs Meeks + PigPoacher
+
+2023-05-26
+  #5 Tornado Tag Team: Daware* + Clorox* vs Coolbro + Butteredham
+
+2023-06-16
+  #9 6-Man: Daware* + Clorox* + Charlie* vs Coolbro + Butteredham + Bonesy   [type differs: xlsx '6 Man' vs db '6-Man']
+
+2023-06-30
+  #4 Tornado Tag Team: Meeks + PigPoacher vs Scrubing* + Daware*
+  #5 Tag Team: GnarCandy* + Sweets* vs The Swamp Sisters
+
+2023-07-07
+  #1 Tag Team: Reach for the Ropes vs Dynamic Duo*
+  #8 Tag Team: Terran* + Aendi* vs The Pixies
+
+2023-07-14
+  #1 Tag Team: Mining Off Camera vs Capn and the Willie*
+
+2023-07-21
+  #5 Tag Team: The Tribe vs Mining Off Camera*
+  #8 Tag Team: Dynamic Duo* vs Brick Shit House
+
+2023-09-22
+  #7 Single: Slapjax* vs Clorox   [sides: no "vs" in xlsx, split as two]
+
+2023-10-06
+  #2 Single: Meeks* vs FTB   [sides: no "vs" in xlsx, split as two]
+
+2023-12-22
+  #9 Tag Team: Illuminathotties* vs Gothicc + Skittles   [write-ins: Illuminathotties]
+
+2024-01-26
+  #1 Tag Team: Izzy* + Bonesy* vs Aleister Black + Sasha Banks   [write-ins: Aleister Black]
+  #8 Single: Buddyholland* vs Bianca Belair   [sides: no "vs" in xlsx, split as two]
+
+2024-03-15
+  #8 Tornado Tag Team: HarrisonClyde + Meeks vs Kane* + PigPoacher*
+
+2024-03-22
+  #7 Tornado Tag Team: Aendi* + Celduiin* vs Buddyholland + Terran
+  #9 Tag Team: Bonesy + Batman vs Jim Carrey* + Two Face*   [write-ins: Jim Carrey, Two Face]
+
+2024-04-19
+  #3 Tag Team: Uncle Vac* + Buddyholland* vs Daware + Pasta
+
+2024-05-03
+  #8 Tag Team: Terran + Pyropixie vs Speczii + ChelBeCool*
+
+2024-05-31
+  #3 Tag Team: Ranger Dino Thunder* + HarrisonClyde* vs S & S Express   [write-ins: Ranger Dino Thunder]
+  #7 Tag Team: Ruric + Sweets vs Daware* + Pasta*
+
+2024-06-07
+  #8 Tornado Tag Team: Daware* + Uncle Vac* vs LA Knight + Ruric
+
+2024-06-14
+  #11 Tag Team: Potassium + Retro vs Bubba Ray* + Devon*   [write-ins: Bubba Ray, Devon]
+
+2024-07-19
+  #9 Tag Team: Ruric + Dorian vs Daware* + CM Punk*   [write-ins: CM Punk]
+
+2024-10-18
+  #8 Tag Team: Gunther* + Nia Jax* vs ChelBeCool + Ruric   [write-ins: Gunther]
+
+2024-10-25
+  #5 Tag Team: Hell's Kitchen vs Bonesy* + Rhonda Rousey*   [write-ins: Rhonda Rousey]
+
+2024-11-15
+  #3 Tag Team: Blazars + Strawberry vs Clorox* + YourLocalGoblin*
+
+2024-11-22
+  #8 Tag Team: Terran + Roxanne Perez vs Speczii* + ChelBeCool*   [write-ins: Roxanne Perez]
+
+2024-11-29
+  #10 6-Man: Mia Goth + GnarCandy + Sweets + Rhea Ripley vs Skittles* + Pyropixie   [type differs: xlsx '6 Man' vs db '6-Man']
+  #14 6-Man: Ando + FTB + Madman Yamamoto + Matt Lowenberg vs Daware* + Ruric* + HarrisonClyde* + Uncle Vac*   [write-ins: Madman Yamamoto, Matt Lowenberg; type differs: xlsx '6 Man' vs db '6-Man']
+
+2024-12-06
+  #1 Tag Team: Blazars* + Pepsi Man* vs S & S Express
+
+2024-12-13
+  #6 Single: Izzy Buddyholland   [only one side found in xlsx text; write-ins: Izzy Buddyholland]
+
+2025-01-17
+  #6 Tag Team: Ruric + Dorian vs S & S Express*
+
+2025-01-24
+  #1 Tag Team: LMW + Parker vs Blazars* + Pepsi Man*
+
+2025-02-28
+  #6 Tag Team: Skeem* + Skunglee* + PigPoacher* vs Uncle Howdy + Dexter Lumis + Joe Gacy   [write-ins: Uncle Howdy, Joe Gacy]
+  #10 Tag Team: Drew McIntyre* + Buddyholland* vs Naomi + Jimmy Uso
+
+2025-03-07
+  #7 Tag Team: Terran* + Pyropixie* vs Buddyholland + Speczii
+
+2025-03-21
+  #1 Tag Team: LMW + Parker vs Christian* + Christian* + LolJakes*
+
+2025-03-28
+  #6 Tornado Tag Team: The Fallen* vs Skunglee + PigPoacher
+
+2025-04-18
+  #6 Tag Team: HarrisonClyde + ChelBeCool vs Speczii* + Dr Phil*   [write-ins: Dr Phil]
+
+2025-05-30
+  #8 Tag Team: Blazars* + Nicotine* vs The Fallen vs S & S Express
+
+2025-06-27
+  #7 Tag Team: Sossa + Zeke vs S & S Express*
+
+2025-10-24
+  #9 Single: Buddyholland* vs Masked Man   [write-ins: Masked Man]
+
+2025-10-31
+  #5 Tag Team: Bonesy* + Potassium* vs John Cena + R-Truth
+  #11 Tornado Tag Team: Buddyholland* + Uncle Vac* vs Aendi + Jeffy   [write-ins: Jeffy]
+
+2025-11-28
+  #10 6-Man: HarrisonClyde + Uncle Vac + ChelBeCool + Buddyholland vs Daware* + Clorox* + Jeffy* + Aendi*   [write-ins: Jeffy; type differs: xlsx '6 Man' vs db '6-Man']
+
+2026-01-09
+  #10 Single: HarrisonClyde vs Buddyholland*   [sides: no "vs" in xlsx, split as two]
+
+2026-01-16
+  #1 Tag Team: The Nut House* vs Terran + Buddyholland
+
+2026-02-27
+  #1 Tag Team: S & S Express* vs Buddyholland + Uncle Vac
+
+2026-03-20
+  #9 Tag Team: Aendi* + Slaghammers* vs Buddy and Vac
+
+2026-11-06
+  #1 Singles: NO XLSX ROW for this date/number
+  #2 Singles: NO XLSX ROW for this date/number
+
+2026-11-13
+  #1 Singles: NO XLSX ROW for this date/number
