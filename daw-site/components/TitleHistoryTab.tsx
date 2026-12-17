@@ -120,9 +120,9 @@ export default function TitleHistoryTab({ reigns }: Props) {
           borderLeft: `1px solid ${hasReigns ? 'rgba(255,201,51,0.4)' : 'var(--border)'}`,
         }}
       >
-        {/* Arrow indicator */}
-        <span style={{ fontSize: '0.8rem', transform: open ? 'rotate(0deg)' : 'rotate(180deg)', transition: 'transform 0.25s', display: 'inline-block' }}>
-          ←
+        {/* Horizontal writing mode keeps the arrow upright; the button is rotated 180deg, so the glyph is the opposite of what shows */}
+        <span aria-hidden style={{ fontSize: '0.8rem', writingMode: 'horizontal-tb', display: 'inline-block' }}>
+          {open ? '←' : '→'}
         </span>
         Title History
       </button>
