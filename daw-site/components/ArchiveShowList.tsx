@@ -44,6 +44,8 @@ function pName(p: Participant): string {
 function getPerSide(matchType: string, total: number): number[] {
   switch (matchType) {
     case 'Tag Team':      return total === 8 ? [4, 4] : total === 6 ? [3, 3] : [2, 2]
+    case '2v2v2':         return [2, 2, 2]
+    case '2v2v2v2':       return [2, 2, 2, 2]
     case 'Triple Threat': return [1, 1, 1]
     case 'Fatal 4-Way':   return [1, 1, 1, 1]
     case 'Gauntlet':      return [1, 1, 1, 1, 1, 1]
@@ -61,7 +63,7 @@ function buildMatchDisplay(match: Match): { winnerStr: string; loserStr: string 
     return { promoStr: subject ? pName(subject) : '' }
   }
 
-  const isSided = match.match_type === 'Tag Team' || match.match_type === 'Handicap'
+  const isSided = ['Tag Team', 'Handicap', '2v2v2', '2v2v2v2'].includes(match.match_type)
   if (isSided && parts.length > 0) {
     const perSide = getPerSide(match.match_type, parts.length)
     let idx = 0

@@ -49,6 +49,8 @@ function defaultMatchSize(matchType: string): number {
 function participantCount(matchType: string, matchSize?: number): number {
   switch (matchType) {
     case 'Tag Team':      return matchSize === 8 ? 8 : matchSize === 6 ? 6 : 4
+    case '2v2v2':         return 6
+    case '2v2v2v2':       return 8
     case 'Triple Threat': return 3
     case 'Fatal 4-Way':   return 4
     case 'Gauntlet':      return 6
@@ -151,7 +153,7 @@ function BookerModal({
     setCheckedMemberIds(new Set())
     if (selectedSlot === null) return
     const slot = slots.find(s => s.id === selectedSlot)
-    if (slot && ['Tag Team', 'Handicap'].includes(slot.matchType)) setSidebarTab('factions')
+    if (slot && ['Tag Team', 'Handicap', '2v2v2', '2v2v2v2'].includes(slot.matchType)) setSidebarTab('factions')
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedSlot])
 
@@ -737,7 +739,7 @@ function BookerModal({
                 <>
                   {(() => {
                     const selSlot = selectedSlot !== null ? slots.find(s => s.id === selectedSlot) : null
-                    const isTagMode = selSlot ? ['Tag Team', 'Handicap'].includes(selSlot.matchType) : false
+                    const isTagMode = selSlot ? ['Tag Team', 'Handicap', '2v2v2', '2v2v2v2'].includes(selSlot.matchType) : false
                     return (
                       <div style={{ overflowY: 'auto', flex: 1 }}>
                         {isTagMode && (

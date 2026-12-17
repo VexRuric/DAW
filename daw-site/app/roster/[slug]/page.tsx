@@ -23,7 +23,7 @@ interface StatLine { w: number; l: number; d: number; total: number }
 const SINGLE_TYPES  = ['Single', 'Title Match']
 const TAG_TYPES     = ['Tag Team', 'Tag Team 4-Way', 'Mixed Tag Team', 'Tornado Tag Team',
                        'Tornado Tag Team 3-Way', 'Triple Threat Tag Team', '3-Man Tag',
-                       '6-Man Tag Team', 'Handicap Tag Team']
+                       '6-Man Tag Team', 'Handicap Tag Team', '2v2v2', '2v2v2v2']
 const MULTI_TYPES   = ['Triple Threat', 'Fatal 4-Way', '5-Man', '6-Man', 'MitB',
                        'Underground', 'Handicap (1v2)', 'Handicap (1v3)']
 const RUMBLE_TYPES  = ['Battle Royale', 'Royal Rumble']

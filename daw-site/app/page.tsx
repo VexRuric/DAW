@@ -45,7 +45,7 @@ function buildSides(participants: any[], matchType: string) {
 
   const wrestlers = bySide<any>(participants.filter(p => p.wrestlers || p.write_in_name))
 
-  if (matchType === 'Tag Team') {
+  if (['Tag Team', '2v2v2', '2v2v2v2'].includes(matchType)) {
     return groupSides<any>(wrestlers, matchType).filter(pair => pair.length > 0).map(pair => ({
       name: pair.map((p: any) => participantName(p)).join(' & '),
       image_url: participantImage(pair[0]),

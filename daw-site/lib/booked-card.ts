@@ -4,8 +4,8 @@
 /** full: big portrait + full name · compact: medium portrait + first name · mini: small portrait + first name · stack: overlapped faces + "+N" */
 export type Tier = 'full' | 'compact' | 'mini' | 'stack'
 export interface CardLayout {
-  /** versus: one block on the left, one on the right. field: everyone in one row or grid (3+ sides, free-for-alls). */
-  mode: 'versus' | 'field'
+  /** versus: one block on the left, one on the right. sides: 3+ teams of 2 or more, each its own block with VS between (2v2v2). field: everyone in one row or grid (free-for-alls). */
+  mode: 'versus' | 'sides' | 'field'
   tier: Tier
 }
 
@@ -20,6 +20,7 @@ export function layoutFor(sideSizes: number[]): CardLayout {
     return { mode: 'versus', tier: biggest <= 2 ? 'full' : biggest <= 4 ? 'compact' : biggest <= 8 ? 'mini' : 'stack' }
   }
   const total = sizes.reduce((a, b) => a + b, 0)
+  if (sizes.length > 2 && Math.max(...sizes) > 1) return { mode: 'sides', tier: total <= 8 ? 'compact' : 'mini' }
   return { mode: 'field', tier: total <= 4 ? 'full' : total <= 8 ? 'compact' : 'stack' }
 }
 

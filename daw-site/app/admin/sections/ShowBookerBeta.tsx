@@ -3,7 +3,7 @@
 /* Icons and portraits are uploaded files of any size, so plain <img> is intentional here. */
 /* eslint-disable @next/next/no-img-element */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { localToday } from '@/lib/today'
 import { addDays } from '@/lib/show-recurrence'
@@ -132,6 +132,15 @@ export function MatchRow({ m, locked, expanded, onToggle, confirming, onAskRemov
           <Group entries={sides[0]} tier={layout.tier} expanded={expanded} onToggle={onToggle} align="right" />
           <span className="vs" aria-hidden="true">VS</span>
           <Group entries={sides[1] ?? []} tier={layout.tier} expanded={expanded} onToggle={onToggle} align="left" />
+        </div>
+      ) : layout.mode === 'sides' ? (
+        <div className="bk-sides">
+          {sides.map((side, i) => (
+            <Fragment key={i}>
+              {i > 0 && <span className="vs" aria-hidden="true">VS</span>}
+              <Group entries={side} tier={layout.tier} expanded={expanded} onToggle={onToggle} align="center" />
+            </Fragment>
+          ))}
         </div>
       ) : (
         <div className="bk-field">
@@ -479,6 +488,8 @@ const CSS = `
 .bk-names{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.25rem 0.75rem;font-family:var(--font-meta);font-size:.76rem;color:var(--text-muted);width:100%}
 .bk-names li.win{color:var(--gold);font-weight:700}
 .bk-field{display:flex;flex-direction:column;gap:0.5rem}
+.bk-sides{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.75rem 1rem}
+.bk-sides .vs{font-family:var(--font-display);font-size:1.5rem;color:var(--text-dim)}
 .bk-fnote,.bk-empty-m{font-family:var(--font-meta);font-size:.76rem;color:var(--text-dim);text-align:center}
 .bk-root .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:900px){.bk-wrap{grid-template-columns:1fr}.bk-list{position:static;max-height:none}}
