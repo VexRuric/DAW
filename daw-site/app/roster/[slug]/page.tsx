@@ -41,10 +41,12 @@ function calcStat(rows: { result: string; match_type: string }[], types: string[
 async function getWrestler(slug: string) {
   const supabase = await createClient()
 
-  const { data: wrestlers } = await supabase.from('wrestlers').select('*').eq('brand', 'DAW')
-  if (!wrestlers) return null
+  // Slugs come from names, so match on a light id+name list, then load the one full row
+  const { data: names } = await supabase.from('wrestlers').select('id, name').eq('brand', 'DAW')
+  const match = names?.find((w) => toSlug(w.name) === slug)
+  if (!match) return null
 
-  const wrestler = wrestlers.find((w) => toSlug(w.name) === slug)
+  const { data: wrestler } = await supabase.from('wrestlers').select('*').eq('id', match.id).single()
   if (!wrestler) return null
 
   // Get all team IDs this wrestler has ever been part of (for tag match credit)

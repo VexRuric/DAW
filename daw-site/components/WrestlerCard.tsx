@@ -80,6 +80,8 @@ export default function WrestlerCard({
           <img
             src={render_url}
             alt={name}
+            loading="lazy"
+            decoding="async"
             style={{
               position: 'absolute',
               top: 0,
