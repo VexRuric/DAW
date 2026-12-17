@@ -19,8 +19,8 @@ function fmt(d: string, opts: Intl.DateTimeFormatOptions): string {
 }
 function typeLabel(t: string) { return t === 'ppv' ? 'PPV' : t === 'weekly' ? 'Weekly' : 'Special' }
 
-export function HomeSection({ approvals, tickets, countsErr, onGo, canBook }: {
-  approvals: number; tickets: number; countsErr: boolean
+export function HomeSection({ approvals, tickets, fanIdeas, countsErr, onGo, canBook }: {
+  approvals: number; tickets: number; fanIdeas: number; countsErr: boolean
   onGo: (ws: string, tab?: string) => void; canBook: boolean
 }) {
   const [shows, setShows] = useState<UpcomingShow[] | null>(null)
@@ -47,6 +47,7 @@ export function HomeSection({ approvals, tickets, countsErr, onGo, canBook }: {
 
   const attention: Attention[] = []
   if (approvals > 0) attention.push({ tone: 'r', text: `${approvals} pending approval${approvals === 1 ? '' : 's'}`, go: { label: 'Review', ws: 'inbox', tab: 'approvals' } })
+  if (fanIdeas > 0)  attention.push({ tone: 'r', text: `${fanIdeas} fan suggestion${fanIdeas === 1 ? '' : 's'} to review or answer`, go: { label: 'Open', ws: 'inbox', tab: 'suggestions' } })
   if (tickets > 0)   attention.push({ tone: 'r', text: `${tickets} open support ticket${tickets === 1 ? '' : 's'}`, go: { label: 'Open', ws: 'inbox', tab: 'support' } })
   if (canBook) {
     for (const s of (shows ?? []).filter(x => x.show_date <= addDays(today, 14) && (x.matches?.length ?? 0) === 0)) {
@@ -58,7 +59,7 @@ export function HomeSection({ approvals, tickets, countsErr, onGo, canBook }: {
   }
   const checking = shows === null
   if (!checking && failed) attention.push({ tone: 'y', text: 'Could not load the show schedule, so show checks are missing', go: { label: 'Retry', ws: '', tab: 'retry' } })
-  if (!checking && countsErr) attention.push({ tone: 'y', text: 'Inbox counts could not be loaded, so approvals and tickets may be missing' })
+  if (!checking && countsErr) attention.push({ tone: 'y', text: 'Inbox counts could not be loaded, so approvals, tickets and fan suggestions may be missing' })
   if (!checking && attention.length === 0) attention.push({ tone: 'g', text: 'Nothing needs attention' })
 
   return (

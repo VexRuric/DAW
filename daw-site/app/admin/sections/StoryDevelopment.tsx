@@ -7,12 +7,15 @@ import type { DBStoryNote } from '../types'
 
 const NOTE_TYPES   = ['Feud Idea','Storyline Arc','PPV Idea','Character Note','Faction Note','Other']
 
+const ERR: React.CSSProperties = { fontSize: '0.75rem', color: 'var(--accent-red)', border: '1px solid rgba(200,0,0,0.4)', background: 'rgba(200,0,0,0.08)', padding: '0.5rem 0.75rem', marginBottom: '1rem' }
+
 /* ── Story Development ───────────────────────────────── */
 
 export function StoryDevelopment() {
   const { user } = useAuth()
   const [notes, setNotes]           = useState<DBStoryNote[]>([])
   const [loadingNotes, setLoadingNotes] = useState(true)
+  const [err, setErr] = useState<string | null>(null)
   const [wrestlers, setWrestlers]   = useState<{ id: string; name: string }[]>([])
   const [teams, setTeams]           = useState<{ id: string; name: string }[]>([])
   const [filterWrestler, setFilterWrestler] = useState('')
@@ -28,11 +31,12 @@ export function StoryDevelopment() {
 
   const fetchNotes = useCallback(async () => {
     setLoadingNotes(true)
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('story_notes')
       .select('*')
       .order('created_at', { ascending: false })
-    if (!data) { setLoadingNotes(false); return }
+    if (error || !data) { setErr(`Could not load story notes. ${error?.message ?? ''}`); setLoadingNotes(false); return }
+    setErr(null)
 
     const authorIds = [...new Set(data.map((n) => n.created_by).filter(Boolean))] as string[]
     let profileMap: Record<string, string> = {}
@@ -57,7 +61,8 @@ export function StoryDevelopment() {
   }, [fetchNotes])
 
   async function toggleResolved(note: DBStoryNote) {
-    await supabase.from('story_notes').update({ resolved: !note.resolved }).eq('id', note.id)
+    const { error } = await supabase.from('story_notes').update({ resolved: !note.resolved }).eq('id', note.id)
+    if (error) { setErr(`Could not update the note. ${error.message}`); return }
     setNotes((prev) => prev.map((n) => n.id === note.id ? { ...n, resolved: !n.resolved } : n))
   }
 
@@ -74,11 +79,11 @@ export function StoryDevelopment() {
       created_by: user?.id ?? null,
     }).select('*').single()
     setSubmitting(false)
-    if (!error && data) {
-      const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', data.created_by ?? '').maybeSingle()
-      setNotes((prev) => [{ ...data, author_name: profile?.display_name ?? null }, ...prev])
-      setTitle(''); setBody(''); setTagWrestlers([]); setTagTeams([])
-    }
+    if (error || !data) { setErr(`Could not save the note, so it is still in the form. ${error?.message ?? ''}`); return }
+    setErr(null)
+    const { data: profile } = await supabase.from('profiles').select('display_name').eq('id', data.created_by ?? '').maybeSingle()
+    setNotes((prev) => [{ ...data, author_name: profile?.display_name ?? null }, ...prev])
+    setTitle(''); setBody(''); setTagWrestlers([]); setTagTeams([])
   }
 
   const filteredNotes = notes.filter((n) => {
@@ -93,6 +98,7 @@ export function StoryDevelopment() {
   return (
     <div>
       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', color: 'var(--text-strong)', textTransform: 'uppercase', marginBottom: '1.5rem' }}>Story Development</h2>
+      {err && <p role="alert" style={ERR}>{err} <button type="button" onClick={fetchNotes} style={{ background: 'none', border: 0, color: 'inherit', textDecoration: 'underline', cursor: 'var(--cursor-pointer)', font: 'inherit' }}>Retry</button></p>}
 
       {/* Add Note Form */}
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', padding: '1.5rem', marginBottom: '2rem' }}>

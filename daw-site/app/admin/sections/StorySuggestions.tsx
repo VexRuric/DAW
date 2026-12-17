@@ -10,6 +10,7 @@ interface SuggestionMessage { id: string; user_id: string; display_name: string;
 interface SuggestionRow { id: string; submitted_by: string | null; wrestler_id: string | null; team_id: string | null; body: string; status: string; created_at: string; image_url?: string | null; submitter_name?: string | null; wrestler_name?: string | null; team_name?: string | null; messages?: SuggestionMessage[] }
 const suggMetaStyle: React.CSSProperties = { fontFamily: 'var(--font-meta)', fontSize: '0.6rem', letterSpacing: '0.12em' }
 const suggDimStyle: React.CSSProperties  = { ...suggMetaStyle, color: 'var(--text-dim)' }
+const ERRSTYLE: React.CSSProperties = { color: 'var(--accent-red)', border: '1px solid rgba(200,0,0,0.4)', background: 'rgba(200,0,0,0.08)', padding: '0.5rem 0.75rem' }
 
 function SuggestionCard({ s, inDumpster, acting, chatEnabled, onApprove, onReject, onRecall, onAcknowledge, onSendMessage }: {
   s: SuggestionRow
@@ -139,6 +140,7 @@ export function StorySuggestions() {
   const [acting, setActing]             = useState<string | null>(null)
   const [showDumpster, setShowDumpster] = useState(false)
   const [chatEnabled, setChatEnabled]   = useState(false)
+  const [err, setErr]                   = useState<string | null>(null)
 
   const fetchAll = useCallback(async () => {
     setLoading(true)
@@ -213,6 +215,7 @@ export function StorySuggestions() {
     setActing(s.id)
     const ok = await updateSuggestionStatus(s.id, 'acknowledged')
     if (ok) setPending(prev => prev.map(x => x.id === s.id ? { ...x, status: 'acknowledged' } : x))
+    else setErr('Could not open the discussion. Nothing was changed.')
     setActing(null)
   }, [])
 
@@ -231,20 +234,38 @@ export function StorySuggestions() {
   }, [])
 
   const approve = useCallback(async (s: SuggestionRow) => {
-    setActing(s.id)
-    setPending((prev) => prev.filter((x) => x.id !== s.id))
-    setDumpster((prev) => [{ ...s, status: 'approved' }, ...prev])
+    setActing(s.id); setErr(null)
     const subjectName = s.wrestler_name ?? s.team_name ?? 'Unknown'
-    await supabase.from('story_notes').insert({
+    // The note carries the fan as its author, so it can be traced after approval
+    const note = {
       note_type: 'Owner Suggestion',
-      title: `Owner Suggestion — ${subjectName}`,
+      title: `Owner Suggestion — ${subjectName}${s.submitter_name ? ` (from ${s.submitter_name})` : ''}`,
       body: s.body,
       wrestler_ids: s.wrestler_id ? [s.wrestler_id] : [],
       team_ids: s.team_id ? [s.team_id] : [],
       priority: 'normal',
-    })
+      created_by: s.submitted_by,
+    }
+    // Recall or a retry must not create a second note for the same idea
+    let find = supabase.from('story_notes').select('id').eq('note_type', 'Owner Suggestion').eq('body', s.body)
+    find = s.submitted_by ? find.eq('created_by', s.submitted_by) : find.is('created_by', null)
+    const { data: existing, error: findErr } = await find.limit(1)
+    if (findErr) { setErr(`Could not check Story Development, so the suggestion stays in the queue. ${findErr.message}`); setActing(null); return }
+    let noteId = existing?.[0]?.id as string | undefined
+    let created = false
+    if (!noteId) {
+      const { data, error } = await supabase.from('story_notes').insert(note).select('id').single()
+      if (error || !data) { setErr(`Could not save the story note, so the suggestion stays in the queue. ${error?.message ?? ''}`); setActing(null); return }
+      noteId = data.id; created = true
+    }
     const ok = await updateSuggestionStatus(s.id, 'approved')
-    if (!ok) { setPending((prev) => [...prev, s]); setDumpster((prev) => prev.filter((x) => x.id !== s.id)) }
+    if (!ok) {
+      if (created) await supabase.from('story_notes').delete().eq('id', noteId)
+      setErr('Could not mark the suggestion approved. Nothing was changed.')
+      setActing(null); return
+    }
+    setPending((prev) => prev.filter((x) => x.id !== s.id))
+    setDumpster((prev) => [{ ...s, status: 'approved' }, ...prev])
     setActing(null)
   }, [])
 
@@ -253,7 +274,7 @@ export function StorySuggestions() {
     setPending((prev) => prev.filter((x) => x.id !== s.id))
     setDumpster((prev) => [{ ...s, status: 'rejected' }, ...prev])
     const ok = await updateSuggestionStatus(s.id, 'rejected')
-    if (!ok) { setDumpster((prev) => prev.filter((x) => x.id !== s.id)); setPending((prev) => [...prev, s]) }
+    if (!ok) { setDumpster((prev) => prev.filter((x) => x.id !== s.id)); setPending((prev) => [...prev, s]); setErr('Could not reject the suggestion. Nothing was changed.') }
     setActing(null)
   }, [])
 
@@ -262,7 +283,7 @@ export function StorySuggestions() {
     setDumpster((prev) => prev.filter((x) => x.id !== s.id))
     setPending((prev) => [...prev, { ...s, status: 'pending' }])
     const ok = await updateSuggestionStatus(s.id, 'pending')
-    if (!ok) { setPending((prev) => prev.filter((x) => x.id !== s.id)); setDumpster((prev) => [...prev, s]) }
+    if (!ok) { setPending((prev) => prev.filter((x) => x.id !== s.id)); setDumpster((prev) => [...prev, s]); setErr('Could not recall the suggestion. Nothing was changed.') }
     setActing(null)
   }, [])
 
@@ -271,6 +292,7 @@ export function StorySuggestions() {
       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', color: 'var(--text-strong)', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Fan Story Suggestions</h2>
       <p style={suggDimStyle}>Approved suggestions are added to Story Development as "Owner Suggestion" notes. Fans cannot see approval status.</p>
 
+      {err && <p role="alert" style={{ ...suggMetaStyle, ...ERRSTYLE, marginTop: '1rem' }}>{err}</p>}
       {loading ? (
         <p style={{ ...suggDimStyle, marginTop: '1.5rem' }}>Loading…</p>
       ) : (<>

@@ -99,6 +99,7 @@ export default function AdminShell({ initialWs = 'home', initialTab = '' }: { in
   const [bookShow, setBookShow] = useState<string | null>(null)
   const [approvals, setApprovals] = useState(0)
   const [tickets, setTickets]     = useState(0)
+  const [fanIdeas, setFanIdeas]   = useState(0) // fan suggestions waiting for review, plus chats where the fan spoke last
   const [countsErr, setCountsErr] = useState(false)
   const [creativeSections, setCreativeSections] = useState<Section[]>(DEFAULT_CREATIVE_SECTIONS)
 
@@ -129,11 +130,32 @@ export default function AdminShell({ initialWs = 'home', initialTab = '' }: { in
         canAccess('support')   ? supabase.from('support_tickets').select('id', { count: 'exact', head: true }).eq('status', 'open') : null,
       ])
       if (!live) return
-      const failed = [w, t, s].some(r => r?.error)
+      let ideas = 0, ideasFailed = false
+      if (canAccess('suggestions')) {
+        const sug = await supabase.from('story_suggestions').select('id, status, submitted_by').in('status', ['pending', 'acknowledged'])
+        if (sug.error) ideasFailed = true
+        else {
+          const rows = sug.data ?? []
+          ideas = rows.filter(r => r.status === 'pending').length
+          const open = rows.filter(r => r.status === 'acknowledged')
+          if (open.length) {
+            const msgs = await supabase.from('suggestion_messages').select('suggestion_id, user_id, created_at').in('suggestion_id', open.map(r => r.id)).order('created_at', { ascending: true })
+            if (msgs.error) ideasFailed = true
+            else {
+              const lastFrom = new Map<string, string>()
+              for (const m of msgs.data ?? []) lastFrom.set(m.suggestion_id, m.user_id) // ascending, so the last write wins
+              ideas += open.filter(r => lastFrom.get(r.id) === r.submitted_by).length
+            }
+          }
+        }
+      }
+      if (!live) return
+      const failed = [w, t, s].some(r => r?.error) || ideasFailed
       setCountsErr(failed)
       if (!failed) {
         setApprovals((w?.count ?? 0) + (t?.count ?? 0))
         setTickets(s?.count ?? 0)
+        setFanIdeas(ideas)
       }
     }
     count()
@@ -188,7 +210,7 @@ export default function AdminShell({ initialWs = 'home', initialTab = '' }: { in
   const activeWs = current ? current.id : 'home'
   const tabIdx = current ? Math.max(current.tabs.findIndex(t => tabSlug(t.label) === tabKey), 0) : 0
   const tab: Tab | null = current ? current.tabs[tabIdx] : null
-  const inboxCount = (canAccess('approvals') ? approvals : 0) + (canAccess('support') ? tickets : 0)
+  const inboxCount = (canAccess('approvals') ? approvals : 0) + (canAccess('support') ? tickets : 0) + (canAccess('suggestions') ? fanIdeas : 0)
 
   function navigate(nextWs: string, nextTab: string | null) {
     setWs(nextWs)
@@ -264,7 +286,7 @@ export default function AdminShell({ initialWs = 'home', initialTab = '' }: { in
           <main className="shell-main">
             {activeWs === 'home' && (
               <HomeSection approvals={canAccess('approvals') ? approvals : 0}
-                tickets={canAccess('support') ? tickets : 0} countsErr={countsErr} onGo={go} canBook={canAccess('booker')} />
+                tickets={canAccess('support') ? tickets : 0} fanIdeas={canAccess('suggestions') ? fanIdeas : 0} countsErr={countsErr} onGo={go} canBook={canAccess('booker')} />
             )}
             {section === 'approvals'   && <PendingApprovals onCountChange={setApprovals} />}
             {section === 'support'     && <SupportTickets />}
