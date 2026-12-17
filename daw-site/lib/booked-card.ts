@@ -24,12 +24,6 @@ export function layoutFor(sideSizes: number[]): CardLayout {
   return { mode: 'field', tier: total <= 4 ? 'full' : total <= 8 ? 'compact' : 'stack' }
 }
 
-/** "Rick Flair" -> "Rick". Short names pass through; very long single names are trimmed. */
-export function firstName(name: string): string {
-  const first = name.trim().split(/\s+/)[0] ?? ''
-  return first.length > 12 ? `${first.slice(0, 11)}…` : first
-}
-
 /** Initials for a missing portrait: up to two letters. */
 export function initialsOf(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)

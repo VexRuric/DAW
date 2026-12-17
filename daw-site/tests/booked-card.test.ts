@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { layoutFor, firstName, initialsOf } from '../lib/booked-card.ts'
+import { layoutFor, initialsOf } from '../lib/booked-card.ts'
 
 test('singles and 2v2 tag use full portraits, left against right', () => {
   assert.deepEqual(layoutFor([1, 1]), { mode: 'versus', tier: 'full' })
@@ -36,10 +36,7 @@ test('empty sides are ignored and an empty match does not crash', () => {
   assert.deepEqual(layoutFor([]), { mode: 'field', tier: 'full' })
 })
 
-test('first names and initials', () => {
-  assert.equal(firstName('  Rick   Flair '), 'Rick')
-  assert.equal(firstName('Supercalifragilistic Name'), 'Supercalifr…')
-  assert.equal(firstName(''), '')
+test('initials', () => {
   assert.equal(initialsOf('Rick Flair'), 'RF')
   assert.equal(initialsOf('Sting'), 'ST')
   assert.equal(initialsOf('  '), '?')

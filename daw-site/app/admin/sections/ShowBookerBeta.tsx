@@ -8,7 +8,7 @@ import { supabase } from '@/lib/supabase'
 import { localToday } from '@/lib/today'
 import { addDays } from '@/lib/show-recurrence'
 import { groupSides } from '@/lib/results'
-import { layoutFor, firstName, initialsOf, STACK_VISIBLE } from '@/lib/booked-card'
+import { layoutFor, initialsOf, STACK_VISIBLE } from '@/lib/booked-card'
 import type { Tier } from '@/lib/booked-card'
 import MatchSetup from '../match-select/MatchSetup'
 
@@ -96,7 +96,7 @@ function Group({ entries, tier, expanded, onToggle, align }: {
       {entries.map(e => (
         <div key={e.key} className={`bk-person ${tier}`} title={e.name}>
           <Face e={e} size={size} />
-          <span className="nm">{tier === 'full' ? e.name : firstName(e.name)}{e.winner && <span className="sr"> (winner)</span>}</span>
+          <span className="nm">{e.name}{e.winner && <span className="sr"> (winner)</span>}</span>
         </div>
       ))}
     </div>
@@ -475,7 +475,7 @@ const CSS = `
 .bk-person{display:flex;align-items:center;gap:0.5rem;min-width:0}
 .bk-person.full{flex-direction:column;text-align:center;gap:0.25rem;max-width:130px}
 .bk-person.compact,.bk-person.mini{flex-direction:column;text-align:center;gap:0.25rem;max-width:84px}
-.bk-person .nm{font-family:var(--font-meta);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.bk-person .nm{font-family:var(--font-meta);font-weight:700;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bk-person.full .nm{font-size:.84rem}.bk-person.compact .nm{font-size:.76rem}.bk-person.mini .nm{font-size:.72rem;color:var(--text-muted)}
 .bk-face{display:inline-flex;align-items:center;justify-content:center;background:var(--surface-3);border:1px solid var(--border-hot);overflow:hidden;flex:none}
 .bk-face img{width:100%;height:100%;object-fit:cover;object-position:top}
